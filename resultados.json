@@ -48,8 +48,8 @@
         "name": "Gallo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Raton"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Conejo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       }
     },
     "el_guacharito_millonario": {
@@ -248,10 +248,10 @@
         "name": "Huron"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "49",
+        "name": "Pereza"
       }
     }
   },
-  "last_run_ve": "2026-12-05 18:45:30"
+  "last_run_ve": "2026-12-05 19:28:37"
 }
