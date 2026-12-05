@@ -379,7 +379,7 @@
 
   .board {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
@@ -422,6 +422,11 @@
   .cell.tone-green {
     background: linear-gradient(160deg, rgba(16, 185, 129, 0.22), var(--card-2));
     --cell-accent: #10b981;
+  }
+
+  .cell.tone-special {
+    background: linear-gradient(160deg, rgba(245, 158, 11, 0.22), var(--card-2));
+    --cell-accent: #f59e0b;
   }
 
   .cell.selected {
@@ -574,7 +579,7 @@
   <header>
     <div>
       <h1>Simulador de Ruleta en Vivo</h1>
-      <p>38 Casillas • Pago 30x • Posible número por hora y bitácora en vivo</p>
+      <p>Tableros de 38, 77 y 101 opciones • Pago 30x • Posible número por hora y bitácora en vivo</p>
     </div>
     <div class="controls">
       <button class="btn" id="btnSync">Sincronizar resultados.json</button>
@@ -614,7 +619,7 @@
 </div>
 
 <script>
-const ANIMALS_38 = [
+const BASE_38 = [
   ["0", "Delfín"], ["00", "Ballena"],
   ["01", "Carnero"], ["02", "Toro"], ["03", "Ciempiés"], ["04", "Alacrán"],
   ["05", "León"], ["06", "Rana"], ["07", "Perico"], ["08", "Ratón"],
@@ -626,21 +631,72 @@ const ANIMALS_38 = [
   ["29", "Elefante"], ["30", "Caimán"], ["31", "Lapa"], ["32", "Ardilla"],
   ["33", "Pescado"], ["34", "Venado"], ["35", "Jirafa"], ["36", "Culebra"]
 ];
-  const HOURS = [
+
+const EXTRA_37_TO_75 = [
+  ["37", "Tortuga"], ["38", "Búfalo"], ["39", "Lechuza"], ["40", "Avispa"],
+  ["41", "Canguro"], ["42", "Tucán"], ["43", "Mariposa"], ["44", "Chigüire"],
+  ["45", "Garza"], ["46", "Puma"], ["47", "Pavo Real"], ["48", "Puercoespín"],
+  ["49", "Pereza"], ["50", "Canario"], ["51", "Pelícano"], ["52", "Pulpo"],
+  ["53", "Caracol"], ["54", "Grillo"], ["55", "Oso Hormiguero"], ["56", "Tiburón"],
+  ["57", "Pato"], ["58", "Hormiga"], ["59", "Pantera"], ["60", "Camaleón"],
+  ["61", "Panda"], ["62", "Cachicamo"], ["63", "Cangrejo"], ["64", "Gavilán"],
+  ["65", "Araña"], ["66", "Lobo"], ["67", "Avestruz"], ["68", "Jaguar"],
+  ["69", "Conejo"], ["70", "Bisonte"], ["71", "Guacamaya"], ["72", "Gorila"],
+  ["73", "Hipopótamo"], ["74", "Turpial"], ["75", "Guácharo"]
+];
+
+const EXTRA_76_TO_99 = [
+  ["76", "Rinoceronte"], ["77", "Pingüino"], ["78", "Antílope"], ["79", "Calamar"],
+  ["80", "Murciélago"], ["81", "Cuervo"], ["82", "Cucaracha"], ["83", "Búho"],
+  ["84", "Camarón"], ["85", "Hámster"], ["86", "Buey"], ["87", "Cabra"],
+  ["88", "Erizo de Mar"], ["89", "Anguila"], ["90", "Hurón"], ["91", "Morrocoy"],
+  ["92", "Cisne"], ["93", "Gaviota"], ["94", "Paujil"], ["95", "Escarabajo"],
+  ["96", "Caballito de Mar"], ["97", "Loro"], ["98", "Cocodrilo"], ["99", "Guacharito"]
+];
+const CATALOGS_BY_ROULETTE = {
+  granjita: BASE_38,
+  lotto_activo: BASE_38,
+  guacharo_activo: [...BASE_38, ...EXTRA_37_TO_75],
+  el_guacharito_millonario: [...BASE_38, ...EXTRA_37_TO_75, ...EXTRA_76_TO_99],
+  selva_plus: [
+    ...BASE_38,
+    ...EXTRA_37_TO_75,
+    ...EXTRA_76_TO_99.map((item) => item[0] === "99" ? ["99", "Halcón"] : item),
+    ["A", "Leoncito"],
+    ["B", "Selva Plus"]
+  ]
+};
+
+const HOURS = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
   "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM"
 ];
 
 const ROULETTES = [
-  { id: "granjita", name: "La Granjita", color: "#10b981", count: 38, mult: 30 },
-  { id: "lotto_activo", name: "Lotto Activo", color: "#e11d48", count: 38, mult: 30 },
-  { id: "guacharo_activo", name: "Guácharo Activo", color: "#f59e0b", count: 38, mult: 30 },
-  { id: "el_guacharito_millonario", name: "El Guacharito Millonario", color: "#38bdf8", count: 38, mult: 30 },
-  { id: "selva_plus", name: "Selva Plus", color: "#a855f7", count: 38, mult: 30 }
+  { id: "granjita", name: "La Granjita", color: "#10b981", mult: 30 },
+  { id: "lotto_activo", name: "Lotto Activo", color: "#e11d48", mult: 30 },
+  { id: "guacharo_activo", name: "Guácharo Activo", color: "#f59e0b", mult: 30 },
+  { id: "el_guacharito_millonario", name: "El Guacharito Millonario", color: "#38bdf8", mult: 30 },
+  { id: "selva_plus", name: "Selva Plus", color: "#a855f7", mult: 30 }
 ];
 
-const STORAGE_KEY = "simulador_ruleta_vivo_v1";
+const STORAGE_KEY = "simulador_ruleta_vivo_v2";
+
+function getCatalog(rId) {
+  return CATALOGS_BY_ROULETTE[rId] || BASE_38;
+}
+
+function normalizeCode(code) {
+  const s = String(code ?? "").trim().toUpperCase();
+  if (s === "0" || s === "00" || s === "A" || s === "B") return s;
+  const n = parseInt(s, 10);
+  if (!Number.isNaN(n)) {
+    if (n === 0) return "0";
+    return n < 10 ? String(n).padStart(2, "0") : String(n);
+  }
+  return s;
+}
 
 function defaultRouletteState() {
   const slots = {};
@@ -700,13 +756,16 @@ function saveState() {
   } catch (e) {}
 }
 
-function getAnimalByCode(code) {
-  return ANIMALS_38.find((a) => a[0] === String(code)) || null;
+function getAnimalByCode(rId, code) {
+  const norm = normalizeCode(code);
+  const cat = getCatalog(rId);
+  return cat.find((a) => a[0] === norm) || null;
 }
 
 function getCellToneClass(code) {
-  const s = String(code);
+  const s = normalizeCode(code);
   if (s === "0" || s === "00") return "tone-green";
+  if (s === "A" || s === "B") return "tone-special";
   const num = parseInt(s, 10);
   if (!Number.isNaN(num)) {
     return num % 2 === 1 ? "tone-red" : "tone-dark";
@@ -737,15 +796,16 @@ function getNextTargetHour(st) {
 }
 
 function computePossibleNumberForHour(rId, st, targetHour) {
+  const cat = getCatalog(rId);
   const recorded = [];
   HOURS.forEach((h) => {
     const slot = st.slots[h];
-    if (slot && slot.code) recorded.push(String(slot.code));
+    if (slot && slot.code) recorded.push(normalizeCode(slot.code));
   });
-  (st.historyLog || []).forEach((c) => recorded.push(String(c)));
+  (st.historyLog || []).forEach((c) => recorded.push(normalizeCode(c)));
 
   const counts = {};
-  ANIMALS_38.forEach(([code]) => {
+  cat.forEach(([code]) => {
     counts[code] = 0;
   });
   recorded.forEach((c) => {
@@ -755,14 +815,14 @@ function computePossibleNumberForHour(rId, st, targetHour) {
   const rouletteIdx = ROULETTES.findIndex((r) => r.id === rId);
   const hourIdx = Math.max(0, HOURS.indexOf(targetHour));
   const lastCode = recorded.length > 0 ? recorded[recorded.length - 1] : null;
-  const lastIdx = lastCode ? ANIMALS_38.findIndex((a) => a[0] === lastCode) : -1;
+  const lastIdx = lastCode ? cat.findIndex((a) => a[0] === lastCode) : -1;
 
-  let bestCode = ANIMALS_38[(rouletteIdx * 7 + hourIdx * 3) % ANIMALS_38.length][0];
+  let bestCode = cat[(rouletteIdx * 7 + hourIdx * 3) % cat.length][0];
   let bestScore = -Infinity;
 
-  ANIMALS_38.forEach(([code], idx) => {
+  cat.forEach(([code], idx) => {
     const freq = counts[code] || 0;
-    const distanceFromLast = lastIdx >= 0 ? ((idx - lastIdx + ANIMALS_38.length) % ANIMALS_38.length) : idx;
+    const distanceFromLast = lastIdx >= 0 ? ((idx - lastIdx + cat.length) % cat.length) : idx;
     const wave = ((idx + rouletteIdx * 5 + hourIdx * 11) % 9) * 1.4;
     const score = (10 - freq * 3) + (distanceFromLast * 0.65) + wave;
     if (score > bestScore) {
@@ -771,11 +831,11 @@ function computePossibleNumberForHour(rId, st, targetHour) {
     }
   });
 
-  const info = getAnimalByCode(bestCode) || [bestCode, "Registrado"];
+  const info = getAnimalByCode(rId, bestCode) || [bestCode, "Registrado"];
   const totalObs = recorded.length;
   const freqChosen = counts[bestCode] || 0;
   const reason = totalObs === 0
-    ? `Calculado para ${targetHour} en ${ROULETTES[rouletteIdx]?.name || rId} (base inicial de franja).`
+    ? `Calculado para ${targetHour} sobre ${cat.length} opciones de ${ROULETTES[rouletteIdx]?.name || rId}.`
     : `Basado en ${totalObs} resultados previos de la ruleta (${freqChosen} apariciones previas de ${bestCode}; rota al avanzar la hora).`;
 
   return {
@@ -786,14 +846,15 @@ function computePossibleNumberForHour(rId, st, targetHour) {
   };
 }
 
-function randomAnimal() {
-  const idx = Math.floor(Math.random() * ANIMALS_38.length);
-  return { code: ANIMALS_38[idx][0], name: ANIMALS_38[idx][1] };
+function randomAnimal(rId) {
+  const cat = getCatalog(rId);
+  const idx = Math.floor(Math.random() * cat.length);
+  return { code: cat[idx][0], name: cat[idx][1] };
 }
 
 function pushHistory(st, code) {
   if (!code) return;
-  st.historyLog.push(String(code));
+  st.historyLog.push(normalizeCode(code));
   if (st.historyLog.length > 200) {
     st.historyLog = st.historyLog.slice(-200);
   }
@@ -810,9 +871,9 @@ async function syncResultsJson(silent = false) {
         const incomingSlots = data.roulettes[rId];
         Object.keys(incomingSlots).forEach((hour) => {
           const item = incomingSlots[hour];
-          if (item && item.code) {
-            const found = getAnimalByCode(item.code);
-            const codeVal = found ? found[0] : String(item.code);
+          if (item && item.code !== null && item.code !== undefined) {
+            const found = getAnimalByCode(rId, item.code);
+            const codeVal = found ? found[0] : normalizeCode(item.code);
             const nameVal = found ? found[1] : (item.name || "Registrado");
             appState.roulettes[rId].slots[hour] = {
               status: "Oficial",
@@ -836,10 +897,11 @@ async function syncResultsJson(silent = false) {
 
 function toggleCode(rId, code) {
   const st = appState.roulettes[rId];
-  if (st.ticket[code] !== undefined) {
-    delete st.ticket[code];
+  const norm = normalizeCode(code);
+  if (st.ticket[norm] !== undefined) {
+    delete st.ticket[norm];
   } else {
-    st.ticket[code] = 10;
+    st.ticket[norm] = 10;
   }
   saveState();
   render();
@@ -847,8 +909,9 @@ function toggleCode(rId, code) {
 
 function pickRandom(rId, n) {
   const st = appState.roulettes[rId];
-  const pool = ANIMALS_38.map((a) => a[0]);
-  for (let i = 0; i < n; i++) {
+  const pool = getCatalog(rId).map((a) => a[0]);
+  const count = Math.min(n, pool.length);
+  for (let i = 0; i < count; i++) {
     const pick = pool[Math.floor(Math.random() * pool.length)];
     if (st.ticket[pick] === undefined) st.ticket[pick] = 10;
   }
@@ -864,11 +927,12 @@ function clearTicket(rId) {
 
 function updateTicketAmount(rId, code, val) {
   const st = appState.roulettes[rId];
+  const norm = normalizeCode(code);
   const num = Math.max(0, Number(val) || 0);
   if (num === 0) {
-    delete st.ticket[code];
+    delete st.ticket[norm];
   } else {
-    st.ticket[code] = num;
+    st.ticket[norm] = num;
   }
   saveState();
   render();
@@ -896,7 +960,7 @@ function executeSingleBet(rId, mult = 30) {
     return { ok: false, msg: "Saldo insuficiente para cubrir el monto total de la jugada." };
   }
 
-  const draw = randomAnimal();
+  const draw = randomAnimal(rId);
   pushHistory(st, draw.code);
   st.balance -= totalBet;
   st.stats.spins += 1;
@@ -1002,7 +1066,7 @@ function simulateNRounds(rId, n) {
   render();
 
   const repRows = selectedCodes.map((c) => {
-    const info = getAnimalByCode(c);
+    const info = getAnimalByCode(rId, c);
     const label = info ? `${info[0]} ${info[1]}` : c;
     return `<li><strong>${label}:</strong> salió ${repetitions[c]} vez/veces</li>`;
   }).join("");
@@ -1036,10 +1100,11 @@ function renderTabs() {
   const nav = document.getElementById("rouletteTabs");
   nav.innerHTML = ROULETTES.map((r) => {
     const active = appState.activeId === r.id ? "active" : "";
+    const totalOpts = getCatalog(r.id).length;
     return `
       <button class="tab-btn ${active}" data-tab="${r.id}" style="--tab-color:${r.color};">
         <span class="tab-title">${r.name}</span>
-        <span class="tab-sub">38 opciones • Pago 30x</span>
+        <span class="tab-sub">${totalOpts} opciones • Pago 30x</span>
       </button>
     `;
   }).join("");
@@ -1058,6 +1123,7 @@ function render() {
   const container = document.getElementById("mainContent");
 
   const rObj = ROULETTES.find((r) => r.id === appState.activeId) || ROULETTES[0];
+  const cat = getCatalog(rObj.id);
   const st = appState.roulettes[rObj.id];
   const nextInfo = getNextTargetHour(st);
   const possible = computePossibleNumberForHour(rObj.id, st, nextInfo.hour);
@@ -1093,7 +1159,7 @@ function render() {
     `;
   }).join("");
 
-  const boardHtml = ANIMALS_38.map(([code, name]) => {
+  const boardHtml = cat.map(([code, name]) => {
     const isSel = st.ticket[code] !== undefined;
     const isPred = possible.code === code;
     const toneClass = getCellToneClass(code);
@@ -1108,7 +1174,7 @@ function render() {
   const ticketHtml = selectedCodes.length === 0
     ? `<p style="color:var(--muted);">No has elegido animalitos en ${rObj.name}.</p>`
     : selectedCodes.map((code) => {
-        const info = getAnimalByCode(code);
+        const info = getAnimalByCode(rObj.id, code);
         const label = info ? `${info[0]} ${info[1]}` : code;
         return `
           <div class="ticket-item">
@@ -1128,7 +1194,7 @@ function render() {
       <div class="panel-top">
         <div>
           <h2 style="margin:0;color:${rObj.color};">${rObj.name}</h2>
-          <div style="color:var(--muted);font-size:0.88rem;">12 franjas horarias (08:00 AM – 07:00 PM) • Multiplicador 30x</div>
+          <div style="color:var(--muted);font-size:0.88rem;">12 franjas horarias (08:00 AM – 07:00 PM) • ${cat.length} opciones • Multiplicador 30x</div>
         </div>
         <button class="btn" id="btnPickPossible" style="border-color:var(--gold);color:#fde047;">Agregar posible (${possible.code}) al ticket</button>
       </div>
@@ -1171,7 +1237,7 @@ function render() {
     <div class="grid-2">
       <section class="panel">
         <div class="panel-top">
-          <h3 style="margin:0;">Tablero de 38 Casillas</h3>
+          <h3 style="margin:0;">Tablero de ${cat.length} Casillas</h3>
           <div class="controls">
             <button class="btn" id="btnPick3">+3 azar</button>
             <button class="btn" id="btnPick7">+7 azar</button>
