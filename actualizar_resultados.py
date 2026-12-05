@@ -13,16 +13,22 @@ HORARIOS = [
     "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM",
 ]
 
-RULETAS = ["granjita", "lotto_activo", "lotto_rey", "selva_plus"]
+RULETAS = [
+    "granjita",
+    "lotto_activo",
+    "guacharo_activo",
+    "guacharo_millonario",
+    "selva_plus",
+]
 
-# Encabezados exactos de seccion para evitar confundir Lotto Activo con Lotto Activo 2 o Lotto Activo Int
 SECCIONES_RULETA = [
     ("lotto_activo", "Resultados Lotto Activo el dia"),
     ("granjita", "Resultados La Granjita el dia"),
+    ("guacharo_activo", "Resultados Guacharo Activo el dia"),
+    ("guacharo_millonario", "Resultados El Guacharito Millonario el dia"),
     ("selva_plus", "Resultados Selva Plus el dia"),
 ]
 
-# Palabras que marcan el inicio de otra ruleta y cortan la seccion actual
 MARCADORES_FIN_SECCION = [
     "Resultados Lotto Activo el dia",
     "Resultados La Granjita el dia",
@@ -113,7 +119,6 @@ def extraer_bloque_seccion(texto: str, marcador_inicio: str) -> str:
 
 
 def parsear_sorteos_bloque(bloque: str, permitir_cuarto_hora: bool = False) -> dict[str, dict]:
-    # En la pagina aparece: "15 Zorro 08:00 AM"
     patron = re.compile(
         r"\b(00|\d{1,2})\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)?)\s+(\d{1,2}:\d{2}\s*(?:AM|PM))",
         re.IGNORECASE,
