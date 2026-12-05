@@ -5,7 +5,12 @@ from html import unescape
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-URL_LOTTO_ACTIVO = "https://www.lottoactivo.com/resultados/animalitos/"
+FUENTES = {
+    "lotto_activo": "https://www.lottoactivo.com/resultados/animalitos/",
+    "selva_plus": "https://www.selvaplus.com/",
+    "granjita": "https://lagranjita.com/",
+    # Lotto Rey omitido mientras la web esté caída; conserva lo que haya en resultados.json
+}
 
 HORARIOS = [
     "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
@@ -77,7 +82,7 @@ def obtener_html(url: str) -> str | None:
         return None
 
 
-def extraer_resultados_lotto_activo(html: str) -> dict[str, dict]:
+def extraer_resultados_html(html: str) -> dict[str, dict]:
     texto = re.sub(r"<script.*?</script>", " ", html, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<style.*?</style>", " ", texto, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<[^>]+>", " ", texto)
@@ -120,7 +125,11 @@ def main() -> None:
     base = estructura_base(fecha_hoy, ve_now)
 
     es_mismo_dia = data.get("date") == fecha_hoy
-    roulettes_prev = data.get("roulettes", {}) if es_mismo_dia and isinstance(data.get("roulettes"), dict) else {}
+    roulettes_prev = (
+        data.get("roulettes", {})
+        if es_mismo_dia and isinstance(data.get("roulettes"), dict)
+        else {}
+    )
 
     for ruleta in RULETAS:
         prev_slots = roulettes_prev.get(ruleta, {}) if isinstance(roulettes_prev.get(ruleta), dict) else {}
@@ -132,15 +141,14 @@ def main() -> None:
                     "name": prev_item.get("name"),
                 }
 
-    html = obtener_html(URL_LOTTO_ACTIVO)
-    detectados_la = extraer_resultados_lotto_activo(html) if html else {}
-
-    for hora, sorteo in detectados_la.items():
-        actual_slot = base["roulettes"]["lotto_activo"][hora]
-        if actual_slot["code"] is None or actual_slot["name"] is None or actual_slot != sorteo:
-            base["roulettes"]["lotto_activo"][hora] = sorteo
-
-    print(f"Lotto Activo horarios detectados en HTML: {len(detectados_la)}")
+    for ruleta, url in FUENTES.items():
+        html = obtener_html(url)
+        detectados = extraer_resultados_html(html) if html else {}
+        for hora, sorteo in detectados.items():
+            actual_slot = base["roulettes"][ruleta][hora]
+            if actual_slot["code"] is None or actual_slot["name"] is None or actual_slot != sorteo:
+                base["roulettes"][ruleta][hora] = sorteo
+        print(f"{ruleta}: {len(detectados)} horarios detectados en HTML.")
 
     with open("resultados.json", "w", encoding="utf-8") as f:
         json.dump(base, f, ensure_ascii=False, indent=2)
