@@ -20,20 +20,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Actualizar marca de ejecucion en resultados.json
-        run: |
-          python -c '
-          import json
-          from datetime import datetime, timezone, timedelta
-
-          ve_time = datetime.now(timezone(timedelta(hours=-4)))
-          with open("resultados.json", "r", encoding="utf-8") as f:
-              data = json.load(f)
-
-          data["last_run_ve"] = ve_time.strftime("%Y-%m-%d %H:%M:%S")
-          with open("resultados.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
-          '
+      - name: Ejecutar script de resultados
+        run: python actualizar_resultados.py
 
       - name: Guardar cambios en el repositorio
         run: |
