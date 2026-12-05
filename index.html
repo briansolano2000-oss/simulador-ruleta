@@ -810,4 +810,449 @@ function executeSingleBet(rId, mult = 30) {
   if (codes.length === 0 || totalBet <= 0) {
     return { ok: false, msg: "Selecciona al menos un animalito con monto mayor a 0." };
   }
-  if (totalBet > st.balance
+  if (totalBet > st.balance) {
+    return { ok: false, msg: "Saldo insuficiente para cubrir el monto total de la jugada." };
+  }
+
+  const draw = randomAnimal();
+  st.balance -= totalBet;
+  st.stats.spins += 1;
+  st.stats.wagered += totalBet;
+
+  let prize = 0;
+  if (st.ticket[draw.code]) {
+    prize = (Number(st.ticket[draw.code]) || 0) * mult;
+    st.balance += prize;
+    st.stats.hits += 1;
+    st.stats.returned += prize;
+    st.stats.streakMiss = 0;
+  } else {
+    st.stats.streakMiss += 1;
+    if (st.stats.streakMiss > st.stats.maxStreakMiss) {
+      st.stats.maxStreakMiss = st.stats.streakMiss;
+    }
+  }
+
+  return { ok: true, draw, totalBet, prize };
+}
+
+function simulateNextHour(rId) {
+  const st = appState.roulettes[rId];
+  const activeDate = ensureDateInArchive(st, st.selectedDate || getLocalDateStr());
+  const daySlots = st.archive[activeDate];
+  const targetHour = HOURS.find((h) => daySlots[h].status === "Pendiente");
+  if (!targetHour) {
+    alert(`Todas las franjas horarias de ${activeDate} ya tienen registro.`);
+    return;
+  }
+
+  const res = executeSingleBet(rId, 30);
+  if (!res.ok) {
+    alert(res.msg);
+    return;
+  }
+
+  daySlots[targetHour] = {
+    status: "Simulado",
+    code: res.draw.code,
+    name: res.draw.name,
+    emoji: res.draw.emoji,
+    recordedAt: new Date().toISOString()
+  };
+  saveState();
+  render();
+}
+
+function simulateRestOfDay(rId) {
+  const st = appState.roulettes[rId];
+  const activeDate = ensureDateInArchive(st, st.selectedDate || getLocalDateStr());
+  const daySlots = st.archive[activeDate];
+  const pending = HOURS.filter((h) => daySlots[h].status === "Pendiente");
+  if (pending.length === 0) {
+    alert(`No quedan horas pendientes por simular en ${activeDate}.`);
+    return;
+  }
+  for (const h of pending) {
+    const res = executeSingleBet(rId, 30);
+    if (!res.ok) {
+      alert(res.msg + " Se detuvo la simulación del resto del día.");
+      break;
+    }
+    daySlots[h] = {
+      status: "Simulado",
+      code: res.draw.code,
+      name: res.draw.name,
+      emoji: res.draw.emoji,
+      recordedAt: new Date().toISOString()
+    };
+  }
+  saveState();
+  render();
+}
+
+function simulateNRounds(rId, n) {
+  const st = appState.roulettes[rId];
+  const rounds = Math.max(1, Math.min(5000, Number(n) || 100));
+  const selectedCodes = Object.keys(st.ticket);
+  const perRoundBet = selectedCodes.reduce((acc, c) => acc + (Number(st.ticket[c]) || 0), 0);
+
+  if (selectedCodes.length === 0 || perRoundBet <= 0) {
+    alert("Elige al menos un animalito y define un monto antes de simular N rodadas.");
+    return;
+  }
+
+  const repetitions = {};
+  selectedCodes.forEach((c) => {
+    repetitions[c] = 0;
+  });
+
+  let actualRounds = 0;
+  let roundHits = 0;
+  let roundWagered = 0;
+  let roundReturned = 0;
+
+  for (let i = 0; i < rounds; i++) {
+    const res = executeSingleBet(rId, 30);
+    if (!res.ok) break;
+    actualRounds += 1;
+    roundWagered += res.totalBet;
+    roundReturned += res.prize;
+    if (res.prize > 0) roundHits += 1;
+    if (repetitions[res.draw.code] !== undefined) {
+      repetitions[res.draw.code] += 1;
+    }
+  }
+
+  saveState();
+  render();
+
+  const repRows = selectedCodes.map((c) => {
+    const info = getAnimalByCode(c);
+    const label = info ? `${info[2]} ${info[0]} ${info[1]}` : c;
+    return `<li><strong>${label}:</strong> salió ${repetitions[c]} vez/veces</li>`;
+  }).join("");
+
+  openModal(`
+    <h3>Resultado de ${actualRounds} rodadas simuladas</h3>
+    <p><strong>Total apostado en estas rodadas:</strong> ${roundWagered.toFixed(2)} Bs</p>
+    <p><strong>Total retornado en estas rodadas:</strong> ${roundReturned.toFixed(2)} Bs</p>
+    <p><strong>Rodadas con acierto:</strong> ${roundHits} de ${actualRounds}</p>
+    <p><strong>Saldo actual:</strong> ${st.balance.toFixed(2)} Bs</p>
+    <h4>Repeticiones de tus animalitos elegidos</h4>
+    <ul>${repRows}</ul>
+    <button class="btn primary" id="btnCloseModal">Cerrar</button>
+  `);
+}
+
+function openModal(html) {
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  box.innerHTML = html;
+  backdrop.classList.add("open");
+  const btn = document.getElementById("btnCloseModal");
+  if (btn) btn.onclick = closeModal;
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+function renderTabs() {
+  const nav = document.getElementById("rouletteTabs");
+  nav.innerHTML = ROULETTES.map((r) => {
+    const active = appState.activeId === r.id ? "active" : "";
+    return `
+      <button class="tab-btn ${active}" data-tab="${r.id}">
+        <span class="tab-title">${r.name}</span>
+        <span class="tab-sub">${r.sub}</span>
+      </button>
+    `;
+  }).join("");
+
+  nav.querySelectorAll(".tab-btn").forEach((b) => {
+    b.onclick = () => {
+      appState.activeId = b.dataset.tab;
+      saveState();
+      render();
+    };
+  });
+}
+
+function render() {
+  renderTabs();
+  const container = document.getElementById("mainContent");
+
+  const rObj = ROULETTES.find((r) => r.id === appState.activeId) || ROULETTES[0];
+  const st = appState.roulettes[rObj.id];
+  const todayStr = getLocalDateStr();
+  const activeDate = ensureDateInArchive(st, st.selectedDate || todayStr);
+  const sortedDates = Object.keys(st.archive).sort().reverse();
+  const daySlots = st.archive[activeDate];
+
+  const selectedCodes = Object.keys(st.ticket);
+  const totalTicket = selectedCodes.reduce((a, c) => a + (Number(st.ticket[c]) || 0), 0);
+
+  const hoursHtml = HOURS.map((h) => {
+    const slot = daySlots[h];
+    const badgeClass = slot.status === "Oficial"
+      ? "oficial"
+      : slot.status === "Simulado"
+        ? "simulado"
+        : "pendiente";
+    const resultText = slot.code
+      ? formatAnimalLabel(slot.code, slot.name, slot.emoji, rObj.id)
+      : "Pendiente / Sin registro";
+    const extraHora = rObj.adelantada30m
+      ? ` <span class="hora-nota">(${formatHoraAdelantada30m(h)})</span>`
+      : "";
+
+    return `
+      <div class="hour-card">
+        <div class="hour-top">
+          <span>${h}${extraHora}</span>
+          <span class="badge ${badgeClass}">${slot.status}</span>
+        </div>
+        <div class="hour-result">${resultText}</div>
+      </div>
+    `;
+  }).join("");
+
+  const historyDaysHtml = sortedDates.map((d) => {
+    const slotsForDay = st.archive[d] || {};
+    const recordedItems = HOURS
+      .filter((h) => slotsForDay[h] && slotsForDay[h].code)
+      .map((h) => {
+        const item = slotsForDay[h];
+        const horaTxt = rObj.adelantada30m ? `${h} (${formatHoraAdelantada30m(h)})` : h;
+        return `<span class="day-pill"><strong>${horaTxt}:</strong> ${formatAnimalLabel(item.code, item.name, item.emoji, rObj.id)} <em>(${item.status})</em></span>`;
+      });
+
+    const summaryContent = recordedItems.length > 0
+      ? `<div class="day-pills">${recordedItems.join("")}</div>`
+      : `<div style="color:var(--muted);font-size:0.86rem;">Sin sorteos registrados todavía en esta fecha.</div>`;
+
+    return `
+      <div class="day-card">
+        <div class="day-head">
+          <div>
+            <strong>Fecha: ${d}</strong> ${d === st.startDate ? '<span class="badge oficial">Inicio del historial</span>' : ''}
+          </div>
+          <button class="btn" data-select-date="${d}">${d === activeDate ? "Viendo esta fecha" : "Ver jornada"}</button>
+        </div>
+        ${summaryContent}
+      </div>
+    `;
+  }).join("");
+
+  const boardHtml = ANIMALS_38.map(([code, name, emoji]) => {
+    const isSel = st.ticket[code] !== undefined;
+    return `
+      <button class="cell ${isSel ? "selected" : ""}" data-code="${code}">
+        <div class="cell-head">
+          <span class="cell-num">${code}</span>
+          <span class="cell-emoji" aria-hidden="true">${emoji}</span>
+        </div>
+        <div class="cell-name">${name}</div>
+      </button>
+    `;
+  }).join("");
+
+  const ticketHtml = selectedCodes.length === 0
+    ? `<p style="color:var(--muted);">No has elegido animalitos en ${rObj.name}.</p>`
+    : selectedCodes.map((code) => {
+        const info = getAnimalByCode(code);
+        const label = info ? `${info[2]} ${info[0]} ${info[1]}` : code;
+        return `
+          <div class="ticket-item">
+            <span><strong>${label}</strong></span>
+            <input type="number" min="0" step="1" data-amt="${code}" value="${st.ticket[code]}" />
+          </div>
+        `;
+      }).join("");
+
+  const netDiff = st.balance - st.initialBalance;
+  const diagText = st.stats.spins === 0
+    ? "Aún no se han realizado simulaciones en esta ruleta. Selecciona casillas y define un monto para observar el comportamiento del saldo."
+    : `Rodadas ejecutadas: ${st.stats.spins} • Aciertos: ${st.stats.hits} • Racha máxima sin acierto: ${st.stats.maxStreakMiss} • Balance neto respecto al saldo inicial: ${netDiff >= 0 ? "+" : ""}${netDiff.toFixed(2)} Bs.`;
+
+  container.innerHTML = `
+    <section class="panel">
+      <div class="panel-top">
+        <div>
+          <h2 style="margin:0;">${rObj.name}</h2>
+          <div style="color:var(--muted);font-size:0.88rem;">Historial verificable desde ${st.startDate} • Jornada activa: ${activeDate} • Pago 30x</div>
+        </div>
+        <div class="saldo-box">
+          <div class="saldo-label">Saldo Disponible</div>
+          <div class="saldo-val">${st.balance.toFixed(2)} Bs</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btnNextHour">Simular siguiente hora</button>
+        <button class="btn" id="btnRestDay">Simular resto del día</button>
+        <label style="font-size:0.88rem;color:var(--muted);">Rodadas (N):
+          <input type="number" id="inputRounds" min="1" max="5000" value="100" />
+        </label>
+        <button class="btn success" id="btnSimN">Simular N rodadas</button>
+        <button class="btn" id="btnResetRoulette">Reiniciar ruleta</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-top">
+        <h3 style="margin:0;">Pizarra Horaria — ${rObj.name} (${activeDate})</h3>
+        <div class="controls">
+          <label style="font-size:0.85rem;color:var(--muted);">Fecha:
+            <select id="selectArchiveDate">
+              ${sortedDates.map((d) => `<option value="${d}" ${d === activeDate ? "selected" : ""}>${d}</option>`).join("")}
+            </select>
+          </label>
+          <input type="date" id="inputNewDate" value="${todayStr}" />
+          <button class="btn" id="btnAddDate">Abrir fecha</button>
+        </div>
+      </div>
+      <div class="hours-list">${hoursHtml}</div>
+    </section>
+
+    <section class="panel">
+      <h3 style="margin-top:0;">Historial Acumulado por Fecha — ${rObj.name}</h3>
+      <p style="color:var(--muted);font-size:0.88rem;margin-top:0;">Conserva los resultados verificables acumulados desde el inicio (${st.startDate}), día tras día.</p>
+      <div class="history-days">${historyDaysHtml}</div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-top">
+          <h3 style="margin:0;">Tablero de 38 Casillas</h3>
+          <div class="controls">
+            <button class="btn" id="btnPick3">+3 azar</button>
+            <button class="btn" id="btnPick7">+7 azar</button>
+            <button class="btn" id="btnClear">Limpiar</button>
+          </div>
+        </div>
+        <div class="board">${boardHtml}</div>
+      </section>
+
+      <section class="panel">
+        <h3 style="margin-top:0;">Ticket y Montos (${selectedCodes.length} elegidos)</h3>
+        <div class="controls" style="margin-bottom:10px;">
+          <input type="number" id="inputEqual" min="1" value="10" />
+          <button class="btn" id="btnEqual">Igualar monto</button>
+        </div>
+        <div>${ticketHtml}</div>
+        <p style="margin-top:12px;"><strong>Total por rodada:</strong> ${totalTicket.toFixed(2)} Bs</p>
+        <div class="diag-box" style="margin-top:14px;">
+          <strong>Diagnóstico de Saldo y Conducta</strong>
+          <p style="margin:6px 0 0;">${diagText}</p>
+        </div>
+      </section>
+    </div>
+  `;
+
+  container.querySelectorAll(".cell").forEach((btn) => {
+    btn.onclick = () => toggleCode(rObj.id, btn.dataset.code);
+  });
+
+  container.querySelectorAll("input[data-amt]").forEach((inp) => {
+    inp.onchange = (e) => updateTicketAmount(rObj.id, inp.dataset.amt, e.target.value);
+  });
+
+  container.querySelectorAll("button[data-select-date]").forEach((btn) => {
+    btn.onclick = () => {
+      st.selectedDate = btn.dataset.selectDate;
+      saveState();
+      render();
+    };
+  });
+
+  const selDate = document.getElementById("selectArchiveDate");
+  if (selDate) {
+    selDate.onchange = (e) => {
+      st.selectedDate = e.target.value;
+      saveState();
+      render();
+    };
+  }
+
+  const btnAddDate = document.getElementById("btnAddDate");
+  if (btnAddDate) {
+    btnAddDate.onclick = () => {
+      const val = document.getElementById("inputNewDate").value;
+      if (!val) return;
+      ensureDateInArchive(st, val);
+      st.selectedDate = val;
+      saveState();
+      render();
+    };
+  }
+
+  const btnNextHour = document.getElementById("btnNextHour");
+  if (btnNextHour) btnNextHour.onclick = () => simulateNextHour(rObj.id);
+
+  const btnRestDay = document.getElementById("btnRestDay");
+  if (btnRestDay) btnRestDay.onclick = () => simulateRestOfDay(rObj.id);
+
+  const btnSimN = document.getElementById("btnSimN");
+  if (btnSimN) {
+    btnSimN.onclick = () => {
+      const n = document.getElementById("inputRounds").value;
+      simulateNRounds(rObj.id, n);
+    };
+  }
+
+  const btnResetRoulette = document.getElementById("btnResetRoulette");
+  if (btnResetRoulette) {
+    btnResetRoulette.onclick = () => {
+      if (!confirm(`¿Reiniciar saldo, ticket y estadísticas de ${rObj.name}?`)) return;
+      const keepArchive = st.archive;
+      const keepStart = st.startDate;
+      const fresh = defaultRouletteState(keepStart);
+      fresh.archive = keepArchive;
+      fresh.selectedDate = activeDate;
+      appState.roulettes[rObj.id] = fresh;
+      saveState();
+      render();
+    };
+  }
+
+  const btnPick3 = document.getElementById("btnPick3");
+  if (btnPick3) btnPick3.onclick = () => pickRandom(rObj.id, 3);
+
+  const btnPick7 = document.getElementById("btnPick7");
+  if (btnPick7) btnPick7.onclick = () => pickRandom(rObj.id, 7);
+
+  const btnClear = document.getElementById("btnClear");
+  if (btnClear) btnClear.onclick = () => clearTicket(rObj.id);
+
+  const btnEqual = document.getElementById("btnEqual");
+  if (btnEqual) {
+    btnEqual.onclick = () => {
+      const amt = document.getElementById("inputEqual").value;
+      applyEqualAmount(rObj.id, amt);
+    };
+  }
+}
+
+document.getElementById("btnSync").onclick = () => syncResultsJson(true);
+document.getElementById("btnExportHistory").onclick = exportHistoryJson;
+document.getElementById("btnResetAll").onclick = () => {
+  if (!confirm("¿Reiniciar todo el estado del simulador?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  const today = getLocalDateStr();
+  appState = { activeId: "granjita", roulettes: {} };
+  ROULETTES.forEach((r) => {
+    appState.roulettes[r.id] = defaultRouletteState(today);
+  });
+  saveState();
+  render();
+};
+document.getElementById("modalBackdrop").onclick = (e) => {
+  if (e.target.id === "modalBackdrop") closeModal();
+};
+
+render();
+syncResultsJson(false);
+</script>
+</body>
+</html>
