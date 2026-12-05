@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Simulador de Ruleta y Conducta</title>
+<title>Observatorio Real de Ruletas y Conducta</title>
 <style>
   :root {
     --bg: #0b0f17;
@@ -127,7 +127,7 @@
 
   .tab-title {
     font-weight: 700;
-    font-size: 0.94rem;
+    font-size: 0.96rem;
     display: block;
   }
 
@@ -179,20 +179,15 @@
     align-items: center;
   }
 
-  .controls input[type="number"],
-  .controls input[type="date"],
-  .controls select {
+  .controls input[type="number"] {
+    width: 84px;
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--line);
     border-radius: 9px;
     padding: 8px 10px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     min-height: 40px;
-  }
-
-  .controls input[type="number"] {
-    width: 84px;
   }
 
   .hours-list {
@@ -229,14 +224,8 @@
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     font-weight: 700;
-  }
-
-  .hora-nota {
-    color: var(--warn);
-    font-size: 0.76rem;
-    font-weight: 600;
   }
 
   .badge {
@@ -263,46 +252,9 @@
   }
 
   .hour-result {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text);
     overflow-wrap: anywhere;
-  }
-
-  .history-days {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 12px;
-  }
-
-  .day-card {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-
-  .day-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .day-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .day-pill {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 5px 8px;
-    font-size: 0.82rem;
   }
 
   .grid-2 {
@@ -319,7 +271,7 @@
 
   .board {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
@@ -339,38 +291,18 @@
     cursor: pointer;
     text-align: left;
     color: var(--text);
-    min-height: 64px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: border-color 0.15s ease;
-  }
-
-  .cell:hover {
-    border-color: rgba(56, 189, 248, 0.55);
+    min-height: 52px;
   }
 
   .cell.selected {
     border-color: var(--accent);
     box-shadow: 0 0 0 1px var(--accent);
-    background: rgba(56, 189, 248, 0.14);
-  }
-
-  .cell-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
+    background: rgba(56, 189, 248, 0.12);
   }
 
   .cell-num {
     font-weight: 800;
     font-size: 0.95rem;
-  }
-
-  .cell-emoji {
-    font-size: 1.15rem;
-    line-height: 1;
   }
 
   .cell-name {
@@ -379,7 +311,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-top: 4px;
   }
 
   .ticket-item {
@@ -410,11 +341,6 @@
     font-size: 0.9rem;
   }
 
-  .sync-status {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -441,39 +367,11 @@
     overflow-y: auto;
   }
 
-  footer.site-footer {
-    margin-top: 24px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.88rem;
-    color: var(--muted);
-  }
-
-  footer.site-footer strong {
-    color: var(--text);
-  }
-
-  .footer-contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .footer-tag {
+  .future-note {
     background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 6px 10px;
-    color: var(--text);
-    font-size: 0.84rem;
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    padding: 16px;
   }
 </style>
 </head>
@@ -481,13 +379,11 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Simulador de Ruleta y Conducta</h1>
-      <p>La Granjita y Lotto Activo + Ruletas más grandes • Historial acumulativo verificable</p>
-      <div class="sync-status" id="syncStatus">Inicio verificable activo • Lectura automática de ./resultados.json</div>
+      <h1>Observatorio Real de Ruletas y Conducta</h1>
+      <p>38 Casillas • Pago 30x • Bitácora verificable y simulación bajo reglas reales</p>
     </div>
     <div class="controls">
       <button class="btn" id="btnSync">Sincronizar resultados.json</button>
-      <button class="btn" id="btnExportHistory">Exportar historial (.json)</button>
       <button class="btn" id="btnResetAll">Reiniciar todo</button>
     </div>
   </header>
@@ -495,16 +391,6 @@
   <nav class="roulette-tabs" id="rouletteTabs"></nav>
 
   <div id="mainContent"></div>
-
-  <footer class="site-footer" id="contacto">
-    <div>
-      <strong>Simulador de Ruleta y Conducta</strong> • Proyecto independiente de análisis y simulación
-    </div>
-    <div class="footer-contact">
-      <span class="footer-tag">Contacto: <strong>Por definir</strong> (correo / WhatsApp / red)</span>
-      <span class="footer-tag">Nota: Solo simulación y registro verificable</span>
-    </div>
-  </footer>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -513,16 +399,16 @@
 
 <script>
 const ANIMALS_38 = [
-  ["0", "Delfín", "🐬"], ["00", "Ballena", "🐋"],
-  ["01", "Carnero", "🐏"], ["02", "Toro", "🐂"], ["03", "Ciempiés", "🐛"], ["04", "Alacrán", "🦂"],
-  ["05", "León", "🦁"], ["06", "Rana", "🐸"], ["07", "Perico", "🦜"], ["08", "Ratón", "🐭"],
-  ["09", "Águila", "🦅"], ["10", "Tigre", "🐯"], ["11", "Gato", "🐱"], ["12", "Caballo", "🐴"],
-  ["13", "Mono", "🐒"], ["14", "Paloma", "🕊️"], ["15", "Zorro", "🦊"], ["16", "Oso", "🐻"],
-  ["17", "Pavo", "🦃"], ["18", "Burro", "🫏"], ["19", "Chivo", "🐐"], ["20", "Cochino", "🐷"],
-  ["21", "Gallo", "🐓"], ["22", "Camello", "🐪"], ["23", "Cebra", "🦓"], ["24", "Iguana", "🦎"],
-  ["25", "Gallina", "🐔"], ["26", "Vaca", "🐄"], ["27", "Perro", "🐕"], ["28", "Zamuro", "🦅"],
-  ["29", "Elefante", "🐘"], ["30", "Caimán", "🐊"], ["31", "Lapa", "🦫"], ["32", "Ardilla", "🐿️"],
-  ["33", "Pescado", "🐟"], ["34", "Venado", "🦌"], ["35", "Jirafa", "🦒"], ["36", "Culebra", "🐍"]
+  ["0", "Delfín"], ["00", "Ballena"],
+  ["01", "Carnero"], ["02", "Toro"], ["03", "Ciempiés"], ["04", "Alacrán"],
+  ["05", "León"], ["06", "Rana"], ["07", "Perico"], ["08", "Ratón"],
+  ["09", "Águila"], ["10", "Tigre"], ["11", "Gato"], ["12", "Caballo"],
+  ["13", "Mono"], ["14", "Paloma"], ["15", "Zorro"], ["16", "Oso"],
+  ["17", "Pavo"], ["18", "Burro"], ["19", "Chivo"], ["20", "Cochino"],
+  ["21", "Gallo"], ["22", "Camello"], ["23", "Cebra"], ["24", "Iguana"],
+  ["25", "Gallina"], ["26", "Vaca"], ["27", "Perro"], ["28", "Zamuro"],
+  ["29", "Elefante"], ["30", "Caimán"], ["31", "Lapa"], ["32", "Ardilla"],
+  ["33", "Pescado"], ["34", "Venado"], ["35", "Jirafa"], ["36", "Culebra"]
 ];
 
 const HOURS = [
@@ -532,41 +418,25 @@ const HOURS = [
 ];
 
 const ROULETTES = [
-  { id: "granjita", name: "La Granjita", sub: "Principal • Pago 30x", mult: 30 },
-  { id: "lotto_activo", name: "Lotto Activo", sub: "Principal • Pago 30x", mult: 30 },
-  { id: "guacharo_activo", name: "Guácharo Activo", sub: "Ruleta grande • Pago 30x", mult: 30 },
-  { id: "el_guacharito_millonario", name: "El Guacharito Millonario", sub: "Ruleta grande • +30m", mult: 30, adelantada30m: true },
-  { id: "selva_plus", name: "Selva Plus", sub: "Ruleta grande • Amplia", mult: 30 }
+  { id: "granjita", name: "La Granjita", count: 38, mult: 30 },
+  { id: "lotto_activo", name: "Lotto Activo", count: 38, mult: 30 },
+  { id: "lotto_rey", name: "Lotto Rey", count: 38, mult: 30 },
+  { id: "selva_plus", name: "Selva Plus", count: 38, mult: 30 },
+  { id: "futuras", name: "Próximas Etapas (75 / 100)", future: true }
 ];
 
-const STORAGE_KEY = "simulador_ruleta_v8";
+const STORAGE_KEY = "observatorio_ruletas_v4";
 
-function getLocalDateStr() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-function createEmptyDaySlots() {
+function defaultRouletteState() {
   const slots = {};
   HOURS.forEach((h) => {
-    slots[h] = { status: "Pendiente", code: null, name: null, emoji: null, recordedAt: null };
+    slots[h] = { status: "Pendiente", code: null, name: null };
   });
-  return slots;
-}
-
-function defaultRouletteState(startDate = getLocalDateStr()) {
-  const archive = {};
-  archive[startDate] = createEmptyDaySlots();
   return {
-    startDate,
-    selectedDate: startDate,
     balance: 1000,
     initialBalance: 1000,
     ticket: {},
-    archive,
+    slots,
     stats: {
       spins: 0,
       hits: 0,
@@ -578,44 +448,14 @@ function defaultRouletteState(startDate = getLocalDateStr()) {
   };
 }
 
-function ensureDateInArchive(st, dateStr) {
-  const target = dateStr || getLocalDateStr();
-  if (!st.startDate) st.startDate = target;
-  if (!st.archive) st.archive = {};
-  if (!st.archive[target]) {
-    st.archive[target] = createEmptyDaySlots();
-  }
-  if (!st.selectedDate || !st.archive[st.selectedDate]) {
-    st.selectedDate = target;
-  }
-  return target;
-}
-
 function loadState() {
-  const today = getLocalDateStr();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.roulettes) {
-        ROULETTES.forEach((r) => {
-          if (!parsed.roulettes[r.id]) {
-            parsed.roulettes[r.id] = defaultRouletteState(today);
-          } else {
-            ensureDateInArchive(parsed.roulettes[r.id], today);
-          }
-        });
-        if (!ROULETTES.some((r) => r.id === parsed.activeId)) {
-          parsed.activeId = "granjita";
-        }
-        return parsed;
-      }
-    }
+    if (raw) return JSON.parse(raw);
   } catch (e) {}
-
   const state = { activeId: "granjita", roulettes: {} };
-  ROULETTES.forEach((r) => {
-    state.roulettes[r.id] = defaultRouletteState(today);
+  ROULETTES.filter((r) => !r.future).forEach((r) => {
+    state.roulettes[r.id] = defaultRouletteState();
   });
   return state;
 }
@@ -632,124 +472,39 @@ function getAnimalByCode(code) {
   return ANIMALS_38.find((a) => a[0] === String(code)) || null;
 }
 
-function formatAnimalLabel(code, fallbackName, fallbackEmoji, rId = "") {
-  const c = String(code ?? "");
-  const found = getAnimalByCode(c);
-  if (rId === "el_guacharito_millonario") {
-    const n = fallbackName || (found ? found[1] : "Registrado");
-    const e = fallbackEmoji || (found ? found[2] : "🎯");
-    return `${e} ${c} — ${n}`;
-  }
-  if (found && rId !== "selva_plus") {
-    return `${found[2]} ${found[0]} — ${found[1]}`;
-  }
-  const n = fallbackName || (found ? found[1] : "Registrado");
-  const e = fallbackEmoji || (found ? found[2] : "🎯");
-  return `${e} ${c} — ${n}`;
-}
-
-function formatHoraAdelantada30m(franja) {
-  const match = /^(\d{2}):00\s+(AM|PM)$/.exec(franja);
-  return match ? `${match[1]}:30 ${match[2]}` : franja;
-}
-
 function randomAnimal() {
   const idx = Math.floor(Math.random() * ANIMALS_38.length);
-  return {
-    code: ANIMALS_38[idx][0],
-    name: ANIMALS_38[idx][1],
-    emoji: ANIMALS_38[idx][2]
-  };
+  return { code: ANIMALS_38[idx][0], name: ANIMALS_38[idx][1] };
 }
 
-function recordResultToArchive(rId, dateStr, hour, payload) {
-  const st = appState.roulettes[rId];
-  if (!st) return;
-  const d = ensureDateInArchive(st, dateStr || getLocalDateStr());
-  const c = String(payload.code);
-  const found = getAnimalByCode(c);
-  st.archive[d][hour] = {
-    status: payload.status || "Oficial",
-    code: c,
-    name: payload.name || (found ? found[1] : "Registrado"),
-    emoji: payload.emoji || (found ? found[2] : "🎯"),
-    recordedAt: payload.recordedAt || new Date().toISOString()
-  };
-  st.selectedDate = d;
-}
-
-function applyResultsPayload(data) {
-  if (!data || !data.roulettes) return false;
-  const targetDate = data.date || getLocalDateStr();
-  let updatedCount = 0;
-
-  Object.keys(data.roulettes).forEach((rId) => {
-    if (!appState.roulettes[rId]) return;
-    const incomingSlots = data.roulettes[rId];
-    Object.keys(incomingSlots).forEach((hour) => {
-      const item = incomingSlots[hour];
-      if (item && item.code) {
-        recordResultToArchive(rId, targetDate, hour, {
-          status: item.status || "Oficial",
-          code: item.code,
-          name: item.name,
-          emoji: item.emoji,
-          recordedAt: item.recordedAt || new Date().toISOString()
-        });
-        updatedCount += 1;
-      }
-    });
-  });
-
-  saveState();
-  const statusEl = document.getElementById("syncStatus");
-  if (statusEl) {
-    statusEl.textContent = `Historial sincronizado (${targetDate}) • ${updatedCount} registros cargados desde ./resultados.json`;
-  }
-  return true;
-}
-
-async function syncResultsJson(showAlertOnMissing = true) {
+async function syncResultsJson() {
   try {
     const res = await fetch("./resultados.json?t=" + Date.now());
     if (!res.ok) throw new Error("No encontrado");
     const data = await res.json();
-    const ok = applyResultsPayload(data);
-    render();
-    if (ok && showAlertOnMissing) {
-      alert("Historial actualizado desde resultados.json.");
+    if (data && data.roulettes) {
+      Object.keys(data.roulettes).forEach((rId) => {
+        if (!appState.roulettes[rId]) return;
+        const incomingSlots = data.roulettes[rId];
+        Object.keys(incomingSlots).forEach((hour) => {
+          const item = incomingSlots[hour];
+          if (item && item.code) {
+            const found = getAnimalByCode(item.code);
+            appState.roulettes[rId].slots[hour] = {
+              status: "Oficial",
+              code: found ? found[0] : String(item.code),
+              name: found ? found[1] : (item.name || "Registrado")
+            };
+          }
+        });
+      });
+      saveState();
+      render();
+      alert("resultados.json sincronizado.");
     }
   } catch (err) {
-    const statusEl = document.getElementById("syncStatus");
-    if (statusEl) {
-      statusEl.textContent = "Sin ./resultados.json todavía • El historial local acumula desde la fecha de inicio";
-    }
-    if (showAlertOnMissing) {
-      alert("Aún no hay un archivo resultados.json en esta carpeta. Tu historial acumulativo desde hoy sigue guardado en el navegador.");
-    }
+    alert("Aún no hay un archivo resultados.json externo en esta carpeta. Las horas sin dato oficial se mantienen como Pendiente.");
   }
-}
-
-function exportHistoryJson() {
-  const payload = {
-    exportedAt: new Date().toISOString(),
-    roulettes: {}
-  };
-  Object.keys(appState.roulettes).forEach((rId) => {
-    const st = appState.roulettes[rId];
-    payload.roulettes[rId] = {
-      startDate: st.startDate,
-      archive: st.archive,
-      stats: st.stats
-    };
-  });
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `historial-simulador-ruleta-${getLocalDateStr()}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 function toggleCode(rId, code) {
@@ -838,11 +593,9 @@ function executeSingleBet(rId, mult = 30) {
 
 function simulateNextHour(rId) {
   const st = appState.roulettes[rId];
-  const activeDate = ensureDateInArchive(st, st.selectedDate || getLocalDateStr());
-  const daySlots = st.archive[activeDate];
-  const targetHour = HOURS.find((h) => daySlots[h].status === "Pendiente");
+  const targetHour = HOURS.find((h) => st.slots[h].status === "Pendiente");
   if (!targetHour) {
-    alert(`Todas las franjas horarias de ${activeDate} ya tienen registro.`);
+    alert("Todas las franjas horarias de hoy ya tienen registro.");
     return;
   }
 
@@ -852,12 +605,10 @@ function simulateNextHour(rId) {
     return;
   }
 
-  daySlots[targetHour] = {
+  st.slots[targetHour] = {
     status: "Simulado",
     code: res.draw.code,
-    name: res.draw.name,
-    emoji: res.draw.emoji,
-    recordedAt: new Date().toISOString()
+    name: res.draw.name
   };
   saveState();
   render();
@@ -865,11 +616,9 @@ function simulateNextHour(rId) {
 
 function simulateRestOfDay(rId) {
   const st = appState.roulettes[rId];
-  const activeDate = ensureDateInArchive(st, st.selectedDate || getLocalDateStr());
-  const daySlots = st.archive[activeDate];
-  const pending = HOURS.filter((h) => daySlots[h].status === "Pendiente");
+  const pending = HOURS.filter((h) => st.slots[h].status === "Pendiente");
   if (pending.length === 0) {
-    alert(`No quedan horas pendientes por simular en ${activeDate}.`);
+    alert("No quedan horas pendientes por simular hoy.");
     return;
   }
   for (const h of pending) {
@@ -878,12 +627,10 @@ function simulateRestOfDay(rId) {
       alert(res.msg + " Se detuvo la simulación del resto del día.");
       break;
     }
-    daySlots[h] = {
+    st.slots[h] = {
       status: "Simulado",
       code: res.draw.code,
-      name: res.draw.name,
-      emoji: res.draw.emoji,
-      recordedAt: new Date().toISOString()
+      name: res.draw.name
     };
   }
   saveState();
@@ -928,7 +675,7 @@ function simulateNRounds(rId, n) {
 
   const repRows = selectedCodes.map((c) => {
     const info = getAnimalByCode(c);
-    const label = info ? `${info[2]} ${info[0]} ${info[1]}` : c;
+    const label = info ? `${info[0]} ${info[1]}` : c;
     return `<li><strong>${label}:</strong> salió ${repetitions[c]} vez/veces</li>`;
   }).join("");
 
@@ -961,10 +708,11 @@ function renderTabs() {
   const nav = document.getElementById("rouletteTabs");
   nav.innerHTML = ROULETTES.map((r) => {
     const active = appState.activeId === r.id ? "active" : "";
+    const sub = r.future ? "Guácharo / 75-100" : "38 opciones • Pago 30x";
     return `
       <button class="tab-btn ${active}" data-tab="${r.id}">
         <span class="tab-title">${r.name}</span>
-        <span class="tab-sub">${r.sub}</span>
+        <span class="tab-sub">${sub}</span>
       </button>
     `;
   }).join("");
@@ -978,38 +726,47 @@ function renderTabs() {
   });
 }
 
+function renderFutureTab() {
+  return `
+    <section class="panel">
+      <h2>Próximas Etapas — Ruletas de Mayor Cantidad de Números</h2>
+      <div class="future-note">
+        <p><strong>Enfoque planificado:</strong> Una vez consolidada la operación diaria y la actualización automática de las 4 ruletas de 38 opciones, se incorporarán apartados específicos para ruletas populares de mayor rango (como <strong>Guácharo Activo</strong> y variantes de <strong>75 o 100 números</strong>).</p>
+        <p>Cada formato conservará su propio historial, tablero ampliado, pago correspondiente y registro de saldo y conducta, sin promesas ni porcentajes de ganancia artificiales.</p>
+      </div>
+    </section>
+  `;
+}
+
 function render() {
   renderTabs();
   const container = document.getElementById("mainContent");
 
+  if (appState.activeId === "futuras") {
+    container.innerHTML = renderFutureTab();
+    return;
+  }
+
   const rObj = ROULETTES.find((r) => r.id === appState.activeId) || ROULETTES[0];
   const st = appState.roulettes[rObj.id];
-  const todayStr = getLocalDateStr();
-  const activeDate = ensureDateInArchive(st, st.selectedDate || todayStr);
-  const sortedDates = Object.keys(st.archive).sort().reverse();
-  const daySlots = st.archive[activeDate];
-
   const selectedCodes = Object.keys(st.ticket);
   const totalTicket = selectedCodes.reduce((a, c) => a + (Number(st.ticket[c]) || 0), 0);
 
   const hoursHtml = HOURS.map((h) => {
-    const slot = daySlots[h];
+    const slot = st.slots[h];
     const badgeClass = slot.status === "Oficial"
       ? "oficial"
       : slot.status === "Simulado"
         ? "simulado"
         : "pendiente";
     const resultText = slot.code
-      ? formatAnimalLabel(slot.code, slot.name, slot.emoji, rObj.id)
+      ? `${slot.code} — ${slot.name}`
       : "Pendiente / Sin registro";
-    const extraHora = rObj.adelantada30m
-      ? ` <span class="hora-nota">(${formatHoraAdelantada30m(h)})</span>`
-      : "";
 
     return `
       <div class="hour-card">
         <div class="hour-top">
-          <span>${h}${extraHora}</span>
+          <span>${h}</span>
           <span class="badge ${badgeClass}">${slot.status}</span>
         </div>
         <div class="hour-result">${resultText}</div>
@@ -1017,41 +774,11 @@ function render() {
     `;
   }).join("");
 
-  const historyDaysHtml = sortedDates.map((d) => {
-    const slotsForDay = st.archive[d] || {};
-    const recordedItems = HOURS
-      .filter((h) => slotsForDay[h] && slotsForDay[h].code)
-      .map((h) => {
-        const item = slotsForDay[h];
-        const horaTxt = rObj.adelantada30m ? `${h} (${formatHoraAdelantada30m(h)})` : h;
-        return `<span class="day-pill"><strong>${horaTxt}:</strong> ${formatAnimalLabel(item.code, item.name, item.emoji, rObj.id)} <em>(${item.status})</em></span>`;
-      });
-
-    const summaryContent = recordedItems.length > 0
-      ? `<div class="day-pills">${recordedItems.join("")}</div>`
-      : `<div style="color:var(--muted);font-size:0.86rem;">Sin sorteos registrados todavía en esta fecha.</div>`;
-
-    return `
-      <div class="day-card">
-        <div class="day-head">
-          <div>
-            <strong>Fecha: ${d}</strong> ${d === st.startDate ? '<span class="badge oficial">Inicio del historial</span>' : ''}
-          </div>
-          <button class="btn" data-select-date="${d}">${d === activeDate ? "Viendo esta fecha" : "Ver jornada"}</button>
-        </div>
-        ${summaryContent}
-      </div>
-    `;
-  }).join("");
-
-  const boardHtml = ANIMALS_38.map(([code, name, emoji]) => {
+  const boardHtml = ANIMALS_38.map(([code, name]) => {
     const isSel = st.ticket[code] !== undefined;
     return `
       <button class="cell ${isSel ? "selected" : ""}" data-code="${code}">
-        <div class="cell-head">
-          <span class="cell-num">${code}</span>
-          <span class="cell-emoji" aria-hidden="true">${emoji}</span>
-        </div>
+        <div class="cell-num">${code}</div>
         <div class="cell-name">${name}</div>
       </button>
     `;
@@ -1061,7 +788,7 @@ function render() {
     ? `<p style="color:var(--muted);">No has elegido animalitos en ${rObj.name}.</p>`
     : selectedCodes.map((code) => {
         const info = getAnimalByCode(code);
-        const label = info ? `${info[2]} ${info[0]} ${info[1]}` : code;
+        const label = info ? `${info[0]} ${info[1]}` : code;
         return `
           <div class="ticket-item">
             <span><strong>${label}</strong></span>
@@ -1080,7 +807,7 @@ function render() {
       <div class="panel-top">
         <div>
           <h2 style="margin:0;">${rObj.name}</h2>
-          <div style="color:var(--muted);font-size:0.88rem;">Historial verificable desde ${st.startDate} • Jornada activa: ${activeDate} • Pago 30x</div>
+          <div style="color:var(--muted);font-size:0.88rem;">12 franjas horarias (08:00 AM – 07:00 PM) • Multiplicador 30x</div>
         </div>
         <div class="saldo-box">
           <div class="saldo-label">Saldo Disponible</div>
@@ -1100,25 +827,8 @@ function render() {
     </section>
 
     <section class="panel">
-      <div class="panel-top">
-        <h3 style="margin:0;">Pizarra Horaria — ${rObj.name} (${activeDate})</h3>
-        <div class="controls">
-          <label style="font-size:0.85rem;color:var(--muted);">Fecha:
-            <select id="selectArchiveDate">
-              ${sortedDates.map((d) => `<option value="${d}" ${d === activeDate ? "selected" : ""}>${d}</option>`).join("")}
-            </select>
-          </label>
-          <input type="date" id="inputNewDate" value="${todayStr}" />
-          <button class="btn" id="btnAddDate">Abrir fecha</button>
-        </div>
-      </div>
+      <h3 style="margin-top:0;">Historial Horario — ${rObj.name}</h3>
       <div class="hours-list">${hoursHtml}</div>
-    </section>
-
-    <section class="panel">
-      <h3 style="margin-top:0;">Historial Acumulado por Fecha — ${rObj.name}</h3>
-      <p style="color:var(--muted);font-size:0.88rem;margin-top:0;">Conserva los resultados verificables acumulados desde el inicio (${st.startDate}), día tras día.</p>
-      <div class="history-days">${historyDaysHtml}</div>
     </section>
 
     <div class="grid-2">
@@ -1158,93 +868,30 @@ function render() {
     inp.onchange = (e) => updateTicketAmount(rObj.id, inp.dataset.amt, e.target.value);
   });
 
-  container.querySelectorAll("button[data-select-date]").forEach((btn) => {
-    btn.onclick = () => {
-      st.selectedDate = btn.dataset.selectDate;
-      saveState();
-      render();
-    };
-  });
-
-  const selDate = document.getElementById("selectArchiveDate");
-  if (selDate) {
-    selDate.onchange = (e) => {
-      st.selectedDate = e.target.value;
-      saveState();
-      render();
-    };
-  }
-
-  const btnAddDate = document.getElementById("btnAddDate");
-  if (btnAddDate) {
-    btnAddDate.onclick = () => {
-      const val = document.getElementById("inputNewDate").value;
-      if (!val) return;
-      ensureDateInArchive(st, val);
-      st.selectedDate = val;
-      saveState();
-      render();
-    };
-  }
-
-  const btnNextHour = document.getElementById("btnNextHour");
-  if (btnNextHour) btnNextHour.onclick = () => simulateNextHour(rObj.id);
-
-  const btnRestDay = document.getElementById("btnRestDay");
-  if (btnRestDay) btnRestDay.onclick = () => simulateRestOfDay(rObj.id);
-
-  const btnSimN = document.getElementById("btnSimN");
-  if (btnSimN) {
-    btnSimN.onclick = () => {
-      const n = document.getElementById("inputRounds").value;
-      simulateNRounds(rObj.id, n);
-    };
-  }
-
-  const btnResetRoulette = document.getElementById("btnResetRoulette");
-  if (btnResetRoulette) {
-    btnResetRoulette.onclick = () => {
-      if (!confirm(`¿Reiniciar saldo, ticket y estadísticas de ${rObj.name}?`)) return;
-      const keepArchive = st.archive;
-      const keepStart = st.startDate;
-      const fresh = defaultRouletteState(keepStart);
-      fresh.archive = keepArchive;
-      fresh.selectedDate = activeDate;
-      appState.roulettes[rObj.id] = fresh;
-      saveState();
-      render();
-    };
-  }
-
-  const btnPick3 = document.getElementById("btnPick3");
-  if (btnPick3) btnPick3.onclick = () => pickRandom(rObj.id, 3);
-
-  const btnPick7 = document.getElementById("btnPick7");
-  if (btnPick7) btnPick7.onclick = () => pickRandom(rObj.id, 7);
-
-  const btnClear = document.getElementById("btnClear");
-  if (btnClear) btnClear.onclick = () => clearTicket(rObj.id);
-
-  const btnEqual = document.getElementById("btnEqual");
-  if (btnEqual) {
-    btnEqual.onclick = () => {
-      const amt = document.getElementById("inputEqual").value;
-      applyEqualAmount(rObj.id, amt);
-    };
-  }
+  document.getElementById("btnPick3").onclick = () => pickRandom(rObj.id, 3);
+  document.getElementById("btnPick7").onclick = () => pickRandom(rObj.id, 7);
+  document.getElementById("btnClear").onclick = () => clearTicket(rObj.id);
+  document.getElementById("btnEqual").onclick = () => {
+    const amt = document.getElementById("inputEqual").value;
+    applyEqualAmount(rObj.id, amt);
+  };
+  document.getElementById("btnNextHour").onclick = () => simulateNextHour(rObj.id);
+  document.getElementById("btnRestDay").onclick = () => simulateRestOfDay(rObj.id);
+  document.getElementById("btnSimN").onclick = () => {
+    const n = document.getElementById("inputRounds").value;
+    simulateNRounds(rObj.id, n);
+  };
+  document.getElementById("btnResetRoulette").onclick = () => {
+    appState.roulettes[rObj.id] = defaultRouletteState();
+    saveState();
+    render();
+  };
 }
 
-document.getElementById("btnSync").onclick = () => syncResultsJson(true);
-document.getElementById("btnExportHistory").onclick = exportHistoryJson;
+document.getElementById("btnSync").onclick = syncResultsJson;
 document.getElementById("btnResetAll").onclick = () => {
-  if (!confirm("¿Reiniciar todo el estado del simulador?")) return;
   localStorage.removeItem(STORAGE_KEY);
-  const today = getLocalDateStr();
-  appState = { activeId: "granjita", roulettes: {} };
-  ROULETTES.forEach((r) => {
-    appState.roulettes[r.id] = defaultRouletteState(today);
-  });
-  saveState();
+  appState = loadState();
   render();
 };
 document.getElementById("modalBackdrop").onclick = (e) => {
@@ -1252,7 +899,6 @@ document.getElementById("modalBackdrop").onclick = (e) => {
 };
 
 render();
-syncResultsJson(false);
 </script>
 </body>
 </html>
