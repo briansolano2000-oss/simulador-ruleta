@@ -26,6 +26,10 @@
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -104,6 +108,32 @@
     color: #04130c;
     border: none;
     box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      box-shadow:
+        0 0 10px rgba(245, 158, 11, 0.65),
+        0 0 22px rgba(225, 29, 72, 0.45),
+        0 0 28px rgba(16, 185, 129, 0.35);
+      filter: brightness(1);
+    }
+    50% {
+      box-shadow:
+        0 0 16px rgba(253, 224, 71, 0.95),
+        0 0 30px rgba(225, 29, 72, 0.72),
+        0 0 36px rgba(16, 185, 129, 0.65);
+      filter: brightness(1.12);
+    }
+  }
+
+  .btn.how-to-glow {
+    background: linear-gradient(120deg, #e11d48, #f59e0b, #10b981);
+    background-size: 200% 200%;
+    color: #070b14;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    font-weight: 900;
+    animation: glowPulse 2.2s infinite ease-in-out;
   }
 
   .roulette-tabs {
@@ -377,8 +407,8 @@
     align-items: center;
   }
 
-  .controls input[type="number"] {
-    width: 84px;
+  .controls input[type="number"],
+  .controls input[type="date"] {
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--line);
@@ -386,6 +416,10 @@
     padding: 8px 10px;
     font-size: 0.9rem;
     min-height: 40px;
+  }
+
+  .controls input[type="number"] {
+    width: 84px;
   }
 
   .hours-list {
@@ -581,11 +615,97 @@
     font-size: 0.9rem;
   }
 
+  /* Cuadrito tipo video corto / meme explicativo */
+  .tutorial-box {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(16, 23, 38, 0.97) 48%, rgba(16, 185, 129, 0.14));
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-top: 18px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  }
+
+  .tutorial-box.highlight-flash {
+    box-shadow: 0 0 0 3px #fde047, 0 0 28px rgba(245, 158, 11, 0.55);
+  }
+
+  .tutorial-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .tutorial-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .meme-video-screen {
+    background: #05080f;
+    border: 2px solid rgba(253, 224, 71, 0.55);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
+  }
+
+  .meme-top-bar {
+    background: linear-gradient(90deg, #e11d48, #f59e0b, #10b981);
+    color: #070b14;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.03em;
+  }
+
+  .meme-stage {
+    padding: 14px;
+    min-height: 146px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  }
+
+  .meme-step-badge {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fde047;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .meme-title {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .meme-caption {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+  }
+
   .bottom-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
 
   @media (max-width: 760px) {
@@ -667,11 +787,32 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    max-width: 560px;
+    max-width: 640px;
     width: 100%;
     padding: 18px;
     max-height: 85vh;
     overflow-y: auto;
+  }
+
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .history-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .history-slot {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
   }
 </style>
 </head>
@@ -680,9 +821,11 @@
   <header>
     <div>
       <h1>Simulador de Ruleta en Vivo</h1>
-      <p>Tableros de 38, 77 y 101 opciones • Pago 30x • Posible número por hora y bitácora en vivo</p>
+      <p>Tableros de 38, 77 y 101 opciones • Pago 30x • Historial por fecha y ruleta en vivo</p>
     </div>
     <div class="controls">
+      <button class="btn how-to-glow" id="btnComoUsar">¿Cómo usar la página?</button>
+      <button class="btn" id="btnHistorialFechas">Ver resultados anteriores</button>
       <button class="btn" id="btnSync">Sincronizar resultados.json</button>
       <button class="btn" id="btnResetAll">Reiniciar todo</button>
     </div>
@@ -691,6 +834,31 @@
   <nav class="roulette-tabs" id="rouletteTabs"></nav>
 
   <div id="mainContent"></div>
+
+  <section class="tutorial-box" id="video-explicativo">
+    <div class="tutorial-grid">
+      <div class="meme-video-screen" id="memeVideoScreen">
+        <div class="meme-top-bar">
+          <span>VIDEO CORTO • LOOP</span>
+          <span id="memeFrameCounter">1 / 5</span>
+        </div>
+        <div class="meme-stage" id="memeStage"></div>
+      </div>
+
+      <div>
+        <div class="panel-top" style="margin-bottom:8px;">
+          <h3 style="margin:0;color:#fde047;">Guía Rápida — Cómo Usar el Simulador</h3>
+          <button class="btn" id="btnAbrirGuiaModal">Ver guía completa</button>
+        </div>
+        <ul class="info-list">
+          <li><strong>1. Elige tu ruleta:</strong> La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario o Selva Plus.</li>
+          <li><strong>2. Sincronizar resultados.json:</strong> Al darle a <em>Sincronizar resultados.json</em> y aceptar, la página se actualiza y muestra los resultados oficiales de los animalitos.</li>
+          <li><strong>3. Reiniciar todo:</strong> Si pulsas <em>Reiniciar todo</em>, las franjas de la simulación quedan en <em>Pendiente</em> y el saldo vuelve a <strong>1000000.00 Bs</strong> (pero tu historial por fecha guardado se conserva).</li>
+          <li><strong>4. Ver resultados anteriores:</strong> Usa <em>Ver resultados anteriores</em> para elegir una fecha (desde hoy) y revisar los sorteos guardados.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="bottom-grid" id="contacto-y-apoyo">
     <div class="info-card contact-card">
@@ -782,7 +950,80 @@ const ROULETTES = [
   { id: "selva_plus", name: "Selva Plus", color: "#a855f7", mult: 30 }
 ];
 
-const STORAGE_KEY = "simulador_ruleta_vivo_v3";
+const VIDEO_FRAMES = [
+  {
+    badge: "ESCENA 1/5 • RULETAS",
+    title: "Elige tu ruleta y mira el tablero",
+    caption: "Cambia entre La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario y Selva Plus."
+  },
+  {
+    badge: "ESCENA 2/5 • SINCRONIZAR",
+    title: "Dale a Sincronizar resultados.json",
+    caption: "Al aceptar, la página carga los datos oficiales y actualiza los animalitos en el historial horario."
+  },
+  {
+    badge: "ESCENA 3/5 • SIMULAR Y GIRAR",
+    title: "Marca casillas y haz girar la ruleta",
+    caption: "Pon montos en tu ticket y pulsa Simular siguiente hora o Simular N rodadas para ver girar la ruleta."
+  },
+  {
+    badge: "ESCENA 4/5 • REINICIAR TODO",
+    title: "¿Qué hace Reiniciar todo?",
+    caption: "Deja la simulación actual en Pendiente y el saldo en 1000000.00 Bs, sin borrar tu historial por fecha."
+  },
+  {
+    badge: "ESCENA 5/5 • HISTORIAL POR FECHA",
+    title: "Consulta días anteriores guardados",
+    caption: "Desde hoy queda guardado el registro por fecha para revisarlo cuando quieras en Ver resultados anteriores."
+  }
+];
+
+const STORAGE_KEY = "simulador_ruleta_vivo_v4";
+const ARCHIVE_KEY = "simulador_ruleta_archivo_fechas_v1";
+
+function getLocalDateStr(d = new Date()) {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function loadArchive() {
+  try {
+    const raw = localStorage.getItem(ARCHIVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return parsed;
+    }
+  } catch (e) {}
+  return {};
+}
+
+let dateArchive = loadArchive();
+
+function saveArchive() {
+  try {
+    localStorage.setItem(ARCHIVE_KEY, JSON.stringify(dateArchive));
+  } catch (e) {}
+}
+
+function recordSlotsToArchive(dateStr, rId, slotsObj) {
+  if (!dateStr || !rId || !slotsObj) return;
+  if (!dateArchive[dateStr]) dateArchive[dateStr] = {};
+  if (!dateArchive[dateStr][rId]) dateArchive[dateStr][rId] = {};
+
+  HOURS.forEach((h) => {
+    const slot = slotsObj[h];
+    if (slot && slot.code) {
+      dateArchive[dateStr][rId][h] = {
+        status: slot.status || "Registrado",
+        code: slot.code,
+        name: slot.name || ""
+      };
+    }
+  });
+  saveArchive();
+}
 
 const wheelVisualState = {};
 
@@ -897,6 +1138,13 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
   } catch (e) {}
+  const todayStr = getLocalDateStr();
+  ROULETTES.forEach((r) => {
+    const st = appState.roulettes[r.id];
+    if (st && st.slots) {
+      recordSlotsToArchive(todayStr, r.id, st.slots);
+    }
+  });
 }
 
 function getAnimalByCode(rId, code) {
@@ -1009,6 +1257,7 @@ async function syncResultsJson(silent = false) {
     if (!res.ok) throw new Error("No encontrado");
     const data = await res.json();
     if (data && data.roulettes) {
+      const targetDate = data.date || getLocalDateStr();
       Object.keys(data.roulettes).forEach((rId) => {
         if (!appState.roulettes[rId]) return;
         const incomingSlots = data.roulettes[rId];
@@ -1026,10 +1275,11 @@ async function syncResultsJson(silent = false) {
             pushHistory(appState.roulettes[rId], codeVal);
           }
         });
+        recordSlotsToArchive(targetDate, rId, appState.roulettes[rId].slots);
       });
       saveState();
       render();
-      if (!silent) alert("resultados.json sincronizado.");
+      if (!silent) alert("resultados.json sincronizado y guardado en el historial.");
     }
   } catch (err) {
     if (!silent) {
@@ -1252,6 +1502,70 @@ function simulateNRounds(rId, n) {
   `);
 }
 
+function openHistoryModal(selectedDate = null, selectedRouletteId = null) {
+  const dates = Object.keys(dateArchive).sort().reverse();
+  const todayStr = getLocalDateStr();
+  const activeDate = selectedDate || (dates.includes(todayStr) ? todayStr : (dates[0] || todayStr));
+  const activeRoulette = selectedRouletteId || appState.activeId || "granjita";
+
+  const dayData = (dateArchive[activeDate] && dateArchive[activeDate][activeRoulette]) || {};
+  const slotsHtml = HOURS.map((h) => {
+    const item = dayData[h];
+    const text = item && item.code
+      ? `<strong>${item.code}</strong> — ${item.name || "Registrado"} <span style="color:var(--muted);">(${item.status || "Guardado"})</span>`
+      : `<span style="color:var(--muted);">Sin registro guardado</span>`;
+    return `<div class="history-slot"><div><strong>${h}</strong></div><div>${text}</div></div>`;
+  }).join("");
+
+  const availableDatesText = dates.length > 0
+    ? `Fechas con registros guardados: <strong>${dates.join(", ")}</strong>`
+    : "Aún no hay fechas archivadas; los resultados de hoy y los próximos días se irán guardando automáticamente.";
+
+  openModal(`
+    <h3 style="margin-top:0;">Resultados Anteriores por Fecha</h3>
+    <p style="color:var(--muted);font-size:0.88rem;">${availableDatesText}</p>
+    <div class="controls" style="margin-bottom:12px;">
+      <label style="font-size:0.86rem;color:var(--muted);">Fecha:
+        <input type="date" id="histDateInput" value="${activeDate}" />
+      </label>
+      <label style="font-size:0.86rem;color:var(--muted);">Ruleta:
+        <select id="histRouletteSelect" style="background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:40px;">
+          ${ROULETTES.map((r) => `<option value="${r.id}" ${r.id === activeRoulette ? "selected" : ""}>${r.name}</option>`).join("")}
+        </select>
+      </label>
+    </div>
+    <div class="history-grid">${slotsHtml}</div>
+    <div style="margin-top:16px;">
+      <button class="btn primary" id="btnCloseModal">Cerrar</button>
+    </div>
+  `);
+
+  const dateInp = document.getElementById("histDateInput");
+  const rSel = document.getElementById("histRouletteSelect");
+  if (dateInp) {
+    dateInp.onchange = () => openHistoryModal(dateInp.value, rSel ? rSel.value : activeRoulette);
+  }
+  if (rSel) {
+    rSel.onchange = () => openHistoryModal(dateInp ? dateInp.value : activeDate, rSel.value);
+  }
+}
+
+function openGuideModal() {
+  openModal(`
+    <h3 style="margin-top:0;color:#fde047;">Cómo Usar el Simulador de Ruleta en Vivo</h3>
+    <ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
+      <li><strong>Selecciona la ruleta:</strong> Elige entre La Granjita (38), Lotto Activo (38), Guácharo Activo (77), El Guacharito Millonario (101) o Selva Plus (101 con A y B).</li>
+      <li><strong>Sincronizar resultados.json:</strong> Al pulsar <em>Sincronizar resultados.json</em> y aceptar, se cargan los resultados oficiales de los animalitos en el historial horario.</li>
+      <li><strong>Simular y ver girar la ruleta:</strong> Haz clic en las casillas del tablero, ajusta el monto en el ticket y usa <em>Simular siguiente hora</em>, <em>Simular resto del día</em> o <em>Simular N rodadas</em> para ver el movimiento de la ruleta.</li>
+      <li><strong>Reiniciar todo:</strong> Deja todo el estado de simulación en <em>Pendiente</em> y el saldo inicial en <strong>1000000.00 Bs</strong>. El archivo histórico por fechas se conserva.</li>
+      <li><strong>Ver resultados anteriores:</strong> Abre el historial por fecha para consultar lo guardado desde hoy y en días posteriores.</li>
+    </ol>
+    <div style="margin-top:14px;">
+      <button class="btn primary" id="btnCloseModal">Entendido</button>
+    </div>
+  `);
+}
+
 function openModal(html) {
   const backdrop = document.getElementById("modalBackdrop");
   const box = document.getElementById("modalBox");
@@ -1263,6 +1577,24 @@ function openModal(html) {
 
 function closeModal() {
   document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+let memeIndex = 0;
+
+function renderMemeFrame() {
+  const frame = VIDEO_FRAMES[memeIndex % VIDEO_FRAMES.length];
+  const stage = document.getElementById("memeStage");
+  const counter = document.getElementById("memeFrameCounter");
+  if (stage) {
+    stage.innerHTML = `
+      <span class="meme-step-badge">${frame.badge}</span>
+      <div class="meme-title">${frame.title}</div>
+      <div class="meme-caption">${frame.caption}</div>
+    `;
+  }
+  if (counter) {
+    counter.textContent = `${(memeIndex % VIDEO_FRAMES.length) + 1} / ${VIDEO_FRAMES.length}`;
+  }
 }
 
 function renderTabs() {
@@ -1474,6 +1806,17 @@ function render() {
   };
 }
 
+document.getElementById("btnComoUsar").onclick = () => {
+  const box = document.getElementById("video-explicativo");
+  if (box) {
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.classList.add("highlight-flash");
+    setTimeout(() => box.classList.remove("highlight-flash"), 1400);
+  }
+};
+
+document.getElementById("btnAbrirGuiaModal").onclick = openGuideModal;
+document.getElementById("btnHistorialFechas").onclick = () => openHistoryModal();
 document.getElementById("btnSync").onclick = () => syncResultsJson(false);
 document.getElementById("btnResetAll").onclick = () => {
   localStorage.removeItem(STORAGE_KEY);
@@ -1485,7 +1828,13 @@ document.getElementById("modalBackdrop").onclick = (e) => {
 };
 
 render();
+renderMemeFrame();
+saveState();
 syncResultsJson(true);
+setInterval(() => {
+  memeIndex += 1;
+  renderMemeFrame();
+}, 2600);
 setInterval(() => render(), 60000);
 </script>
 </body>
