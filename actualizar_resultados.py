@@ -15,12 +15,32 @@ HORARIOS = [
 
 RULETAS = ["granjita", "lotto_activo", "lotto_rey", "selva_plus"]
 
-ALIAS_RULETAS = {
-    "granjita": ["la granjita", "granjita"],
-    "lotto_activo": ["lotto activo", "loto activo", "lottoactivo"],
-    "lotto_rey": ["lotto rey", "loto rey", "lottorey"],
-    "selva_plus": ["selva plus", "selvaplus"],
-}
+# Encabezados exactos de seccion para evitar confundir Lotto Activo con Lotto Activo 2 o Lotto Activo Int
+SECCIONES_RULETA = [
+    ("lotto_activo", "Resultados Lotto Activo el dia"),
+    ("granjita", "Resultados La Granjita el dia"),
+    ("selva_plus", "Resultados Selva Plus el dia"),
+]
+
+# Palabras que marcan el inicio de otra ruleta y cortan la seccion actual
+MARCADORES_FIN_SECCION = [
+    "Resultados Lotto Activo el dia",
+    "Resultados La Granjita el dia",
+    "Resultados Lotto Activo 2",
+    "Resultados Guacharo Activo el dia",
+    "Resultados El Guacharito Millonario el dia",
+    "Resultados Selva Plus el dia",
+    "Resultados Centena Plus el dia",
+    "Resultados Lotto Activo Int",
+    "Resultados Mega Animal 40 el dia",
+    "Resultados Centena Animalitos el dia",
+    "Resultados Chance Con Animalitos el dia",
+    "Resultados Ruleta Activa el dia",
+    "Resultados Granja Millionaria el dia",
+    "Resultados La-Ricachona el dia",
+    "Resultados Jungla Millonaria el dia",
+    "Resultados Loto Chaima el dia",
+]
 
 
 def slot_vacio() -> dict:
@@ -39,36 +59,23 @@ def estructura_base(fecha_str: str, ahora_str: str) -> dict:
     }
 
 
-def normalizar_hora(hora_raw: str) -> str | None:
+def normalizar_hora_a_franja(hora_raw: str, permitir_cuarto_hora: bool = False) -> str | None:
     limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
-    m = re.match(r"^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$", limpia)
+    m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
     if not m:
         return None
     h = int(m.group(1))
     minuto = m.group(2)
     ampm = m.group(3)
 
-    if minuto != "00":
+    if minuto == "00":
+        franja = f"{h:02d}:00 {ampm}"
+    elif permitir_cuarto_hora and minuto == "15":
+        franja = f"{h:02d}:00 {ampm}"
+    else:
         return None
 
-    if ampm is None:
-        if 8 <= h <= 11:
-            ampm = "AM"
-        elif h == 12 or 1 <= h <= 7:
-            ampm = "PM"
-        else:
-            return None
-
-    candidato = f"{h:02d}:00 {ampm}"
-    return candidato if candidato in HORARIOS else None
-
-
-def detectar_ruleta(fragmento_lower: str) -> str | None:
-    for ruleta, aliases in ALIAS_RULETAS.items():
-        for alias in aliases:
-            if alias in fragmento_lower:
-                return ruleta
-    return None
+    return franja if franja in HORARIOS else None
 
 
 def obtener_html(url: str) -> str | None:
@@ -92,6 +99,39 @@ def obtener_html(url: str) -> str | None:
         return None
 
 
+def extraer_bloque_seccion(texto: str, marcador_inicio: str) -> str:
+    idx = texto.find(marcador_inicio)
+    if idx == -1:
+        return ""
+    inicio_datos = idx + len(marcador_inicio)
+    fin = len(texto)
+    for marcador in MARCADORES_FIN_SECCION:
+        pos = texto.find(marcador, inicio_datos)
+        if pos != -1 and pos < fin:
+            fin = pos
+    return texto[inicio_datos:fin]
+
+
+def parsear_sorteos_bloque(bloque: str, permitir_cuarto_hora: bool = False) -> dict[str, dict]:
+    # En la pagina aparece: "15 Zorro 08:00 AM"
+    patron = re.compile(
+        r"\b(00|\d{1,2})\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)?)\s+(\d{1,2}:\d{2}\s*(?:AM|PM))",
+        re.IGNORECASE,
+    )
+    encontrados: dict[str, dict] = {}
+    for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque):
+        franja = normalizar_hora_a_franja(hora_raw, permitir_cuarto_hora=permitir_cuarto_hora)
+        if not franja:
+            continue
+        code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
+        name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
+        encontrados[franja] = {
+            "code": code_norm,
+            "name": name_norm,
+        }
+    return encontrados
+
+
 def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     texto = re.sub(r"<script.*?</script>", " ", html, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<style.*?</style>", " ", texto, flags=re.DOTALL | re.IGNORECASE)
@@ -99,41 +139,11 @@ def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     texto = unescape(texto)
     texto = re.sub(r"\s+", " ", texto).strip()
 
-    # Busca ocurrencias de hora + codigo + animal en todo el texto visible
-    patron_sorteo = re.compile(
-        r"\b(\d{1,2}:\d{2}(?:\s*(?:AM|PM|am|pm))?)\b\s*[:\-]?\s*(\d{1,2}|00)\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)"
-    )
-
     resultados: dict[str, dict[str, dict]] = {r: {} for r in RULETAS}
-    ruleta_actual: str | None = None
-    ultimo_indice = 0
-
-    for match in patron_sorteo.finditer(texto):
-        inicio = match.start()
-        contexto_previo = texto[max(0, inicio - 140):inicio].lower()
-        ruleta_cercana = detectar_ruleta(contexto_previo)
-        if ruleta_cercana:
-            ruleta_actual = ruleta_cercana
-        elif inicio - ultimo_indice > 350:
-            ruleta_actual = None
-
-        ultimo_indice = match.end()
-        if not ruleta_actual:
-            continue
-
-        hora_key = normalizar_hora(match.group(1))
-        if not hora_key:
-            continue
-
-        codigo_raw = match.group(2)
-        nombre_raw = match.group(3)
-        code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
-        name_norm = nombre_raw.strip().capitalize()
-
-        resultados[ruleta_actual][hora_key] = {
-            "code": code_norm,
-            "name": name_norm,
-        }
+    for ruleta, marcador in SECCIONES_RULETA:
+        bloque = extraer_bloque_seccion(texto, marcador)
+        permitir_15 = ruleta == "selva_plus"
+        resultados[ruleta] = parsear_sorteos_bloque(bloque, permitir_cuarto_hora=permitir_15)
 
     return resultados
 
