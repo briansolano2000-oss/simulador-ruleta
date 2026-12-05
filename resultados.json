@@ -4,40 +4,40 @@
   "roulettes": {
     "granjita": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "24",
+        "name": "Iguana"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "09",
+        "name": "Aguila"
       },
       "05:00 PM": {
         "code": null,
@@ -54,40 +54,40 @@
     },
     "lotto_activo": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "09",
+        "name": "Aguila"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "05:00 PM": {
         "code": null,
@@ -203,5 +203,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-05 17:13:51"
+  "last_run_ve": "2026-12-05 17:28:11"
 }
