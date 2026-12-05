@@ -17,7 +17,7 @@ RULETAS = [
     "granjita",
     "lotto_activo",
     "guacharo_activo",
-    "guacharo_millonario",
+    "el_guacharito_millonario",
     "selva_plus",
 ]
 
@@ -25,7 +25,7 @@ SECCIONES_RULETA = [
     ("lotto_activo", "Resultados Lotto Activo el dia"),
     ("granjita", "Resultados La Granjita el dia"),
     ("guacharo_activo", "Resultados Guacharo Activo el dia"),
-    ("guacharo_millonario", "Resultados El Guacharito Millonario el dia"),
+    ("el_guacharito_millonario", "Resultados El Guacharito Millonario el dia"),
     ("selva_plus", "Resultados Selva Plus el dia"),
 ]
 
@@ -65,7 +65,11 @@ def estructura_base(fecha_str: str, ahora_str: str) -> dict:
     }
 
 
-def normalizar_hora_a_franja(hora_raw: str, permitir_cuarto_hora: bool = False) -> str | None:
+def normalizar_hora_a_franja(
+    hora_raw: str,
+    permitir_cuarto_hora: bool = False,
+    ajustar_adelanto_30m: bool = False,
+) -> str | None:
     limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
     m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
     if not m:
@@ -74,7 +78,10 @@ def normalizar_hora_a_franja(hora_raw: str, permitir_cuarto_hora: bool = False) 
     minuto = m.group(2)
     ampm = m.group(3)
 
-    if minuto == "00":
+    if ajustar_adelanto_30m and minuto == "30":
+        # Viene adelantado 30 min (ej. 08:30 AM -> 08:00 AM)
+        franja = f"{h:02d}:00 {ampm}"
+    elif minuto == "00":
         franja = f"{h:02d}:00 {ampm}"
     elif permitir_cuarto_hora and minuto == "15":
         franja = f"{h:02d}:00 {ampm}"
@@ -118,14 +125,22 @@ def extraer_bloque_seccion(texto: str, marcador_inicio: str) -> str:
     return texto[inicio_datos:fin]
 
 
-def parsear_sorteos_bloque(bloque: str, permitir_cuarto_hora: bool = False) -> dict[str, dict]:
+def parsear_sorteos_bloque(
+    bloque: str,
+    permitir_cuarto_hora: bool = False,
+    ajustar_adelanto_30m: bool = False,
+) -> dict[str, dict]:
     patron = re.compile(
         r"\b(00|\d{1,2})\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)?)\s+(\d{1,2}:\d{2}\s*(?:AM|PM))",
         re.IGNORECASE,
     )
     encontrados: dict[str, dict] = {}
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque):
-        franja = normalizar_hora_a_franja(hora_raw, permitir_cuarto_hora=permitir_cuarto_hora)
+        franja = normalizar_hora_a_franja(
+            hora_raw,
+            permitir_cuarto_hora=permitir_cuarto_hora,
+            ajustar_adelanto_30m=ajustar_adelanto_30m,
+        )
         if not franja:
             continue
         code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
@@ -148,7 +163,12 @@ def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     for ruleta, marcador in SECCIONES_RULETA:
         bloque = extraer_bloque_seccion(texto, marcador)
         permitir_15 = ruleta == "selva_plus"
-        resultados[ruleta] = parsear_sorteos_bloque(bloque, permitir_cuarto_hora=permitir_15)
+        adelanto_30 = ruleta == "el_guacharito_millonario"
+        resultados[ruleta] = parsear_sorteos_bloque(
+            bloque,
+            permitir_cuarto_hora=permitir_15,
+            ajustar_adelanto_30m=adelanto_30,
+        )
 
     return resultados
 
