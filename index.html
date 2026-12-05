@@ -3,18 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Observatorio Real de Ruletas y Conducta</title>
+<title>Simulador de Ruleta en Vivo</title>
 <style>
   :root {
-    --bg: #0b0f17;
-    --card: #121826;
-    --card-2: #172033;
-    --text: #eef2f7;
-    --muted: #9aa7bd;
-    --line: rgba(255, 255, 255, 0.09);
-    --accent: #38bdf8;
-    --accent-2: #22c55e;
-    --warn: #f59e0b;
+    --bg: #070b14;
+    --card: #101726;
+    --card-2: #172136;
+    --text: #f8fafc;
+    --muted: #9fb0c9;
+    --line: rgba(255, 255, 255, 0.11);
+    --red: #e11d48;
+    --red-soft: rgba(225, 29, 72, 0.18);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.18);
+    --gold: #f59e0b;
+    --gold-soft: rgba(245, 158, 11, 0.18);
+    --sky: #38bdf8;
+    --sky-soft: rgba(56, 189, 248, 0.18);
   }
 
   * {
@@ -24,7 +29,11 @@
   body {
     margin: 0;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    background:
+      radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.16), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.15), transparent 36%),
+      radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.10), transparent 45%),
+      var(--bg);
     color: var(--text);
     line-height: 1.45;
     overflow-x: hidden;
@@ -42,22 +51,26 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(16, 23, 38, 0.96) 45%, rgba(16, 185, 129, 0.16));
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 16px;
+    padding: 18px 20px;
     margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
 
   header h1 {
     margin: 0;
-    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    font-size: clamp(1.2rem, 2.7vw, 1.5rem);
+    background: linear-gradient(90deg, #fda4af, #fde68a, #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   header p {
     margin: 4px 0 0;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
 
   .btn {
@@ -65,28 +78,32 @@
     color: var(--text);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 9px 13px;
+    padding: 9px 14px;
     font-size: 0.88rem;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
     min-height: 40px;
     white-space: nowrap;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .btn:hover {
-    border-color: var(--accent);
+    border-color: var(--gold);
+    transform: translateY(-1px);
   }
 
   .btn.primary {
-    background: var(--accent);
-    color: #061018;
-    border: none;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
   }
 
   .btn.success {
-    background: var(--accent-2);
-    color: #05130a;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #04130c;
     border: none;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
   }
 
   .roulette-tabs {
@@ -111,22 +128,29 @@
   .tab-btn {
     background: var(--card);
     border: 1px solid var(--line);
+    border-bottom: 3px solid var(--tab-color, var(--sky));
     color: var(--text);
     border-radius: 12px;
     padding: 12px;
     text-align: left;
     cursor: pointer;
-    min-height: 54px;
+    min-height: 58px;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--card-2);
+    border-color: var(--tab-color, var(--gold));
   }
 
   .tab-btn.active {
-    border-color: var(--accent);
-    background: var(--card-2);
-    box-shadow: 0 0 0 1px var(--accent);
+    border-color: var(--tab-color, var(--gold));
+    background: linear-gradient(160deg, var(--card-2), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 0 0 1px var(--tab-color, var(--gold)), 0 8px 20px rgba(0, 0, 0, 0.35);
   }
 
   .tab-title {
-    font-weight: 700;
+    font-weight: 800;
     font-size: 0.96rem;
     display: block;
   }
@@ -142,6 +166,7 @@
     border-radius: 14px;
     padding: 16px;
     margin-bottom: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   }
 
   .panel-top {
@@ -153,23 +178,95 @@
     margin-bottom: 14px;
   }
 
+  .top-cards {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 860px) {
+    .top-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .possible-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(225, 29, 72, 0.14) 55%, rgba(16, 185, 129, 0.16));
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .possible-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .possible-tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+
+  .possible-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .possible-num {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+  }
+
+  .possible-name {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .possible-sub {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+  }
+
   .saldo-box {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 14px;
-    min-width: 190px;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), var(--card-2));
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .saldo-label {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--muted);
   }
 
   .saldo-val {
-    font-size: 1.22rem;
-    font-weight: 800;
-    color: var(--accent-2);
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #34d399;
+    margin-top: 2px;
   }
 
   .controls {
@@ -219,6 +316,12 @@
     min-width: 0;
   }
 
+  .hour-card.next-slot {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
+    background: linear-gradient(160deg, rgba(245, 158, 11, 0.12), var(--card-2));
+  }
+
   .hour-top {
     display: flex;
     justify-content: space-between;
@@ -237,18 +340,23 @@
   }
 
   .badge.oficial {
-    background: rgba(34, 197, 94, 0.16);
+    background: var(--green-soft);
     color: #4ade80;
   }
 
   .badge.simulado {
-    background: rgba(56, 189, 248, 0.16);
+    background: var(--sky-soft);
     color: #7dd3fc;
   }
 
   .badge.pendiente {
     background: rgba(148, 163, 184, 0.16);
     color: #cbd5e1;
+  }
+
+  .badge.siguiente {
+    background: var(--gold-soft);
+    color: #fde047;
   }
 
   .hour-result {
@@ -271,7 +379,7 @@
 
   .board {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
@@ -286,23 +394,49 @@
   .cell {
     background: var(--card-2);
     border: 1px solid var(--line);
+    border-top: 3px solid var(--cell-accent, var(--sky));
     border-radius: 10px;
     padding: 8px;
     cursor: pointer;
     text-align: left;
     color: var(--text);
-    min-height: 52px;
+    min-height: 56px;
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+
+  .cell:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold);
+  }
+
+  .cell.tone-red {
+    background: linear-gradient(160deg, rgba(225, 29, 72, 0.20), var(--card-2));
+    --cell-accent: #f43f5e;
+  }
+
+  .cell.tone-dark {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.85), var(--card-2));
+    --cell-accent: #64748b;
+  }
+
+  .cell.tone-green {
+    background: linear-gradient(160deg, rgba(16, 185, 129, 0.22), var(--card-2));
+    --cell-accent: #10b981;
   }
 
   .cell.selected {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent);
-    background: rgba(56, 189, 248, 0.12);
+    border-color: #fde047;
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.65);
+  }
+
+  .cell.predicted {
+    outline: 2px dashed var(--gold);
+    outline-offset: -3px;
   }
 
   .cell-num {
-    font-weight: 800;
-    font-size: 0.95rem;
+    font-weight: 900;
+    font-size: 0.98rem;
   }
 
   .cell-name {
@@ -335,10 +469,77 @@
 
   .diag-box {
     background: var(--card-2);
-    border-left: 4px solid var(--warn);
+    border-left: 4px solid var(--gold);
     border-radius: 10px;
     padding: 12px 14px;
     font-size: 0.9rem;
+  }
+
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 760px) {
+    .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .info-card.contact-card {
+    border-top: 3px solid var(--sky);
+  }
+
+  .info-card.donation-card {
+    border-top: 3px solid var(--gold);
+    background: linear-gradient(155deg, rgba(245, 158, 11, 0.12), var(--card) 55%);
+  }
+
+  .info-card h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+
+  .info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .info-list strong {
+    color: var(--text);
+  }
+
+  .pm-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .pm-pill {
+    background: var(--card-2);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    color: #fde68a;
+    font-weight: 700;
   }
 
   .modal-backdrop {
@@ -366,21 +567,14 @@
     max-height: 85vh;
     overflow-y: auto;
   }
-
-  .future-note {
-    background: var(--card-2);
-    border: 1px dashed rgba(255, 255, 255, 0.22);
-    border-radius: 12px;
-    padding: 16px;
-  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Observatorio Real de Ruletas y Conducta</h1>
-      <p>38 Casillas • Pago 30x • Bitácora verificable y simulación bajo reglas reales</p>
+      <h1>Simulador de Ruleta en Vivo</h1>
+      <p>38 Casillas • Pago 30x • Posible número por hora y bitácora en vivo</p>
     </div>
     <div class="controls">
       <button class="btn" id="btnSync">Sincronizar resultados.json</button>
@@ -391,6 +585,28 @@
   <nav class="roulette-tabs" id="rouletteTabs"></nav>
 
   <div id="mainContent"></div>
+
+  <section class="bottom-grid" id="contacto-y-apoyo">
+    <div class="info-card contact-card">
+      <h3>Contacto</h3>
+      <ul class="info-list">
+        <li>Correo electrónico: <strong>brian.solano2000@gmail.com</strong></li>
+        <li>Teléfono WhatsApp: <strong>04126688464</strong></li>
+      </ul>
+    </div>
+
+    <div class="info-card donation-card">
+      <h3>Apoyo / Donaciones — Pago Móvil</h3>
+      <ul class="info-list">
+        <li>Si deseas hacer una donación por Pago Móvil:</li>
+      </ul>
+      <div class="pm-pill-row">
+        <span class="pm-pill">Teléfono: 04121244897</span>
+        <span class="pm-pill">Banco: 0102 Banco de Venezuela</span>
+        <span class="pm-pill">CI / ID: 28340074</span>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -410,22 +626,21 @@ const ANIMALS_38 = [
   ["29", "Elefante"], ["30", "Caimán"], ["31", "Lapa"], ["32", "Ardilla"],
   ["33", "Pescado"], ["34", "Venado"], ["35", "Jirafa"], ["36", "Culebra"]
 ];
-
-const HOURS = [
+  const HOURS = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
   "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM"
 ];
 
 const ROULETTES = [
-  { id: "granjita", name: "La Granjita", count: 38, mult: 30 },
-  { id: "lotto_activo", name: "Lotto Activo", count: 38, mult: 30 },
-  { id: "lotto_rey", name: "Lotto Rey", count: 38, mult: 30 },
-  { id: "selva_plus", name: "Selva Plus", count: 38, mult: 30 },
-  { id: "futuras", name: "Próximas Etapas (75 / 100)", future: true }
+  { id: "granjita", name: "La Granjita", color: "#10b981", count: 38, mult: 30 },
+  { id: "lotto_activo", name: "Lotto Activo", color: "#e11d48", count: 38, mult: 30 },
+  { id: "guacharo_activo", name: "Guácharo Activo", color: "#f59e0b", count: 38, mult: 30 },
+  { id: "el_guacharito_millonario", name: "El Guacharito Millonario", color: "#38bdf8", count: 38, mult: 30 },
+  { id: "selva_plus", name: "Selva Plus", color: "#a855f7", count: 38, mult: 30 }
 ];
 
-const STORAGE_KEY = "observatorio_ruletas_v4";
+const STORAGE_KEY = "simulador_ruleta_vivo_v1";
 
 function defaultRouletteState() {
   const slots = {};
@@ -437,6 +652,7 @@ function defaultRouletteState() {
     initialBalance: 1000000,
     ticket: {},
     slots,
+    historyLog: [],
     stats: {
       spins: 0,
       hits: 0,
@@ -451,10 +667,26 @@ function defaultRouletteState() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.roulettes) {
+        ROULETTES.forEach((r) => {
+          if (!parsed.roulettes[r.id]) {
+            parsed.roulettes[r.id] = defaultRouletteState();
+          }
+          if (!Array.isArray(parsed.roulettes[r.id].historyLog)) {
+            parsed.roulettes[r.id].historyLog = [];
+          }
+        });
+        if (!ROULETTES.some((r) => r.id === parsed.activeId)) {
+          parsed.activeId = "granjita";
+        }
+        return parsed;
+      }
+    }
   } catch (e) {}
   const state = { activeId: "granjita", roulettes: {} };
-  ROULETTES.filter((r) => !r.future).forEach((r) => {
+  ROULETTES.forEach((r) => {
     state.roulettes[r.id] = defaultRouletteState();
   });
   return state;
@@ -472,12 +704,102 @@ function getAnimalByCode(code) {
   return ANIMALS_38.find((a) => a[0] === String(code)) || null;
 }
 
+function getCellToneClass(code) {
+  const s = String(code);
+  if (s === "0" || s === "00") return "tone-green";
+  const num = parseInt(s, 10);
+  if (!Number.isNaN(num)) {
+    return num % 2 === 1 ? "tone-red" : "tone-dark";
+  }
+  return "tone-dark";
+}
+
+function getCurrentHourBucket() {
+  const now = new Date();
+  const h = now.getHours();
+  if (h < 8) return HOURS[0];
+  if (h > 19) return HOURS[HOURS.length - 1];
+  const suffix = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  const label = `${String(h12).padStart(2, "0")}:00 ${suffix}`;
+  return HOURS.includes(label) ? label : HOURS[0];
+}
+
+function getNextTargetHour(st) {
+  const currentBucket = getCurrentHourBucket();
+  const currentIdx = HOURS.indexOf(currentBucket);
+  const pending = HOURS.filter((h) => !st.slots[h] || st.slots[h].status === "Pendiente");
+  if (pending.length === 0) {
+    return { hour: currentBucket, label: `Hora actual (${currentBucket})` };
+  }
+  const upcoming = pending.find((h) => HOURS.indexOf(h) >= currentIdx) || pending[0];
+  return { hour: upcoming, label: `Siguiente hora (${upcoming})` };
+}
+
+function computePossibleNumberForHour(rId, st, targetHour) {
+  const recorded = [];
+  HOURS.forEach((h) => {
+    const slot = st.slots[h];
+    if (slot && slot.code) recorded.push(String(slot.code));
+  });
+  (st.historyLog || []).forEach((c) => recorded.push(String(c)));
+
+  const counts = {};
+  ANIMALS_38.forEach(([code]) => {
+    counts[code] = 0;
+  });
+  recorded.forEach((c) => {
+    if (counts[c] !== undefined) counts[c] += 1;
+  });
+
+  const rouletteIdx = ROULETTES.findIndex((r) => r.id === rId);
+  const hourIdx = Math.max(0, HOURS.indexOf(targetHour));
+  const lastCode = recorded.length > 0 ? recorded[recorded.length - 1] : null;
+  const lastIdx = lastCode ? ANIMALS_38.findIndex((a) => a[0] === lastCode) : -1;
+
+  let bestCode = ANIMALS_38[(rouletteIdx * 7 + hourIdx * 3) % ANIMALS_38.length][0];
+  let bestScore = -Infinity;
+
+  ANIMALS_38.forEach(([code], idx) => {
+    const freq = counts[code] || 0;
+    const distanceFromLast = lastIdx >= 0 ? ((idx - lastIdx + ANIMALS_38.length) % ANIMALS_38.length) : idx;
+    const wave = ((idx + rouletteIdx * 5 + hourIdx * 11) % 9) * 1.4;
+    const score = (10 - freq * 3) + (distanceFromLast * 0.65) + wave;
+    if (score > bestScore) {
+      bestScore = score;
+      bestCode = code;
+    }
+  });
+
+  const info = getAnimalByCode(bestCode) || [bestCode, "Registrado"];
+  const totalObs = recorded.length;
+  const freqChosen = counts[bestCode] || 0;
+  const reason = totalObs === 0
+    ? `Calculado para ${targetHour} en ${ROULETTES[rouletteIdx]?.name || rId} (base inicial de franja).`
+    : `Basado en ${totalObs} resultados previos de la ruleta (${freqChosen} apariciones previas de ${bestCode}; rota al avanzar la hora).`;
+
+  return {
+    code: info[0],
+    name: info[1],
+    hour: targetHour,
+    reason
+  };
+}
+
 function randomAnimal() {
   const idx = Math.floor(Math.random() * ANIMALS_38.length);
   return { code: ANIMALS_38[idx][0], name: ANIMALS_38[idx][1] };
 }
 
-async function syncResultsJson() {
+function pushHistory(st, code) {
+  if (!code) return;
+  st.historyLog.push(String(code));
+  if (st.historyLog.length > 200) {
+    st.historyLog = st.historyLog.slice(-200);
+  }
+}
+
+async function syncResultsJson(silent = false) {
   try {
     const res = await fetch("./resultados.json?t=" + Date.now());
     if (!res.ok) throw new Error("No encontrado");
@@ -490,20 +812,25 @@ async function syncResultsJson() {
           const item = incomingSlots[hour];
           if (item && item.code) {
             const found = getAnimalByCode(item.code);
+            const codeVal = found ? found[0] : String(item.code);
+            const nameVal = found ? found[1] : (item.name || "Registrado");
             appState.roulettes[rId].slots[hour] = {
               status: "Oficial",
-              code: found ? found[0] : String(item.code),
-              name: found ? found[1] : (item.name || "Registrado")
+              code: codeVal,
+              name: nameVal
             };
+            pushHistory(appState.roulettes[rId], codeVal);
           }
         });
       });
       saveState();
       render();
-      alert("resultados.json sincronizado.");
+      if (!silent) alert("resultados.json sincronizado.");
     }
   } catch (err) {
-    alert("Aún no hay un archivo resultados.json externo en esta carpeta. Las horas sin dato oficial se mantienen como Pendiente.");
+    if (!silent) {
+      alert("Aún no hay un archivo resultados.json externo en esta carpeta. Las horas sin dato oficial se mantienen como Pendiente.");
+    }
   }
 }
 
@@ -570,6 +897,7 @@ function executeSingleBet(rId, mult = 30) {
   }
 
   const draw = randomAnimal();
+  pushHistory(st, draw.code);
   st.balance -= totalBet;
   st.stats.spins += 1;
   st.stats.wagered += totalBet;
@@ -708,11 +1036,10 @@ function renderTabs() {
   const nav = document.getElementById("rouletteTabs");
   nav.innerHTML = ROULETTES.map((r) => {
     const active = appState.activeId === r.id ? "active" : "";
-    const sub = r.future ? "Guácharo / 75-100" : "38 opciones • Pago 30x";
     return `
-      <button class="tab-btn ${active}" data-tab="${r.id}">
+      <button class="tab-btn ${active}" data-tab="${r.id}" style="--tab-color:${r.color};">
         <span class="tab-title">${r.name}</span>
-        <span class="tab-sub">${sub}</span>
+        <span class="tab-sub">38 opciones • Pago 30x</span>
       </button>
     `;
   }).join("");
@@ -726,48 +1053,40 @@ function renderTabs() {
   });
 }
 
-function renderFutureTab() {
-  return `
-    <section class="panel">
-      <h2>Próximas Etapas — Ruletas de Mayor Cantidad de Números</h2>
-      <div class="future-note">
-        <p><strong>Enfoque planificado:</strong> Una vez consolidada la operación diaria y la actualización automática de las 4 ruletas de 38 opciones, se incorporarán apartados específicos para ruletas populares de mayor rango (como <strong>Guácharo Activo</strong> y variantes de <strong>75 o 100 números</strong>).</p>
-        <p>Cada formato conservará su propio historial, tablero ampliado, pago correspondiente y registro de saldo y conducta, sin promesas ni porcentajes de ganancia artificiales.</p>
-      </div>
-    </section>
-  `;
-}
-
 function render() {
   renderTabs();
   const container = document.getElementById("mainContent");
 
-  if (appState.activeId === "futuras") {
-    container.innerHTML = renderFutureTab();
-    return;
-  }
-
   const rObj = ROULETTES.find((r) => r.id === appState.activeId) || ROULETTES[0];
   const st = appState.roulettes[rObj.id];
+  const nextInfo = getNextTargetHour(st);
+  const possible = computePossibleNumberForHour(rObj.id, st, nextInfo.hour);
+
   const selectedCodes = Object.keys(st.ticket);
   const totalTicket = selectedCodes.reduce((a, c) => a + (Number(st.ticket[c]) || 0), 0);
 
   const hoursHtml = HOURS.map((h) => {
     const slot = st.slots[h];
+    const isNext = h === nextInfo.hour && slot.status === "Pendiente";
     const badgeClass = slot.status === "Oficial"
       ? "oficial"
       : slot.status === "Simulado"
         ? "simulado"
-        : "pendiente";
+        : isNext
+          ? "siguiente"
+          : "pendiente";
+    const badgeLabel = isNext ? "Siguiente" : slot.status;
     const resultText = slot.code
       ? `${slot.code} — ${slot.name}`
-      : "Pendiente / Sin registro";
+      : isNext
+        ? `Posible: ${possible.code} — ${possible.name}`
+        : "Pendiente / Sin registro";
 
     return `
-      <div class="hour-card">
+      <div class="hour-card ${isNext ? "next-slot" : ""}">
         <div class="hour-top">
           <span>${h}</span>
-          <span class="badge ${badgeClass}">${slot.status}</span>
+          <span class="badge ${badgeClass}">${badgeLabel}</span>
         </div>
         <div class="hour-result">${resultText}</div>
       </div>
@@ -776,8 +1095,10 @@ function render() {
 
   const boardHtml = ANIMALS_38.map(([code, name]) => {
     const isSel = st.ticket[code] !== undefined;
+    const isPred = possible.code === code;
+    const toneClass = getCellToneClass(code);
     return `
-      <button class="cell ${isSel ? "selected" : ""}" data-code="${code}">
+      <button class="cell ${toneClass} ${isSel ? "selected" : ""} ${isPred ? "predicted" : ""}" data-code="${code}" title="${isPred ? "Posible para la siguiente hora" : code + " - " + name}">
         <div class="cell-num">${code}</div>
         <div class="cell-name">${name}</div>
       </button>
@@ -803,12 +1124,28 @@ function render() {
     : `Rodadas ejecutadas: ${st.stats.spins} • Aciertos: ${st.stats.hits} • Racha máxima sin acierto: ${st.stats.maxStreakMiss} • Balance neto respecto al saldo inicial: ${netDiff >= 0 ? "+" : ""}${netDiff.toFixed(2)} Bs.`;
 
   container.innerHTML = `
-    <section class="panel">
+    <section class="panel" style="border-top: 4px solid ${rObj.color};">
       <div class="panel-top">
         <div>
-          <h2 style="margin:0;">${rObj.name}</h2>
+          <h2 style="margin:0;color:${rObj.color};">${rObj.name}</h2>
           <div style="color:var(--muted);font-size:0.88rem;">12 franjas horarias (08:00 AM – 07:00 PM) • Multiplicador 30x</div>
         </div>
+        <button class="btn" id="btnPickPossible" style="border-color:var(--gold);color:#fde047;">Agregar posible (${possible.code}) al ticket</button>
+      </div>
+
+      <div class="top-cards">
+        <div class="possible-box">
+          <div class="possible-header">
+            <strong style="font-size:0.95rem;">Posible número — ${nextInfo.label}</strong>
+            <span class="possible-tag">Actualiza por hora y ruleta</span>
+          </div>
+          <div class="possible-main">
+            <span class="possible-num">${possible.code}</span>
+            <span class="possible-name">${possible.name}</span>
+          </div>
+          <div class="possible-sub">${possible.reason}</div>
+        </div>
+
         <div class="saldo-box">
           <div class="saldo-label">Saldo Disponible</div>
           <div class="saldo-val">${st.balance.toFixed(2)} Bs</div>
@@ -868,6 +1205,17 @@ function render() {
     inp.onchange = (e) => updateTicketAmount(rObj.id, inp.dataset.amt, e.target.value);
   });
 
+  const btnPossible = document.getElementById("btnPickPossible");
+  if (btnPossible) {
+    btnPossible.onclick = () => {
+      if (st.ticket[possible.code] === undefined) {
+        st.ticket[possible.code] = 10;
+        saveState();
+        render();
+      }
+    };
+  }
+
   document.getElementById("btnPick3").onclick = () => pickRandom(rObj.id, 3);
   document.getElementById("btnPick7").onclick = () => pickRandom(rObj.id, 7);
   document.getElementById("btnClear").onclick = () => clearTicket(rObj.id);
@@ -888,7 +1236,7 @@ function render() {
   };
 }
 
-document.getElementById("btnSync").onclick = syncResultsJson;
+document.getElementById("btnSync").onclick = () => syncResultsJson(false);
 document.getElementById("btnResetAll").onclick = () => {
   localStorage.removeItem(STORAGE_KEY);
   appState = loadState();
@@ -899,6 +1247,8 @@ document.getElementById("modalBackdrop").onclick = (e) => {
 };
 
 render();
+syncResultsJson(true);
+setInterval(() => render(), 60000);
 </script>
 </body>
 </html>
