@@ -178,22 +178,45 @@
     margin-bottom: 14px;
   }
 
-  .top-cards {
+  .saldo-compact {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), var(--card-2));
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    border-radius: 11px;
+    padding: 7px 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .saldo-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .saldo-val {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #34d399;
+  }
+
+  .center-showcase {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
+    grid-template-columns: 1.15fr 1fr;
     gap: 14px;
+    align-items: stretch;
     margin-bottom: 14px;
   }
 
-  @media (max-width: 860px) {
-    .top-cards {
+  @media (max-width: 880px) {
+    .center-showcase {
       grid-template-columns: 1fr;
     }
   }
 
   .possible-box {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(225, 29, 72, 0.14) 55%, rgba(16, 185, 129, 0.16));
-    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(225, 29, 72, 0.12) 55%, rgba(16, 185, 129, 0.14));
+    border: 1px solid rgba(245, 158, 11, 0.42);
     border-radius: 14px;
     padding: 14px 16px;
     display: flex;
@@ -211,7 +234,7 @@
   }
 
   .possible-tag {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -247,26 +270,104 @@
     color: #cbd5e1;
   }
 
-  .saldo-box {
-    background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), var(--card-2));
-    border: 1px solid rgba(16, 185, 129, 0.35);
+  .wheel-stage {
+    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.05), var(--card-2) 72%);
+    border: 1px solid rgba(245, 158, 11, 0.35);
     border-radius: 14px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
+    gap: 8px;
+    position: relative;
   }
 
-  .saldo-label {
-    font-size: 0.8rem;
+  .wheel-title-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
     color: var(--muted);
   }
 
-  .saldo-val {
-    font-size: 1.35rem;
+  .wheel-pointer {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 16px solid #fde047;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    margin-bottom: -4px;
+    z-index: 3;
+  }
+
+  .wheel-ring {
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    padding: 7px;
+    background:
+      repeating-conic-gradient(
+        from 0deg,
+        #e11d48 0deg 15deg,
+        #0f172a 15deg 30deg,
+        #10b981 30deg 45deg,
+        #0f172a 45deg 60deg
+      );
+    box-shadow:
+      0 0 0 3px rgba(245, 158, 11, 0.7),
+      0 10px 24px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1.25s cubic-bezier(0.16, 0.88, 0.22, 1);
+  }
+
+  .wheel-ring.spinning {
+    box-shadow:
+      0 0 0 3px #fde047,
+      0 0 26px rgba(245, 158, 11, 0.55);
+  }
+
+  .wheel-hub {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #1e293b, #070b14 82%);
+    border: 2px solid rgba(253, 224, 71, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+  }
+
+  .wheel-code {
+    font-size: 1.5rem;
     font-weight: 900;
-    color: #34d399;
+    color: #fde047;
+    line-height: 1.1;
+  }
+
+  .wheel-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f8fafc;
+    max-width: 108px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     margin-top: 2px;
+  }
+
+  .wheel-status {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
   }
 
   .controls {
@@ -653,7 +754,7 @@ const EXTRA_76_TO_99 = [
   ["92", "Cisne"], ["93", "Gaviota"], ["94", "Paujil"], ["95", "Escarabajo"],
   ["96", "Caballito de Mar"], ["97", "Loro"], ["98", "Cocodrilo"], ["99", "Guacharito"]
 ];
-const CATALOGS_BY_ROULETTE = {
+  const CATALOGS_BY_ROULETTE = {
   granjita: BASE_38,
   lotto_activo: BASE_38,
   guacharo_activo: [...BASE_38, ...EXTRA_37_TO_75],
@@ -681,7 +782,49 @@ const ROULETTES = [
   { id: "selva_plus", name: "Selva Plus", color: "#a855f7", mult: 30 }
 ];
 
-const STORAGE_KEY = "simulador_ruleta_vivo_v2";
+const STORAGE_KEY = "simulador_ruleta_vivo_v3";
+
+const wheelVisualState = {};
+
+function getWheelVisual(rId) {
+  if (!wheelVisualState[rId]) {
+    const cat = getCatalog(rId);
+    const first = cat[0] || ["0", "Delfín"];
+    wheelVisualState[rId] = {
+      angle: 0,
+      code: first[0],
+      name: first[1],
+      note: "Lista para girar al simular",
+      spinning: false
+    };
+  }
+  return wheelVisualState[rId];
+}
+
+function triggerWheelSpin(rId, drawItem, customNote = "") {
+  const cat = getCatalog(rId);
+  const vis = getWheelVisual(rId);
+  const idx = Math.max(0, cat.findIndex((a) => a[0] === drawItem.code));
+  const sectorDeg = 360 / Math.max(1, cat.length);
+  const targetAngle = vis.angle + 1080 + ((cat.length - idx) * sectorDeg);
+
+  vis.angle = targetAngle;
+  vis.code = drawItem.code;
+  vis.name = drawItem.name;
+  vis.note = customNote || "Ruleta en movimiento";
+  vis.spinning = true;
+  render();
+
+  setTimeout(() => {
+    const currentVis = getWheelVisual(rId);
+    currentVis.spinning = false;
+    currentVis.note = `Giro completado (${drawItem.code} — ${drawItem.name})`;
+    const ringEl = document.getElementById("rouletteWheelRing");
+    const statusEl = document.getElementById("rouletteWheelStatus");
+    if (ringEl) ringEl.classList.remove("spinning");
+    if (statusEl) statusEl.textContent = currentVis.note;
+  }, 1260);
+}
 
 function getCatalog(rId) {
   return CATALOGS_BY_ROULETTE[rId] || BASE_38;
@@ -1003,7 +1146,7 @@ function simulateNextHour(rId) {
     name: res.draw.name
   };
   saveState();
-  render();
+  triggerWheelSpin(rId, res.draw, `Girando para ${targetHour}...`);
 }
 
 function simulateRestOfDay(rId) {
@@ -1013,6 +1156,7 @@ function simulateRestOfDay(rId) {
     alert("No quedan horas pendientes por simular hoy.");
     return;
   }
+  let lastDraw = null;
   for (const h of pending) {
     const res = executeSingleBet(rId, 30);
     if (!res.ok) {
@@ -1024,9 +1168,14 @@ function simulateRestOfDay(rId) {
       code: res.draw.code,
       name: res.draw.name
     };
+    lastDraw = res.draw;
   }
   saveState();
-  render();
+  if (lastDraw) {
+    triggerWheelSpin(rId, lastDraw, "Simulación del resto del día...");
+  } else {
+    render();
+  }
 }
 
 function simulateNRounds(rId, n) {
@@ -1049,6 +1198,7 @@ function simulateNRounds(rId, n) {
   let roundHits = 0;
   let roundWagered = 0;
   let roundReturned = 0;
+  let lastDraw = null;
 
   for (let i = 0; i < rounds; i++) {
     const res = executeSingleBet(rId, 30);
@@ -1056,6 +1206,7 @@ function simulateNRounds(rId, n) {
     actualRounds += 1;
     roundWagered += res.totalBet;
     roundReturned += res.prize;
+    lastDraw = res.draw;
     if (res.prize > 0) roundHits += 1;
     if (repetitions[res.draw.code] !== undefined) {
       repetitions[res.draw.code] += 1;
@@ -1063,7 +1214,25 @@ function simulateNRounds(rId, n) {
   }
 
   saveState();
+  if (lastDraw) {
+    const vis = getWheelVisual(rId);
+    const cat = getCatalog(rId);
+    const idx = Math.max(0, cat.findIndex((a) => a[0] === lastDraw.code));
+    const sectorDeg = 360 / Math.max(1, cat.length);
+    vis.angle = vis.angle + 1080 + ((cat.length - idx) * sectorDeg);
+    vis.code = lastDraw.code;
+    vis.name = lastDraw.name;
+    vis.note = `Último giro de ${actualRounds} rodadas`;
+    vis.spinning = true;
+  }
   render();
+
+  setTimeout(() => {
+    const currentVis = getWheelVisual(rId);
+    currentVis.spinning = false;
+    const ringEl = document.getElementById("rouletteWheelRing");
+    if (ringEl) ringEl.classList.remove("spinning");
+  }, 1260);
 
   const repRows = selectedCodes.map((c) => {
     const info = getAnimalByCode(rId, c);
@@ -1127,6 +1296,7 @@ function render() {
   const st = appState.roulettes[rObj.id];
   const nextInfo = getNextTargetHour(st);
   const possible = computePossibleNumberForHour(rObj.id, st, nextInfo.hour);
+  const wheelVis = getWheelVisual(rObj.id);
 
   const selectedCodes = Object.keys(st.ticket);
   const totalTicket = selectedCodes.reduce((a, c) => a + (Number(st.ticket[c]) || 0), 0);
@@ -1196,10 +1366,13 @@ function render() {
           <h2 style="margin:0;color:${rObj.color};">${rObj.name}</h2>
           <div style="color:var(--muted);font-size:0.88rem;">12 franjas horarias (08:00 AM – 07:00 PM) • ${cat.length} opciones • Multiplicador 30x</div>
         </div>
-        <button class="btn" id="btnPickPossible" style="border-color:var(--gold);color:#fde047;">Agregar posible (${possible.code}) al ticket</button>
+        <div class="saldo-compact">
+          <span class="saldo-label">Saldo Disponible:</span>
+          <span class="saldo-val">${st.balance.toFixed(2)} Bs</span>
+        </div>
       </div>
 
-      <div class="top-cards">
+      <div class="center-showcase">
         <div class="possible-box">
           <div class="possible-header">
             <strong style="font-size:0.95rem;">Posible número — ${nextInfo.label}</strong>
@@ -1212,9 +1385,19 @@ function render() {
           <div class="possible-sub">${possible.reason}</div>
         </div>
 
-        <div class="saldo-box">
-          <div class="saldo-label">Saldo Disponible</div>
-          <div class="saldo-val">${st.balance.toFixed(2)} Bs</div>
+        <div class="wheel-stage">
+          <div class="wheel-title-bar">
+            <strong style="color:#fde68a;">Ruleta — ${rObj.name}</strong>
+            <span>${cat.length} casillas</span>
+          </div>
+          <div class="wheel-pointer"></div>
+          <div class="wheel-ring ${wheelVis.spinning ? "spinning" : ""}" id="rouletteWheelRing" style="transform: rotate(${wheelVis.angle}deg);">
+            <div class="wheel-hub">
+              <div class="wheel-code">${wheelVis.code}</div>
+              <div class="wheel-label">${wheelVis.name}</div>
+            </div>
+          </div>
+          <div class="wheel-status" id="rouletteWheelStatus">${wheelVis.note}</div>
         </div>
       </div>
 
@@ -1270,17 +1453,6 @@ function render() {
   container.querySelectorAll("input[data-amt]").forEach((inp) => {
     inp.onchange = (e) => updateTicketAmount(rObj.id, inp.dataset.amt, e.target.value);
   });
-
-  const btnPossible = document.getElementById("btnPickPossible");
-  if (btnPossible) {
-    btnPossible.onclick = () => {
-      if (st.ticket[possible.code] === undefined) {
-        st.ticket[possible.code] = 10;
-        saveState();
-        render();
-      }
-    };
-  }
 
   document.getElementById("btnPick3").onclick = () => pickRandom(rObj.id, 3);
   document.getElementById("btnPick7").onclick = () => pickRandom(rObj.id, 7);
