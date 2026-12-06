@@ -936,7 +936,7 @@
         <ul class="info-list">
           <li><strong>1. Elige tu ruleta:</strong> La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario o Selva Plus.</li>
           <li><strong>2. 3 Fijos + Top 4 por Hora:</strong> Se calculan desde el historial acumulado (la apertura evalúa el día anterior; cada hora cruza su franja histórica).</li>
-          <li><strong>3. Sincronizar resultados.json:</strong> Al darle a <em>Sincronizar resultados.json</em>, la página carga los datos oficiales y alimenta el historial.</li>
+          <li><strong>3. Sincronización automática cada 5 minutos + margen de señal:</strong> La página revisa <code>resultados.json</code> cada 5 minutos durante el horario operativo y aplica un colchón de +5 minutos por si la señal tarda en llegar.</li>
           <li><strong>4. Reiniciar todo y Ver resultados anteriores:</strong> <em>Reiniciar todo</em> vuelve el saldo a <strong>1000000.00 Bs</strong> y la simulación a <em>Pendiente</em>, conservando tu historial por fecha.</li>
         </ul>
       </div>
@@ -971,6 +971,11 @@
 </div>
 
 <script>
+const SIGNAL_GRACE_MINUTES = 5;
+const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
+const AUTO_SYNC_WINDOW_START_MINUTES = 8 * 60;
+const AUTO_SYNC_WINDOW_END_MINUTES = 20 * 60 + 25;
+
 const BASE_38 = [
   ["0", "Delfín"], ["00", "Ballena"],
   ["01", "Carnero"], ["02", "Toro"], ["03", "Ciempiés"], ["04", "Alacrán"],
@@ -1050,6 +1055,14 @@ function getHoursForRoulette(rId) {
   return found ? found.hours : HOURS_00;
 }
 
+function parseHourToMinutes(hourStr) {
+  const m = String(hourStr || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if (!m) return null;
+  let hr = parseInt(m[1], 10) % 12;
+  if (m[3] === "PM") hr += 12;
+  return hr * 60 + parseInt(m[2], 10);
+}
+
 const VIDEO_FRAMES = [
   {
     badge: "ESCENA 1/5 • RULETAS",
@@ -1062,9 +1075,9 @@ const VIDEO_FRAMES = [
     caption: "Calculados con el historial guardado: la apertura evalúa el día anterior y cada hora cruza su franja."
   },
   {
-    badge: "ESCENA 3/5 • SINCRONIZAR",
-    title: "Dale a Sincronizar resultados.json",
-    caption: "Al aceptar, la página carga los datos oficiales, actualiza el historial y recalcula el análisis."
+    badge: "ESCENA 3/5 • MARGEN +5 MIN",
+    title: "Margen de 5 minutos para la señal",
+    caption: "Como la señal puede tardar unos minutos en llegar, se consideran +5 min después de cada hora de sorteo."
   },
   {
     badge: "ESCENA 4/5 • REINICIAR TODO",
@@ -1350,17 +1363,15 @@ function getNextTargetHour(rId, st) {
   }
 
   const upcoming = pending.find((h) => {
-    const m = h.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-    if (!m) return true;
-    let hr = parseInt(m[1], 10) % 12;
-    if (m[3] === "PM") hr += 12;
-    return (hr * 60 + parseInt(m[2], 10)) >= nowMins - 10;
+    const slotMins = parseHourToMinutes(h);
+    if (slotMins === null) return true;
+    return (slotMins + SIGNAL_GRACE_MINUTES) >= nowMins;
   }) || pending[0];
 
   const isFirstHour = rHours.indexOf(upcoming) === 0;
   return {
     hour: upcoming,
-    label: isFirstHour ? `Apertura (${upcoming})` : `Próxima franja (${upcoming})`
+    label: isFirstHour ? `Apertura (${upcoming} • +${SIGNAL_GRACE_MINUTES}m señal)` : `Próxima franja (${upcoming} • +${SIGNAL_GRACE_MINUTES}m)`
   };
 }
 
@@ -1548,9 +1559,20 @@ function pushHistory(st, code) {
   }
 }
 
+let lastAutoSyncTimeStr = "";
+
+function isWithinAutoSyncWindow(now = new Date()) {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  return mins >= AUTO_SYNC_WINDOW_START_MINUTES && mins <= AUTO_SYNC_WINDOW_END_MINUTES;
+}
+
+function formatTimeShort(d = new Date()) {
+  return d.toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
 async function syncResultsJson(silent = false) {
   try {
-    const res = await fetch("./resultados.json?t=" + Date.now());
+    const res = await fetch("./resultados.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("No encontrado");
     const data = await res.json();
     const fuenteRuletas = (data && data.roulettes) || (data && data.ruletas) || null;
@@ -1611,9 +1633,10 @@ async function syncResultsJson(silent = false) {
         recordSlotsToArchive(jsonDate, rId, appState.roulettes[rId].slots);
       });
 
+      lastAutoSyncTimeStr = formatTimeShort();
       saveState();
       render();
-      if (!silent) alert(`resultados.json (${jsonDate}) sincronizado.`);
+      if (!silent) alert(`resultados.json (${jsonDate}) sincronizado (margen de +${SIGNAL_GRACE_MINUTES} min por señal activo).`);
     }
   } catch (err) {
     if (!silent) {
@@ -1911,6 +1934,7 @@ function openGuideModal() {
     <h3 style="margin-top:0;color:#fde047;">Cómo Usar el Simulador de Ruleta en Vivo</h3>
     <ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
       <li><strong>Selecciona la ruleta:</strong> La Granjita (08:00 AM–07:00 PM), Lotto Activo (08:00 AM–07:00 PM), Guácharo Activo (08:00 AM–07:00 PM), El Guacharito Millonario (08:30 AM–07:30 PM) o Selva Plus (08:15 AM–08:15 PM).</li>
+      <li><strong>Margen de +5 minutos por señal:</strong> Se consideran ${SIGNAL_GRACE_MINUTES} minutos extra tras cada hora de sorteo porque las señales externas pueden tardar un poco en llegar.</li>
       <li><strong>3 Fijos Diarios + Top 4 por Hora:</strong> Se calculan sobre el historial guardado. En la primera hora del día se toma la tabla completa del día anterior (con énfasis en el cierre); en las horas siguientes se cruza el historial de cada franja.</li>
       <li><strong>Incertidumbre real:</strong> Tener 4 candidatos por hora amplía la cobertura frente a uno solo, pero los sorteos siguen siendo inciertos.</li>
       <li><strong>Sincronizar resultados.json:</strong> Carga los datos oficiales de la ruleta y actualiza el historial.</li>
@@ -1962,7 +1986,7 @@ function renderTabs() {
     return `
       <button class="tab-btn ${active}" data-tab="${r.id}" style="--tab-color:${r.color};">
         <span class="tab-title">${r.name}</span>
-        <span class="tab-sub">${totalOpts} ops • ${nHours} sorteos • Pago 30x</span>
+        <span class="tab-sub">${totalOpts} ops • ${nHours} sorteos • +5m señal</span>
       </button>
     `;
   }).join("");
@@ -2029,7 +2053,7 @@ function render() {
         : isNext
           ? "siguiente"
           : "pendiente";
-    const badgeLabel = isNext ? "Siguiente" : slot.status;
+    const badgeLabel = isNext ? "Siguiente (+5m)" : slot.status;
     const resultText = slot.code
       ? `${slot.code} — ${slot.name}`
       : isNext
@@ -2074,16 +2098,19 @@ function render() {
       }).join("");
 
   const netDiff = st.balance - st.initialBalance;
+  const syncStatusPart = lastAutoSyncTimeStr
+    ? `Auto-sincronización cada 5 min activa (última: ${lastAutoSyncTimeStr}).`
+    : `Auto-sincronización cada 5 min activa (08:00 AM–08:25 PM).`;
   const diagText = st.stats.spins === 0
-    ? `Historial analizado: ${histDaysCount} día(s). Selecciona casillas, fijos o candidatos del Top 4 y define un monto para simular.`
-    : `Rodadas ejecutadas: ${st.stats.spins} • Aciertos: ${st.stats.hits} • Racha máxima sin acierto: ${st.stats.maxStreakMiss} • Balance neto: ${netDiff >= 0 ? "+" : ""}${netDiff.toFixed(2)} Bs.`;
+    ? `Historial analizado: ${histDaysCount} día(s) • Margen de señal: +${SIGNAL_GRACE_MINUTES} min • ${syncStatusPart} Selecciona casillas, fijos o candidatos del Top 4 y define un monto para simular.`
+    : `Rodadas ejecutadas: ${st.stats.spins} • Aciertos: ${st.stats.hits} • Racha máxima sin acierto: ${st.stats.maxStreakMiss} • Balance neto: ${netDiff >= 0 ? "+" : ""}${netDiff.toFixed(2)} Bs • ${syncStatusPart}`;
 
   container.innerHTML = `
     <section class="panel" style="border-top: 4px solid ${rObj.color};">
       <div class="panel-top">
         <div>
           <h2 style="margin:0;color:${rObj.color};">${rObj.name}</h2>
-          <div style="color:var(--muted);font-size:0.88rem;">${rHours.length} sorteos diarios (${rHours[0]} – ${rHours[rHours.length - 1]}) • ${cat.length} opciones • Historial: ${histDaysCount} día(s)</div>
+          <div style="color:var(--muted);font-size:0.88rem;">${rHours.length} sorteos diarios (${rHours[0]} – ${rHours[rHours.length - 1]}) • Margen +${SIGNAL_GRACE_MINUTES} min señal • ${cat.length} opciones • Historial: ${histDaysCount} día(s)</div>
         </div>
         <div class="saldo-compact">
           <span class="saldo-label">Saldo Disponible:</span>
@@ -2110,8 +2137,8 @@ function render() {
 
           <div class="possible-sub">
             ${rHours.indexOf(nextInfo.hour) === 0
-              ? "Primera hora del día: pondera la tabla completa y el cierre del día anterior."
-              : `Franja ${nextInfo.hour}: cruza el historial de esta hora en días anteriores y lo salido hoy.`}
+              ? `Primera hora del día (+${SIGNAL_GRACE_MINUTES} min de margen): pondera la tabla completa y el cierre del día anterior.`
+              : `Franja ${nextInfo.hour} (+${SIGNAL_GRACE_MINUTES} min de margen): cruza el historial de esta hora en días anteriores y lo salido hoy.`}
           </div>
           <div class="uncertainty-note">
             <strong>Incertidumbre real:</strong> Ampliar a 4 candidatos por hora aumenta la cobertura frente a elegir uno solo, pero los sorteos siguen siendo inciertos.
@@ -2242,6 +2269,11 @@ setInterval(() => {
   memeIndex += 1;
   renderMemeFrame();
 }, 2600);
+setInterval(() => {
+  if (isWithinAutoSyncWindow()) {
+    syncResultsJson(true);
+  }
+}, AUTO_SYNC_INTERVAL_MS);
 setInterval(() => render(), 60000);
 </script>
 </body>
