@@ -36,8 +36,8 @@
         "name": "Perro"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Delfin"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "05:00 PM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 15:56:35"
+  "last_run_ve": "2026-12-06 16:07:16"
 }
