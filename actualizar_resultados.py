@@ -50,16 +50,17 @@ MARCADORES_FIN_SECCION = [
 ]
 
 CATALOGO_ANIMALITOS = {
-    "00": "Ballena", "01": "Carnero", "02": "Toro", "03": "Ciempies",
-    "04": "Alacran", "05": "Leon", "06": "Rana", "07": "Perico",
-    "08": "Raton", "09": "Aguila", "10": "Tigre", "11": "Gato",
-    "12": "Caballo", "13": "Mono", "14": "Paloma", "15": "Perro",
-    "16": "Elefante", "17": "Caiman", "18": "Pavo", "19": "Dragon",
-    "20": "Cochino", "21": "Gallina", "22": "Camello", "23": "Cebra",
-    "24": "Iguana", "25": "Gallina", "26": "Vaca", "27": "Perro",
-    "28": "Zamuro", "29": "Elefante", "30": "Caiman", "31": "Lapa",
-    "32": "Ardilla", "33": "Pescado", "34": "Venado", "35": "Jirafa",
-    "36": "Culebra",
+    "0": "Delfin",
+    "00": "Ballena",
+    "01": "Carnero", "02": "Toro", "03": "Ciempies", "04": "Alacran",
+    "05": "Leon", "06": "Rana", "07": "Perico", "08": "Raton",
+    "09": "Aguila", "10": "Tigre", "11": "Gato", "12": "Caballo",
+    "13": "Mono", "14": "Paloma", "15": "Perro", "16": "Elefante",
+    "17": "Caiman", "18": "Pavo", "19": "Dragon", "20": "Cochino",
+    "21": "Gallina", "22": "Camello", "23": "Cebra", "24": "Iguana",
+    "25": "Gallina", "26": "Vaca", "27": "Perro", "28": "Zamuro",
+    "29": "Elefante", "30": "Caiman", "31": "Lapa", "32": "Ardilla",
+    "33": "Pescado", "34": "Venado", "35": "Jirafa", "36": "Culebra",
 }
 
 
@@ -102,10 +103,16 @@ def normalizar_hora_a_franja(hora_raw: str, ajustar_30m: bool = False) -> str | 
     return franja if franja in HORARIOS else None
 
 
-def normalizar_codigo(codigo_raw: str) -> str | None:
+def normalizar_codigo(codigo_raw: str, nombre_raw: str = "") -> str | None:
     limpio = codigo_raw.strip()
-    if limpio in ("0", "00"):
+    nombre_limpio = normalizar_busqueda(nombre_raw)
+
+    if limpio == "00":
         return "00"
+    if limpio == "0":
+        if "ballena" in nombre_limpio:
+            return "00"
+        return "0"
     if limpio.isdigit():
         num = int(limpio)
         if 1 <= num <= 36:
@@ -166,14 +173,14 @@ def parsear_sorteos_bloque(bloque: str, ajustar_30m: bool = False) -> dict[str, 
     )
 
     patron = re.compile(
-        r"(?:^|(?<=\s)|(?<=[^\w]))(\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,2}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))(?=$|\s|[^\w:])",
+        r"(?:^|(?<=\s)|(?<=[^\w]))(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,2}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))(?=$|\s|[^\w:])",
         re.IGNORECASE,
     )
 
     encontrados: dict[str, dict] = {}
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
         franja = normalizar_hora_a_franja(hora_raw, ajustar_30m=ajustar_30m)
-        code_norm = normalizar_codigo(codigo_raw)
+        code_norm = normalizar_codigo(codigo_raw, nombre_raw)
         if not franja or not code_norm:
             continue
 
@@ -230,9 +237,10 @@ def main() -> None:
         prev_slots = roulettes_prev.get(ruleta, {}) if isinstance(roulettes_prev.get(ruleta), dict) else {}
         for hora in HORARIOS:
             prev_item = prev_slots.get(hora, {})
-            if isinstance(prev_item, dict) and prev_item.get("code"):
+            if isinstance(prev_item, dict) and prev_item.get("code") is not None:
+                prev_code = normalizar_codigo(str(prev_item.get("code")), str(prev_item.get("name") or ""))
                 base["roulettes"][ruleta][hora] = {
-                    "code": str(prev_item.get("code")).zfill(2),
+                    "code": prev_code or str(prev_item.get("code")),
                     "name": prev_item.get("name"),
                 }
 
