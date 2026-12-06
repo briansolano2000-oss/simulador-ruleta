@@ -1,6 +1,7 @@
 import json
 import re
-from datetime import datetime, timezone, timedelta
+import unicodedata
+from datetime import datetime, timedelta, timezone
 from html import unescape
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -65,6 +66,14 @@ def estructura_base(fecha_str: str, ahora_str: str) -> dict:
     }
 
 
+def normalizar_busqueda(texto: str) -> str:
+    sin_tildes = "".join(
+        ch for ch in unicodedata.normalize("NFD", texto)
+        if unicodedata.category(ch) != "Mn"
+    )
+    return re.sub(r"\s+", " ", sin_tildes).strip().lower()
+
+
 def normalizar_hora_a_franja(
     hora_raw: str,
     permitir_cuarto_hora: bool = False,
@@ -78,15 +87,14 @@ def normalizar_hora_a_franja(
     minuto = m.group(2)
     ampm = m.group(3)
 
-    if ajustar_adelanto_30m and minuto == "30":
-        # Viene adelantado 30 min (ej. 08:30 AM -> 08:00 AM)
+    if minuto == "00":
         franja = f"{h:02d}:00 {ampm}"
-    elif minuto == "00":
+    elif ajustar_adelanto_30m and minuto == "30":
         franja = f"{h:02d}:00 {ampm}"
     elif permitir_cuarto_hora and minuto == "15":
         franja = f"{h:02d}:00 {ampm}"
     else:
-        return None
+        franja = f"{h:02d}:00 {ampm}"
 
     return franja if franja in HORARIOS else None
 
@@ -113,16 +121,19 @@ def obtener_html(url: str) -> str | None:
 
 
 def extraer_bloque_seccion(texto: str, marcador_inicio: str) -> str:
-    idx = texto.find(marcador_inicio)
+    texto_busqueda = normalizar_busqueda(texto)
+    inicio_busqueda = normalizar_busqueda(marcador_inicio)
+    idx = texto_busqueda.find(inicio_busqueda)
     if idx == -1:
         return ""
-    inicio_datos = idx + len(marcador_inicio)
-    fin = len(texto)
+    inicio_datos = idx + len(inicio_busqueda)
+    fin = len(texto_busqueda)
     for marcador in MARCADORES_FIN_SECCION:
-        pos = texto.find(marcador, inicio_datos)
+        marcador_limpio = normalizar_busqueda(marcador)
+        pos = texto_busqueda.find(marcador_limpio, inicio_datos)
         if pos != -1 and pos < fin:
             fin = pos
-    return texto[inicio_datos:fin]
+    return texto_busqueda[inicio_datos:fin]
 
 
 def parsear_sorteos_bloque(
@@ -130,25 +141,39 @@ def parsear_sorteos_bloque(
     permitir_cuarto_hora: bool = False,
     ajustar_adelanto_30m: bool = False,
 ) -> dict[str, dict]:
-    patron = re.compile(
-        r"\b(00|\d{1,2})\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)?)\s+(\d{1,2}:\d{2}\s*(?:AM|PM))",
+    patron_a = re.compile(
+        r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*[-–:]?\s*(\d{1,2}:\d{2}\s*(?:am|pm))",
         re.IGNORECASE,
     )
+    patron_b = re.compile(
+        r"(\d{1,2}:\d{2}\s*(?:am|pm))\s*[-–:]?\s*\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})",
+        re.IGNORECASE,
+    )
+
     encontrados: dict[str, dict] = {}
-    for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque):
+
+    for codigo_raw, nombre_raw, hora_raw in patron_a.findall(bloque):
         franja = normalizar_hora_a_franja(
             hora_raw,
             permitir_cuarto_hora=permitir_cuarto_hora,
             ajustar_adelanto_30m=ajustar_adelanto_30m,
         )
-        if not franja:
-            continue
-        code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
-        name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
-        encontrados[franja] = {
-            "code": code_norm,
-            "name": name_norm,
-        }
+        if franja:
+            code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
+            name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
+            encontrados[franja] = {"code": code_norm, "name": name_norm}
+
+    for hora_raw, codigo_raw, nombre_raw in patron_b.findall(bloque):
+        franja = normalizar_hora_a_franja(
+            hora_raw,
+            permitir_cuarto_hora=permitir_cuarto_hora,
+            ajustar_adelanto_30m=ajustar_adelanto_30m,
+        )
+        if franja and franja not in encontrados:
+            code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
+            name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
+            encontrados[franja] = {"code": code_norm, "name": name_norm}
+
     return encontrados
 
 
@@ -217,7 +242,7 @@ def main() -> None:
             actual_slot = base["roulettes"][ruleta][hora]
             if actual_slot["code"] is None or actual_slot["name"] is None or actual_slot != sorteo:
                 base["roulettes"][ruleta][hora] = sorteo
-        print(f"{ruleta}: {len(hallazgos)} horarios detectados.")
+        print(f"{ruleta}: {len(hallazgos)} horarios detectados -> {sorted(hallazgos.keys())}")
 
     print(f"Total horarios detectados en {URL_RESULTADOS}: {total_detectados}")
 
