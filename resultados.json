@@ -158,8 +158,8 @@
         "name": "Paloma"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "66",
+        "name": "Lobo"
       },
       "10:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 09:26:26"
+  "last_run_ve": "2026-12-06 09:39:41"
 }
