@@ -44,8 +44,8 @@
         "name": "Paloma"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Iguana"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Raton"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "07:00 PM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 17:51:39"
+  "last_run_ve": "2026-12-06 18:09:10"
 }
