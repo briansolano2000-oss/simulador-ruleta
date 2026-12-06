@@ -32,8 +32,8 @@
         "name": "Delfin"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       },
       "04:00 PM": {
         "code": null,
@@ -82,8 +82,8 @@
         "name": "Cochino"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Delfin"
       },
       "04:00 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Loro"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Delfin"
       },
       "04:00 PM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 15:03:28"
+  "last_run_ve": "2026-12-06 15:20:05"
 }
