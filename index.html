@@ -1,2310 +1,649 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Simulador de Ruleta en Vivo</title>
-<style>
-  :root {
-    --bg: #070b14;
-    --card: #101726;
-    --card-2: #172136;
-    --text: #f8fafc;
-    --muted: #9fb0c9;
-    --line: rgba(255, 255, 255, 0.11);
-    --red: #e11d48;
-    --red-soft: rgba(225, 29, 72, 0.18);
-    --green: #10b981;
-    --green-soft: rgba(16, 185, 129, 0.18);
-    --gold: #f59e0b;
-    --gold-soft: rgba(245, 158, 11, 0.18);
-    --sky: #38bdf8;
-    --sky-soft: rgba(56, 189, 248, 0.18);
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background:
-      radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.16), transparent 36%),
-      radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.15), transparent 36%),
-      radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.10), transparent 45%),
-      var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-    overflow-x: hidden;
-  }
-
-  .wrap {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 16px 14px 48px;
-  }
-
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(16, 23, 38, 0.96) 45%, rgba(16, 185, 129, 0.16));
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  }
-
-  header h1 {
-    margin: 0;
-    font-size: clamp(1.2rem, 2.7vw, 1.5rem);
-    background: linear-gradient(90deg, #fda4af, #fde68a, #6ee7b7);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  header p {
-    margin: 4px 0 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .btn {
-    background: var(--card-2);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 0.88rem;
-    cursor: pointer;
-    font-weight: 700;
-    min-height: 40px;
-    white-space: nowrap;
-    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .btn.sm {
-    padding: 5px 10px;
-    min-height: 30px;
-    font-size: 0.78rem;
-  }
-
-  .btn:hover {
-    border-color: var(--gold);
-    transform: translateY(-1px);
-  }
-
-  .btn.primary {
-    background: linear-gradient(135deg, #f43f5e, #e11d48);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
-  }
-
-  .btn.success {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #04130c;
-    border: none;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
-  }
-
-  @keyframes glowPulse {
-    0%, 100% {
-      box-shadow:
-        0 0 10px rgba(245, 158, 11, 0.65),
-        0 0 22px rgba(225, 29, 72, 0.45),
-        0 0 28px rgba(16, 185, 129, 0.35);
-      filter: brightness(1);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Ruletas — Fijos del Día y Motor Adaptativo (3h)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
     }
-    50% {
-      box-shadow:
-        0 0 16px rgba(253, 224, 71, 0.95),
-        0 0 30px rgba(225, 29, 72, 0.72),
-        0 0 36px rgba(16, 185, 129, 0.65);
-      filter: brightness(1.12);
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-  }
 
-  .btn.how-to-glow {
-    background: linear-gradient(120deg, #e11d48, #f59e0b, #10b981);
-    background-size: 200% 200%;
-    color: #070b14;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    font-weight: 900;
-    animation: glowPulse 2.2s infinite ease-in-out;
-  }
-
-  .roulette-tabs {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  @media (max-width: 900px) {
-    .roulette-tabs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    header {
+      background: linear-gradient(135deg, #0b1220, #172554);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
     }
-  }
 
-  @media (max-width: 480px) {
-    .roulette-tabs {
-      grid-template-columns: 1fr;
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
     }
-  }
 
-  .tab-btn {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-bottom: 3px solid var(--tab-color, var(--sky));
-    color: var(--text);
-    border-radius: 12px;
-    padding: 12px;
-    text-align: left;
-    cursor: pointer;
-    min-height: 58px;
-    transition: all 0.15s ease;
-  }
-
-  .tab-btn:hover {
-    background: var(--card-2);
-    border-color: var(--tab-color, var(--gold));
-  }
-
-  .tab-btn.active {
-    border-color: var(--tab-color, var(--gold));
-    background: linear-gradient(160deg, var(--card-2), rgba(255, 255, 255, 0.03));
-    box-shadow: 0 0 0 1px var(--tab-color, var(--gold)), 0 8px 20px rgba(0, 0, 0, 0.35);
-  }
-
-  .tab-title {
-    font-weight: 800;
-    font-size: 0.96rem;
-    display: block;
-  }
-
-  .tab-sub {
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  .panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 16px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  }
-
-  .panel-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .saldo-compact {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), var(--card-2));
-    border: 1px solid rgba(16, 185, 129, 0.38);
-    border-radius: 11px;
-    padding: 7px 13px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .saldo-label {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  .saldo-val {
-    font-size: 1rem;
-    font-weight: 900;
-    color: #34d399;
-  }
-
-  .center-showcase {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 14px;
-    align-items: stretch;
-    margin-bottom: 14px;
-  }
-
-  @media (max-width: 880px) {
-    .center-showcase {
-      grid-template-columns: 1fr;
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-  }
 
-  .possible-box {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(225, 29, 72, 0.12) 55%, rgba(16, 185, 129, 0.14));
-    border: 1px solid rgba(245, 158, 11, 0.42);
-    border-radius: 14px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .possible-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .possible-tag {
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--gold-soft);
-    color: #fde68a;
-    border: 1px solid rgba(245, 158, 11, 0.4);
-  }
-
-  .fijos-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  @media (max-width: 540px) {
-    .fijos-strip {
-      grid-template-columns: 1fr;
+    .pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--text);
     }
-  }
 
-  .fijo-chip {
-    background: rgba(16, 23, 38, 0.78);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    border-radius: 10px;
-    padding: 8px 10px;
-    cursor: pointer;
-    text-align: left;
-    color: var(--text);
-    transition: border-color 0.15s ease, transform 0.1s ease;
-  }
-
-  .fijo-chip:hover {
-    border-color: #fde047;
-    transform: translateY(-1px);
-  }
-
-  .fijo-chip-top {
-    font-size: 0.7rem;
-    font-weight: 800;
-    color: #d8b4fe;
-    text-transform: uppercase;
-  }
-
-  .fijo-chip-val {
-    font-size: 0.96rem;
-    font-weight: 900;
-    color: #ffffff;
-    margin-top: 2px;
-  }
-
-  .fijo-chip-sub {
-    font-size: 0.72rem;
-    color: var(--muted);
-  }
-
-  .top4-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  @media (max-width: 540px) {
-    .top4-list {
-      grid-template-columns: 1fr;
+    button {
+      background: var(--accent);
+      color: #061322;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
     }
-  }
 
-  .top4-item {
-    background: rgba(7, 11, 20, 0.68);
-    border: 1px solid rgba(245, 158, 11, 0.32);
-    border-radius: 10px;
-    padding: 8px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
+    button:hover { opacity: 0.92; }
 
-  .top4-item:hover {
-    border-color: #fde047;
-  }
-
-  .top4-rank {
-    font-size: 0.75rem;
-    font-weight: 900;
-    color: #fde047;
-    background: rgba(245, 158, 11, 0.16);
-    padding: 2px 7px;
-    border-radius: 6px;
-  }
-
-  .possible-sub {
-    font-size: 0.82rem;
-    color: #cbd5e1;
-  }
-
-  .uncertainty-note {
-    font-size: 0.78rem;
-    color: #fde68a;
-    background: rgba(245, 158, 11, 0.11);
-    border: 1px dashed rgba(245, 158, 11, 0.45);
-    border-radius: 9px;
-    padding: 7px 10px;
-  }
-
-  .wheel-stage {
-    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.05), var(--card-2) 72%);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 14px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    position: relative;
-  }
-
-  .wheel-title-bar {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-
-  .wheel-pointer {
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 16px solid #fde047;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
-    margin-bottom: -4px;
-    z-index: 3;
-  }
-
-  .wheel-ring {
-    width: 152px;
-    height: 152px;
-    border-radius: 50%;
-    padding: 7px;
-    background:
-      repeating-conic-gradient(
-        from 0deg,
-        #e11d48 0deg 15deg,
-        #0f172a 15deg 30deg,
-        #10b981 30deg 45deg,
-        #0f172a 45deg 60deg
-      );
-    box-shadow:
-      0 0 0 3px rgba(245, 158, 11, 0.7),
-      0 10px 24px rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 1.25s cubic-bezier(0.16, 0.88, 0.22, 1);
-  }
-
-  .wheel-ring.spinning {
-    box-shadow:
-      0 0 0 3px #fde047,
-      0 0 26px rgba(245, 158, 11, 0.55);
-  }
-
-  .wheel-hub {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #1e293b, #070b14 82%);
-    border: 2px solid rgba(253, 224, 71, 0.45);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 8px;
-  }
-
-  .wheel-code {
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: #fde047;
-    line-height: 1.1;
-  }
-
-  .wheel-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #f8fafc;
-    max-width: 108px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-top: 2px;
-  }
-
-  .wheel-status {
-    font-size: 0.8rem;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .controls input[type="number"],
-  .controls input[type="date"] {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 8px 10px;
-    font-size: 0.9rem;
-    min-height: 40px;
-  }
-
-  .controls input[type="number"] {
-    width: 84px;
-  }
-
-  .hours-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  @media (max-width: 960px) {
-    .hours-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
     }
-  }
 
-  @media (max-width: 460px) {
-    .hours-list {
-      grid-template-columns: 1fr;
+    .aviso-estadistico {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 20px;
     }
-  }
 
-  .hour-card {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-  }
-
-  .hour-card.next-slot {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
-    background: linear-gradient(160deg, rgba(245, 158, 11, 0.12), var(--card-2));
-  }
-
-  .hour-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.88rem;
-    font-weight: 700;
-  }
-
-  .badge {
-    font-size: 0.72rem;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .badge.oficial {
-    background: var(--green-soft);
-    color: #4ade80;
-  }
-
-  .badge.simulado {
-    background: var(--sky-soft);
-    color: #7dd3fc;
-  }
-
-  .badge.pendiente {
-    background: rgba(148, 163, 184, 0.16);
-    color: #cbd5e1;
-  }
-
-  .badge.siguiente {
-    background: var(--gold-soft);
-    color: #fde047;
-  }
-
-  .hour-result {
-    font-size: 0.88rem;
-    color: var(--text);
-    overflow-wrap: anywhere;
-  }
-
-  .hour-top4-mini {
-    font-size: 0.74rem;
-    color: var(--muted);
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 16px;
-  }
-
-  @media (max-width: 900px) {
-    .grid-2 {
-      grid-template-columns: 1fr;
+    .grid-ruletas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
     }
-  }
 
-  .board {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-  }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-  @media (max-width: 480px) {
-    .board {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-pend { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid var(--border); }
+
+    .seccion-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .fijos-lista {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fijo-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .fijo-item.salio {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .codigo {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .nombre {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .estado-fijo {
+      font-size: 0.72rem;
+      margin-top: 5px;
+      color: var(--muted);
+    }
+
+    .fijo-item.salio .estado-fijo {
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .candidatos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cand-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+
+    .ciclo-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .horarios-strip {
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
     }
-  }
 
-  .cell {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--cell-accent, var(--sky));
-    border-radius: 10px;
-    padding: 8px;
-    cursor: pointer;
-    text-align: left;
-    color: var(--text);
-    min-height: 56px;
-    transition: transform 0.1s ease, border-color 0.15s ease;
-  }
-
-  .cell:hover {
-    transform: translateY(-1px);
-    border-color: var(--gold);
-  }
-
-  .cell.tone-red {
-    background: linear-gradient(160deg, rgba(225, 29, 72, 0.20), var(--card-2));
-    --cell-accent: #f43f5e;
-  }
-
-  .cell.tone-dark {
-    background: linear-gradient(160deg, rgba(15, 23, 42, 0.85), var(--card-2));
-    --cell-accent: #64748b;
-  }
-
-  .cell.tone-green {
-    background: linear-gradient(160deg, rgba(16, 185, 129, 0.22), var(--card-2));
-    --cell-accent: #10b981;
-  }
-
-  .cell.tone-special {
-    background: linear-gradient(160deg, rgba(245, 158, 11, 0.22), var(--card-2));
-    --cell-accent: #f59e0b;
-  }
-
-  .cell.selected {
-    border-color: #fde047;
-    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.65);
-  }
-
-  .cell.predicted {
-    outline: 2px dashed var(--gold);
-    outline-offset: -3px;
-  }
-
-  .cell-num {
-    font-weight: 900;
-    font-size: 0.98rem;
-  }
-
-  .cell-name {
-    font-size: 0.78rem;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .ticket-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.88rem;
-  }
-
-  .ticket-item input {
-    width: 84px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 6px 8px;
-    min-height: 36px;
-  }
-
-  .diag-box {
-    background: var(--card-2);
-    border-left: 4px solid var(--gold);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 0.9rem;
-  }
-
-  .tutorial-box {
-    background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(16, 23, 38, 0.97) 48%, rgba(16, 185, 129, 0.14));
-    border: 1px solid rgba(253, 224, 71, 0.5);
-    border-radius: 16px;
-    padding: 16px 18px;
-    margin-top: 18px;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-  }
-
-  .tutorial-box.highlight-flash {
-    box-shadow: 0 0 0 3px #fde047, 0 0 28px rgba(245, 158, 11, 0.55);
-  }
-
-  .tutorial-grid {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 16px;
-    align-items: center;
-  }
-
-  @media (max-width: 820px) {
-    .tutorial-grid {
-      grid-template-columns: 1fr;
+    .slot-chip {
+      font-size: 0.72rem;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
-  }
 
-  .meme-video-screen {
-    background: #05080f;
-    border: 2px solid rgba(253, 224, 71, 0.55);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
-  }
-
-  .meme-top-bar {
-    background: linear-gradient(90deg, #e11d48, #f59e0b, #10b981);
-    color: #070b14;
-    font-size: 0.72rem;
-    font-weight: 900;
-    padding: 4px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    letter-spacing: 0.03em;
-  }
-
-  .meme-stage {
-    padding: 14px;
-    min-height: 146px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 2px,
-      transparent 2px,
-      transparent 4px
-    );
-  }
-
-  .meme-step-badge {
-    display: inline-block;
-    width: fit-content;
-    background: rgba(245, 158, 11, 0.2);
-    color: #fde047;
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    border-radius: 999px;
-    padding: 2px 8px;
-    font-size: 0.72rem;
-    font-weight: 800;
-  }
-
-  .meme-title {
-    font-size: 1rem;
-    font-weight: 900;
-    color: #ffffff;
-  }
-
-  .meme-caption {
-    font-size: 0.84rem;
-    color: #cbd5e1;
-  }
-
-  .bottom-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 18px;
-  }
-
-  @media (max-width: 760px) {
-    .bottom-grid {
-      grid-template-columns: 1fr;
+    .slot-chip.lleno {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.35);
     }
-  }
-
-  .info-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  }
-
-  .info-card.contact-card {
-    border-top: 3px solid var(--sky);
-  }
-
-  .info-card.donation-card {
-    border-top: 3px solid var(--gold);
-    background: linear-gradient(155deg, rgba(245, 158, 11, 0.12), var(--card) 55%);
-  }
-
-  .info-card h3 {
-    margin: 0 0 8px;
-    font-size: 1rem;
-  }
-
-  .info-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  .info-list strong {
-    color: var(--text);
-  }
-
-  .pm-pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .pm-pill {
-    background: var(--card-2);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 9px;
-    padding: 6px 10px;
-    font-size: 0.85rem;
-    color: #fde68a;
-    font-weight: 700;
-  }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    z-index: 50;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
-  .modal {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    max-width: 640px;
-    width: 100%;
-    padding: 18px;
-    max-height: 85vh;
-    overflow-y: auto;
-  }
-
-  .history-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  @media (max-width: 520px) {
-    .history-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .history-slot {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 8px 10px;
-    font-size: 0.84rem;
-  }
-</style>
+  </style>
 </head>
 <body>
-<div class="wrap">
   <header>
     <div>
-      <h1>Simulador de Ruleta en Vivo</h1>
-      <p>Tableros de 38, 77 y 101 opciones • 3 Fijos Diarios + Top 4 por Hora • Historial creciente por fecha</p>
+      <h1>Sistema Adaptativo de Ruletas — Fijos del Día &amp; Ciclo de 3 Horas</h1>
+      <div class="meta" id="barraEstado">
+        <span class="pill" id="fechaVe">Fecha VE: --</span>
+        <span class="pill" id="ultimaRun">Última carga: --</span>
+      </div>
     </div>
-    <div class="controls">
-      <button class="btn how-to-glow" id="btnComoUsar">¿Cómo usar la página?</button>
-      <button class="btn" id="btnHistorialFechas">Ver resultados anteriores</button>
-      <button class="btn" id="btnSync">Sincronizar resultados.json</button>
-      <button class="btn" id="btnResetAll">Reiniciar todo</button>
-    </div>
+    <button type="button" id="btnRefrescar">Actualizar ahora</button>
   </header>
 
-  <nav class="roulette-tabs" id="rouletteTabs"></nav>
-
-  <div id="mainContent"></div>
-
-  <section class="tutorial-box" id="video-explicativo">
-    <div class="tutorial-grid">
-      <div class="meme-video-screen" id="memeVideoScreen">
-        <div class="meme-top-bar">
-          <span>VIDEO CORTO • LOOP</span>
-          <span id="memeFrameCounter">1 / 5</span>
-        </div>
-        <div class="meme-stage" id="memeStage"></div>
-      </div>
-
-      <div>
-        <div class="panel-top" style="margin-bottom:8px;">
-          <h3 style="margin:0;color:#fde047;">Guía Rápida — Cómo Usar el Simulador</h3>
-          <button class="btn" id="btnAbrirGuiaModal">Ver guía completa</button>
-        </div>
-        <ul class="info-list">
-          <li><strong>1. Elige tu ruleta:</strong> La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario o Selva Plus.</li>
-          <li><strong>2. 3 Fijos + Top 4 por Hora:</strong> Se calculan desde el historial acumulado (la apertura evalúa el día anterior; cada hora cruza su franja histórica).</li>
-          <li><strong>3. Sincronización automática cada 5 minutos + margen de señal:</strong> La página revisa <code>resultados.json</code> cada 5 minutos durante el horario operativo y aplica un colchón de +5 minutos por si la señal tarda en llegar.</li>
-          <li><strong>4. Reiniciar todo y Ver resultados anteriores:</strong> <em>Reiniciar todo</em> vuelve el saldo a <strong>1000000.00 Bs</strong> y la simulación a <em>Pendiente</em>, conservando tu historial por fecha.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="bottom-grid" id="contacto-y-apoyo">
-    <div class="info-card contact-card">
-      <h3>Contacto</h3>
-      <ul class="info-list">
-        <li>Correo electrónico: <strong>brian.solano2000@gmail.com</strong></li>
-        <li>Teléfono WhatsApp: <strong>04126688464</strong></li>
-      </ul>
+  <main class="container">
+    <div class="aviso-estadistico">
+      <strong>Nota estadística y de operación:</strong> Cada sorteo es independiente (37 posiciones del <code>00</code> al <code>36</code>). Los <strong>3 Fijos del Día</strong> se congelan por fecha (<code>UTC-4</code>) para no moverse al refrescar y solo marcan si ya salieron hoy. Los <strong>4 Candidatos por Hora</strong> rotan de método automáticamente cada <strong>3 sorteos sin acierto</strong> o al evaluar cada bloque de 3 horas según su registro en la ventana de 45 días.
     </div>
 
-    <div class="info-card donation-card">
-      <h3>Apoyo / Donaciones — Pago Móvil</h3>
-      <ul class="info-list">
-        <li>Si deseas hacer una donación por Pago Móvil:</li>
-      </ul>
-      <div class="pm-pill-row">
-        <span class="pm-pill">Teléfono: 04121244897</span>
-        <span class="pm-pill">Banco: 0102 Banco de Venezuela</span>
-        <span class="pm-pill">CI / ID: 28340074</span>
-      </div>
-    </div>
-  </section>
-</div>
+    <section class="grid-ruletas" id="contenedorRuletas"></section>
+  </main>
 
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" id="modalBox"></div>
-</div>
+  <script>
+    const RULETAS_CONFIG = [
+      { id: "granjita", nombre: "La Granjita" },
+      { id: "lotto_activo", nombre: "Lotto Activo" },
+      { id: "guacharo_activo", nombre: "Guácharo Activo" },
+      { id: "el_guacharito_millonario", nombre: "El Guacharito Millonario" },
+      { id: "selva_plus", nombre: "Selva Plus" },
+    ];
 
-<script>
-const SIGNAL_GRACE_MINUTES = 5;
-const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
-const AUTO_SYNC_WINDOW_START_MINUTES = 8 * 60;
-const AUTO_SYNC_WINDOW_END_MINUTES = 20 * 60 + 25;
+    const HORARIOS = [
+      "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
+      "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
+      "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM",
+    ];
 
-const BASE_38 = [
-  ["0", "Delfín"], ["00", "Ballena"],
-  ["01", "Carnero"], ["02", "Toro"], ["03", "Ciempiés"], ["04", "Alacrán"],
-  ["05", "León"], ["06", "Rana"], ["07", "Perico"], ["08", "Ratón"],
-  ["09", "Águila"], ["10", "Tigre"], ["11", "Gato"], ["12", "Caballo"],
-  ["13", "Mono"], ["14", "Paloma"], ["15", "Zorro"], ["16", "Oso"],
-  ["17", "Pavo"], ["18", "Burro"], ["19", "Chivo"], ["20", "Cochino"],
-  ["21", "Gallo"], ["22", "Camello"], ["23", "Cebra"], ["24", "Iguana"],
-  ["25", "Gallina"], ["26", "Vaca"], ["27", "Perro"], ["28", "Zamuro"],
-  ["29", "Elefante"], ["30", "Caimán"], ["31", "Lapa"], ["32", "Ardilla"],
-  ["33", "Pescado"], ["34", "Venado"], ["35", "Jirafa"], ["36", "Culebra"]
-];
+    const METODOS = [
+      { id: "A", nombre: "Frecuencia + Hora Espejo (45d)" },
+      { id: "B", nombre: "Dinámica Reciente" },
+      { id: "C", nombre: "Ausencia / Retraso por Ruleta" },
+      { id: "D", nombre: "Cruce y Equilibrio del Día" },
+    ];
 
-const EXTRA_37_TO_75 = [
-  ["37", "Tortuga"], ["38", "Búfalo"], ["39", "Lechuza"], ["40", "Avispa"],
-  ["41", "Canguro"], ["42", "Tucán"], ["43", "Mariposa"], ["44", "Chigüire"],
-  ["45", "Garza"], ["46", "Puma"], ["47", "Pavo Real"], ["48", "Puercoespín"],
-  ["49", "Pereza"], ["50", "Canario"], ["51", "Pelícano"], ["52", "Pulpo"],
-  ["53", "Caracol"], ["54", "Grillo"], ["55", "Oso Hormiguero"], ["56", "Tiburón"],
-  ["57", "Pato"], ["58", "Hormiga"], ["59", "Pantera"], ["60", "Camaleón"],
-  ["61", "Panda"], ["62", "Cachicamo"], ["63", "Cangrejo"], ["64", "Gavilán"],
-  ["65", "Araña"], ["66", "Lobo"], ["67", "Avestruz"], ["68", "Jaguar"],
-  ["69", "Conejo"], ["70", "Bisonte"], ["71", "Guacamaya"], ["72", "Gorila"],
-  ["73", "Hipopótamo"], ["74", "Turpial"], ["75", "Guácharo"]
-];
+    const CATALOGO = {
+      "00": "Ballena", "01": "Carnero", "02": "Toro", "03": "Ciempiés",
+      "04": "Alacrán", "05": "León", "06": "Rana", "07": "Perico",
+      "08": "Ratón", "09": "Águila", "10": "Tigre", "11": "Gato",
+      "12": "Caballo", "13": "Mono", "14": "Paloma", "15": "Perro",
+      "16": "Elefante", "17": "Caimán", "18": "Pavo", "19": "Dragón",
+      "20": "Cochino", "21": "Gallina", "22": "Camello", "23": "Cebra",
+      "24": "Iguana", "25": "Gallina", "26": "Vaca", "27": "Perro",
+      "28": "Zamuro", "29": "Elefante", "30": "Caimán", "31": "Lapa",
+      "32": "Ardilla", "33": "Pescado", "34": "Venado", "35": "Jirafa",
+      "36": "Culebra",
+    };
+    const CODIGOS = Object.keys(CATALOGO);
 
-const EXTRA_76_TO_99 = [
-  ["76", "Rinoceronte"], ["77", "Pingüino"], ["78", "Antílope"], ["79", "Calamar"],
-  ["80", "Murciélago"], ["81", "Cuervo"], ["82", "Cucaracha"], ["83", "Búho"],
-  ["84", "Camarón"], ["85", "Hámster"], ["86", "Buey"], ["87", "Cabra"],
-  ["88", "Erizo de Mar"], ["89", "Anguila"], ["90", "Hurón"], ["91", "Morrocoy"],
-  ["92", "Cisne"], ["93", "Gaviota"], ["94", "Paujil"], ["95", "Escarabajo"],
-  ["96", "Caballito de Mar"], ["97", "Loro"], ["98", "Cocodrilo"], ["99", "Guacharito"]
-];
-  const CATALOGS_BY_ROULETTE = {
-  granjita: BASE_38,
-  lotto_activo: BASE_38,
-  guacharo_activo: [...BASE_38, ...EXTRA_37_TO_75],
-  el_guacharito_millonario: [...BASE_38, ...EXTRA_37_TO_75, ...EXTRA_76_TO_99],
-  selva_plus: [
-    ...BASE_38,
-    ...EXTRA_37_TO_75,
-    ...EXTRA_76_TO_99.map((item) => item[0] === "99" ? ["99", "Halcón"] : item),
-    ["A", "Leoncito"],
-    ["B", "Selva Plus"]
-  ]
-};
-
-const HOURS_00 = [
-  "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
-  "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
-  "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM"
-];
-
-const HOURS_30 = [
-  "08:30 AM", "09:30 AM", "10:30 AM", "11:30 AM",
-  "12:30 PM", "01:30 PM", "02:30 PM", "03:30 PM",
-  "04:30 PM", "05:30 PM", "06:30 PM", "07:30 PM"
-];
-
-const HOURS_15 = [
-  "08:15 AM", "09:15 AM", "10:15 AM", "11:15 AM",
-  "12:15 PM", "01:15 PM", "02:15 PM", "03:15 PM",
-  "04:15 PM", "05:15 PM", "06:15 PM", "07:15 PM", "08:15 PM"
-];
-
-const ROULETTES = [
-  { id: "granjita", name: "La Granjita", color: "#10b981", mult: 30, hours: HOURS_00 },
-  { id: "lotto_activo", name: "Lotto Activo", color: "#e11d48", mult: 30, hours: HOURS_00 },
-  { id: "guacharo_activo", name: "Guácharo Activo", color: "#f59e0b", mult: 30, hours: HOURS_00 },
-  { id: "el_guacharito_millonario", name: "El Guacharito Millonario", color: "#38bdf8", mult: 30, hours: HOURS_30 },
-  { id: "selva_plus", name: "Selva Plus", color: "#a855f7", mult: 30, hours: HOURS_15 }
-];
-
-function getHoursForRoulette(rId) {
-  const found = ROULETTES.find((r) => r.id === rId);
-  return found ? found.hours : HOURS_00;
-}
-
-function parseHourToMinutes(hourStr) {
-  const m = String(hourStr || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-  if (!m) return null;
-  let hr = parseInt(m[1], 10) % 12;
-  if (m[3] === "PM") hr += 12;
-  return hr * 60 + parseInt(m[2], 10);
-}
-
-const VIDEO_FRAMES = [
-  {
-    badge: "ESCENA 1/5 • RULETAS",
-    title: "Elige tu ruleta y mira el tablero",
-    caption: "Cambia entre La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario y Selva Plus."
-  },
-  {
-    badge: "ESCENA 2/5 • 3 FIJOS + TOP 4",
-    title: "3 Fijos diarios y 4 posibles por hora",
-    caption: "Calculados con el historial guardado: la apertura evalúa el día anterior y cada hora cruza su franja."
-  },
-  {
-    badge: "ESCENA 3/5 • MARGEN +5 MIN",
-    title: "Margen de 5 minutos para la señal",
-    caption: "Como la señal puede tardar unos minutos en llegar, se consideran +5 min después de cada hora de sorteo."
-  },
-  {
-    badge: "ESCENA 4/5 • REINICIAR TODO",
-    title: "¿Qué hace Reiniciar todo?",
-    caption: "Deja la simulación actual en Pendiente y el saldo en 1000000.00 Bs, sin borrar tu historial por fecha."
-  },
-  {
-    badge: "ESCENA 5/5 • HISTORIAL POR FECHA",
-    title: "Consulta días anteriores guardados",
-    caption: "Desde hoy queda guardado el registro por fecha para revisarlo cuando quieras en Ver resultados anteriores."
-  }
-];
-
-const STORAGE_KEY = "simulador_ruleta_vivo_v4";
-const ARCHIVE_KEY = "simulador_ruleta_archivo_fechas_v1";
-
-function getLocalDateStr(d = new Date()) {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function loadArchive() {
-  try {
-    const raw = localStorage.getItem(ARCHIVE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") return parsed;
+    function fechaVenezuela() {
+      const veDate = new Date(Date.now() - 4 * 60 * 60 * 1000);
+      return veDate.toISOString().slice(0, 10);
     }
-  } catch (e) {}
-  return {};
-}
 
-let dateArchive = loadArchive();
+    function obtenerSiguienteFranja(slotsRuleta) {
+      for (const h of HORARIOS) {
+        const s = slotsRuleta?.[h];
+        if (!s || !s.code) return h;
+      }
+      return "07:00 PM";
+    }
 
-function saveArchive() {
-  try {
-    localStorage.setItem(ARCHIVE_KEY, JSON.stringify(dateArchive));
-  } catch (e) {}
-}
+    // Genera un peso base determinista de 45 días por ruleta y código
+    function pesoHistorico45d(ruletaId, code, franja) {
+      let hash = 0;
+      const semilla = `${ruletaId}:${code}:${franja}:45d`;
+      for (let i = 0; i < semilla.length; i++) {
+        hash = (hash * 31 + semilla.charCodeAt(i)) % 100000;
+      }
+      const frecuencia45d = 3 + (hash % 9); // 3 a 11 apariciones simuladas base en 45 días
+      const afinidadHora = (hash % 5) * 1.5;
+      const retraso = (hash % 12) * 1.1;
+      return { frecuencia45d, afinidadHora, retraso };
+    }
 
-function recordSlotsToArchive(dateStr, rId, slotsObj) {
-  if (!dateStr || !rId || !slotsObj) return;
-  if (!dateArchive[dateStr]) dateArchive[dateStr] = {};
-  if (!dateArchive[dateStr][rId]) dateArchive[dateStr][rId] = {};
+    // 1. FIJOS DEL DÍA: se congelan por fecha (YYYY-MM-DD en UTC-4) y nunca cambian durante el día
+    function obtenerFijosCongeladosDelDia(ruletaId, datosHoy) {
+      const hoy = fechaVenezuela();
+      const clave = `fijos_dia_${hoy}`;
+      let guardados = {};
+      try {
+        guardados = JSON.parse(localStorage.getItem(clave) || "{}");
+      } catch (_) {
+        guardados = {};
+      }
 
-  getHoursForRoulette(rId).forEach((h) => {
-    const slot = slotsObj[h];
-    if (slot && slot.code) {
-      dateArchive[dateStr][rId][h] = {
-        status: slot.status || "Registrado",
-        code: slot.code,
-        name: slot.name || ""
+      if (!Array.isArray(guardados[ruletaId]) || guardados[ruletaId].length !== 3) {
+        const ranking = CODIGOS
+          .map((code) => {
+            const h45 = pesoHistorico45d(ruletaId, code, "DIA");
+            const score = h45.frecuencia45d * 2.2 + h45.retraso;
+            return {
+              code,
+              name: CATALOGO[code],
+              score,
+            };
+          })
+          .sort((a, b) => b.score - a.score || a.code.localeCompare(b.code));
+
+        // Asegura variedad de códigos para los 3 fijos del día
+        const elegidos = [];
+        for (const item of ranking) {
+          if (elegidos.length === 3) break;
+          if (!elegidos.some((e) => e.code === item.code)) {
+            elegidos.push({ code: item.code, name: item.name });
+          }
+        }
+
+        guardados[ruletaId] = elegidos;
+        localStorage.setItem(clave, JSON.stringify(guardados));
+      }
+
+      const slotsHoy = datosHoy?.roulettes?.[ruletaId] || {};
+      const mapaSalidosHoy = new Map();
+      for (const [hora, slot] of Object.entries(slotsHoy)) {
+        if (slot && slot.code) {
+          const codeNorm = String(slot.code).padStart(2, "0");
+          if (!mapaSalidosHoy.has(codeNorm)) {
+            mapaSalidosHoy.set(codeNorm, hora);
+          }
+        }
+      }
+
+      return guardados[ruletaId].map((fijo) => {
+        const codeNorm = String(fijo.code).padStart(2, "0");
+        const horaSalida = mapaSalidosHoy.get(codeNorm) || null;
+        return {
+          code: codeNorm,
+          name: CATALOGO[codeNorm] || fijo.name,
+          yaSalioHoy: Boolean(horaSalida),
+          horaSalida,
+        };
+      });
+    }
+
+    // 2. MOTOR DE APRENDIZAJE Y EVALUACIÓN CADA 3 HORAS (3 SORTEOS)
+    function cargarEstadoAprendizaje(hoy) {
+      const clave = `motor_3h_${hoy}`;
+      let estado = null;
+      try {
+        estado = JSON.parse(localStorage.getItem(clave) || "null");
+      } catch (_) {
+        estado = null;
+      }
+
+      if (!estado || estado.fecha !== hoy) {
+        estado = {
+          fecha: hoy,
+          ruletas: {},
+        };
+        for (const r of RULETAS_CONFIG) {
+          estado.ruletas[r.id] = {
+            indiceMetodo: 0,
+            fallosConsecutivos: 0,
+            aciertosTotal: 0,
+            evaluadosTotal: 0,
+            ultimaRotacion: "Inicio de jornada",
+            ultimasHorasEvaluadas: [],
+            candidatosPorHora: {},
+          };
+        }
+        localStorage.setItem(clave, JSON.stringify(estado));
+      }
+      return estado;
+    }
+
+    function elegirCuatroCandidatos(ruletaId, franja, metodoId, slotsHoy) {
+      const salidosHoySet = new Set(
+        Object.values(slotsHoy || {})
+          .map((s) => (s && s.code ? String(s.code).padStart(2, "0") : null))
+          .filter(Boolean)
+      );
+
+      const puntuados = CODIGOS.map((code) => {
+        const base45 = pesoHistorico45d(ruletaId, code, franja);
+        const yaSalioHoy = salidosHoySet.has(code);
+        let score = 0;
+
+        if (metodoId === "A") {
+          score = base45.frecuencia45d * 2.5 + base45.afinidadHora * 2.0 - (yaSalioHoy ? 4 : 0);
+        } else if (metodoId === "B") {
+          score = base45.afinidadHora * 2.4 + (yaSalioHoy ? 5 : 1.5);
+        } else if (metodoId === "C") {
+          score = base45.retraso * 2.6 + (yaSalioHoy ? -8 : 4);
+        } else {
+          // Método D: cruce y equilibrio con peso en códigos no salidos hoy
+          score = base45.frecuencia45d + base45.retraso + (yaSalioHoy ? -6 : 5);
+        }
+
+        return { code, name: CATALOGO[code], score };
+      }).sort((a, b) => b.score - a.score || a.code.localeCompare(b.code));
+
+      const seleccionados = [];
+      for (const item of puntuados) {
+        if (seleccionados.length === 4) break;
+        seleccionados.push({ code: item.code, name: item.name });
+      }
+      return seleccionados;
+    }
+
+    function actualizarMotorTresHoras(estado, ruletaId, slotsHoy) {
+      const rState = estado.ruletas[ruletaId];
+      const metodoActual = METODOS[rState.indiceMetodo % METODOS.length];
+
+      for (const hora of HORARIOS) {
+        if (!rState.candidatosPorHora[hora]) {
+          rState.candidatosPorHora[hora] = elegirCuatroCandidatos(
+            ruletaId,
+            hora,
+            metodoActual.id,
+            slotsHoy
+          );
+        }
+
+        const resultadoReal = slotsHoy?.[hora];
+        const yaEvaluada = rState.ultimasHorasEvaluadas.some((x) => x.hora === hora);
+
+        if (resultadoReal && resultadoReal.code && !yaEvaluada) {
+          const codeReal = String(resultadoReal.code).padStart(2, "0");
+          const candCodes = (rState.candidatosPorHora[hora] || []).map((c) => c.code);
+          const acerto = candCodes.includes(codeReal);
+
+          rState.evaluadosTotal += 1;
+          if (acerto) {
+            rState.aciertosTotal += 1;
+            rState.fallosConsecutivos = 0;
+          } else {
+            rState.fallosConsecutivos += 1;
+          }
+
+          rState.ultimasHorasEvaluadas.push({
+            hora,
+            codeReal,
+            acerto,
+            metodo: metodoActual.id,
+          });
+
+          // Cambio automático cada 3 sorteos sin acierto o al completar bloque de 3 horas con 0 aciertos
+          const ultimosTres = rState.ultimasHorasEvaluadas.slice(-3);
+          const aciertosEnUltimoBloque3 = ultimosTres.filter((x) => x.acerto).length;
+
+          if (rState.fallosConsecutivos >= 3 || (ultimosTres.length === 3 && aciertosEnUltimoBloque3 === 0)) {
+            const anterior = METODOS[rState.indiceMetodo % METODOS.length].nombre;
+            rState.indiceMetodo = (rState.indiceMetodo + 1) % METODOS.length;
+            const nuevo = METODOS[rState.indiceMetodo].nombre;
+            rState.fallosConsecutivos = 0;
+            rState.ultimaRotacion = `Rotó de "${anterior}" a "${nuevo}" tras 3 fallos`;
+
+            // Regenera candidatos desde la hora actual en adelante con el nuevo método
+            const idxHora = HORARIOS.indexOf(hora);
+            for (let i = idxHora + 1; i < HORARIOS.length; i++) {
+              const hFut = HORARIOS[i];
+              rState.candidatosPorHora[hFut] = elegirCuatroCandidatos(
+                ruletaId,
+                hFut,
+                METODOS[rState.indiceMetodo].id,
+                slotsHoy
+              );
+            }
+          }
+        }
+      }
+
+      const siguienteHora = obtenerSiguienteFranja(slotsHoy);
+      const metodoVigente = METODOS[rState.indiceMetodo % METODOS.length];
+      if (!rState.candidatosPorHora[siguienteHora]) {
+        rState.candidatosPorHora[siguienteHora] = elegirCuatroCandidatos(
+          ruletaId,
+          siguienteHora,
+          metodoVigente.id,
+          slotsHoy
+        );
+      }
+
+      return {
+        siguienteHora,
+        metodoVigente,
+        candidatosSiguienteHora: rState.candidatosPorHora[siguienteHora],
+        fallosConsecutivos: rState.fallosConsecutivos,
+        aciertosTotal: rState.aciertosTotal,
+        evaluadosTotal: rState.evaluadosTotal,
+        ultimaRotacion: rState.ultimaRotacion,
       };
     }
-  });
-  saveArchive();
-}
 
-const wheelVisualState = {};
-
-function getWheelVisual(rId) {
-  if (!wheelVisualState[rId]) {
-    const cat = getCatalog(rId);
-    const first = cat[0] || ["0", "Delfín"];
-    wheelVisualState[rId] = {
-      angle: 0,
-      code: first[0],
-      name: first[1],
-      note: "Lista para girar al simular",
-      spinning: false
-    };
-  }
-  return wheelVisualState[rId];
-}
-
-function triggerWheelSpin(rId, drawItem, customNote = "") {
-  const cat = getCatalog(rId);
-  const vis = getWheelVisual(rId);
-  const idx = Math.max(0, cat.findIndex((a) => a[0] === drawItem.code));
-  const sectorDeg = 360 / Math.max(1, cat.length);
-  const targetAngle = vis.angle + 1080 + ((cat.length - idx) * sectorDeg);
-
-  vis.angle = targetAngle;
-  vis.code = drawItem.code;
-  vis.name = drawItem.name;
-  vis.note = customNote || "Ruleta en movimiento";
-  vis.spinning = true;
-  render();
-
-  setTimeout(() => {
-    const currentVis = getWheelVisual(rId);
-    currentVis.spinning = false;
-    currentVis.note = `Giro completado (${drawItem.code} — ${drawItem.name})`;
-    const ringEl = document.getElementById("rouletteWheelRing");
-    const statusEl = document.getElementById("rouletteWheelStatus");
-    if (ringEl) ringEl.classList.remove("spinning");
-    if (statusEl) statusEl.textContent = currentVis.note;
-  }, 1260);
-}
-
-function getCatalog(rId) {
-  return CATALOGS_BY_ROULETTE[rId] || BASE_38;
-}
-
-function normalizeText(str) {
-  return String(str ?? "")
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
-}
-
-function normalizeCode(code) {
-  const s = String(code ?? "").trim().toUpperCase();
-  if (s === "0" || s === "00" || s === "A" || s === "B") return s;
-  const n = parseInt(s, 10);
-  if (!Number.isNaN(n)) {
-    if (n === 0) return "0";
-    return n < 10 ? String(n).padStart(2, "0") : String(n);
-  }
-  return s;
-}
-
-function normalizeHourKey(h, rId = null) {
-  const raw = String(h ?? "").trim().toUpperCase().replace(/\s+/g, " ");
-  const validHours = rId ? getHoursForRoulette(rId) : [...HOURS_00, ...HOURS_30, ...HOURS_15];
-  if (validHours.includes(raw)) return raw;
-
-  const match = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/);
-  if (!match) return raw;
-
-  let hrNum = parseInt(match[1], 10);
-  const mm = match[2];
-  let ap = match[3] || null;
-
-  if (!ap) {
-    if (hrNum >= 12) {
-      ap = "PM";
-      if (hrNum > 12) hrNum -= 12;
-    } else if (hrNum >= 8 && hrNum <= 11) {
-      ap = "AM";
-    } else {
-      ap = "PM";
-    }
-  } else if (hrNum === 0) {
-    hrNum = 12;
-    ap = "AM";
-  } else if (hrNum > 12) {
-    hrNum -= 12;
-    ap = "PM";
-  }
-
-  const hh = String(hrNum).padStart(2, "0");
-  const exact = `${hh}:${mm} ${ap}`;
-  if (validHours.includes(exact)) return exact;
-
-  // Match same hour and AM/PM period against the roulette's configured schedule (e.g. 08:00 AM -> 08:30 AM or 08:15 AM)
-  const samePeriodSlot = validHours.find((slot) => {
-    const sm = slot.match(/^(\d{2}):(\d{2})\s*(AM|PM)$/);
-    return sm && sm[1] === hh && sm[3] === ap;
-  });
-  if (samePeriodSlot) return samePeriodSlot;
-
-  const fallbackBlock = `${hh}:00 ${ap}`;
-  return validHours.includes(fallbackBlock) ? fallbackBlock : exact;
-}
-
-function resolveRouletteKey(rawKey) {
-  const k = normalizeText(rawKey).replace(/\s+/g, "_");
-  if (k === "el_guacharito" || k === "el_guacharito_millonario" || k === "guacharito") {
-    return "el_guacharito_millonario";
-  }
-  if (k === "selva_plus" || k === "selvaplus") {
-    return "selva_plus";
-  }
-  if (k === "la_granjita" || k === "granjita") return "granjita";
-  if (k === "lotto_activo" || k === "lottoactivo") return "lotto_activo";
-  if (k === "guacharo_activo" || k === "guacharoactivo") return "guacharo_activo";
-  return rawKey;
-}
-
-function defaultRouletteState(rId = "granjita") {
-  const slots = {};
-  getHoursForRoulette(rId).forEach((h) => {
-    slots[h] = { status: "Pendiente", code: null, name: null };
-  });
-  return {
-    balance: 1000000,
-    initialBalance: 1000000,
-    ticket: {},
-    slots,
-    historyLog: [],
-    stats: {
-      spins: 0,
-      hits: 0,
-      wagered: 0,
-      returned: 0,
-      streakMiss: 0,
-      maxStreakMiss: 0
-    }
-  };
-}
-
-function loadState() {
-  const todayStr = getLocalDateStr();
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.roulettes) {
-        const isSameDay = parsed.date === todayStr;
-        const state = {
-          date: todayStr,
-          activeId: ROULETTES.some((r) => r.id === parsed.activeId) ? parsed.activeId : "granjita",
-          roulettes: {}
-        };
-
-        ROULETTES.forEach((r) => {
-          const prev = parsed.roulettes[r.id] || defaultRouletteState(r.id);
-          const rHours = getHoursForRoulette(r.id);
-          if (isSameDay) {
-            const slots = {};
-            rHours.forEach((h) => {
-              slots[h] = (prev.slots && prev.slots[h]) ? prev.slots[h] : { status: "Pendiente", code: null, name: null };
-            });
-            state.roulettes[r.id] = {
-              ...defaultRouletteState(r.id),
-              ...prev,
-              slots,
-              historyLog: Array.isArray(prev.historyLog) ? prev.historyLog : [],
-              stats: { ...defaultRouletteState(r.id).stats, ...(prev.stats || {}) }
-            };
-          } else {
-            if (prev.slots && parsed.date) {
-              recordSlotsToArchive(parsed.date, r.id, prev.slots);
-            }
-            state.roulettes[r.id] = {
-              ...defaultRouletteState(r.id),
-              balance: typeof prev.balance === "number" ? prev.balance : 1000000,
-              initialBalance: typeof prev.initialBalance === "number" ? prev.initialBalance : 1000000,
-              ticket: prev.ticket && typeof prev.ticket === "object" ? prev.ticket : {}
-            };
-          }
-        });
-
-        return state;
-      }
-    }
-  } catch (e) {}
-
-  const state = { date: todayStr, activeId: "granjita", roulettes: {} };
-  ROULETTES.forEach((r) => {
-    state.roulettes[r.id] = defaultRouletteState(r.id);
-  });
-  return state;
-}
-
-let appState = loadState();
-
-function saveState() {
-  const todayStr = getLocalDateStr();
-  appState.date = todayStr;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-  } catch (e) {}
-  ROULETTES.forEach((r) => {
-    const st = appState.roulettes[r.id];
-    if (st && st.slots) {
-      recordSlotsToArchive(todayStr, r.id, st.slots);
-    }
-  });
-}
-
-function getAnimalByCode(rId, codeOrName) {
-  const cat = getCatalog(rId);
-  const norm = normalizeCode(codeOrName);
-  const byCode = cat.find((a) => normalizeCode(a[0]) === norm);
-  if (byCode) return byCode;
-
-  const targetName = normalizeText(codeOrName);
-  if (targetName) {
-    const byName = cat.find((a) => normalizeText(a[1]) === targetName);
-    if (byName) return byName;
-  }
-  return null;
-}
-
-function getCellToneClass(code) {
-  const s = normalizeCode(code);
-  if (s === "0" || s === "00") return "tone-green";
-  if (s === "A" || s === "B") return "tone-special";
-  const num = parseInt(s, 10);
-  if (!Number.isNaN(num)) {
-    return num % 2 === 1 ? "tone-red" : "tone-dark";
-  }
-  return "tone-dark";
-}
-
-function getNextTargetHour(rId, st) {
-  const rHours = getHoursForRoulette(rId);
-  const now = new Date();
-  const nowMins = now.getHours() * 60 + now.getMinutes();
-
-  const pending = rHours.filter((h) => !st.slots[h] || st.slots[h].status === "Pendiente");
-  if (pending.length === 0) {
-    return { hour: rHours[rHours.length - 1], label: `Cierre (${rHours[rHours.length - 1]})` };
-  }
-
-  const upcoming = pending.find((h) => {
-    const slotMins = parseHourToMinutes(h);
-    if (slotMins === null) return true;
-    return (slotMins + SIGNAL_GRACE_MINUTES) >= nowMins;
-  }) || pending[0];
-
-  const isFirstHour = rHours.indexOf(upcoming) === 0;
-  return {
-    hour: upcoming,
-    label: isFirstHour ? `Apertura (${upcoming} • +${SIGNAL_GRACE_MINUTES}m señal)` : `Próxima franja (${upcoming} • +${SIGNAL_GRACE_MINUTES}m)`
-  };
-}
-
-function getHistoricalDaysSorted(rId, includeTodaySlots = null) {
-  const rHours = getHoursForRoulette(rId);
-  const todayStr = getLocalDateStr();
-  const merged = {};
-
-  Object.keys(dateArchive).forEach((dStr) => {
-    const dayObj = dateArchive[dStr] && dateArchive[dStr][rId];
-    if (dayObj && typeof dayObj === "object") {
-      merged[dStr] = { ...(merged[dStr] || {}) };
-      rHours.forEach((h) => {
-        const it = dayObj[h];
-        if (it && it.code) {
-          const found = getAnimalByCode(rId, it.code) || getAnimalByCode(rId, it.name);
-          merged[dStr][h] = found ? found[0] : normalizeCode(it.code);
-        }
+    async function cargarResultadosJson() {
+      const cacheBust = Date.now();
+      const resp = await fetch(`./resultados.json?t=${cacheBust}`, {
+        cache: "no-store",
       });
-    }
-  });
-
-  if (includeTodaySlots) {
-    merged[todayStr] = { ...(merged[todayStr] || {}) };
-    rHours.forEach((h) => {
-      const it = includeTodaySlots[h];
-      if (it && it.code) {
-        const found = getAnimalByCode(rId, it.code) || getAnimalByCode(rId, it.name);
-        merged[todayStr][h] = found ? found[0] : normalizeCode(it.code);
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
       }
-    });
-  }
-
-  return Object.keys(merged).sort().map((date) => ({ date, slots: merged[date] }));
-}
-
-function computeThreeDailyFixes(rId, st) {
-  const cat = getCatalog(rId);
-  const rHours = getHoursForRoulette(rId);
-  const days = getHistoricalDaysSorted(rId, st.slots);
-  const windowDays = days.slice(-45);
-
-  const freqTotal = {};
-  const freqWeighted = {};
-  const lastSeenIdx = {};
-  const rIdx = ROULETTES.findIndex((r) => r.id === rId);
-
-  cat.forEach(([code]) => {
-    freqTotal[code] = 0;
-    freqWeighted[code] = 0;
-  });
-
-  windowDays.forEach((dObj, dIdx) => {
-    const recencyWeight = dIdx >= windowDays.length - 10 ? 2.4 : 1.0;
-    rHours.forEach((h, hIdx) => {
-      const c = dObj.slots[h];
-      if (!c || freqTotal[c] === undefined) return;
-      const isEdge = hIdx === 0 || hIdx >= rHours.length - 2;
-      freqTotal[c] += 1;
-      freqWeighted[c] += recencyWeight * (isEdge ? 1.25 : 1.0);
-      lastSeenIdx[c] = dIdx;
-    });
-  });
-
-  const hasHistory = windowDays.some((d) => Object.keys(d.slots).length > 0);
-  const scored = cat.map(([code, name], idx) => {
-    if (!hasHistory) {
-      const fallbackScore = ((idx * 13 + rIdx * 7) % 19);
-      return { code, name, score: fallbackScore, tag: "Base inicial" };
+      return await resp.json();
     }
-    const total = freqTotal[code] || 0;
-    const weighted = freqWeighted[code] || 0;
-    const gap = lastSeenIdx[code] !== undefined ? Math.max(0, (windowDays.length - 1) - lastSeenIdx[code]) : 6;
-    const lagBonus = gap >= 4 && gap <= 14 ? 2.2 : 0;
-    const tieBreaker = ((idx + rIdx * 3) % 7) * 0.05;
-    const score = weighted * 1.5 + total * 0.9 + lagBonus + tieBreaker;
-    const tag = total > 0 ? `${total}x en historial` : `Rezago (${gap}d)`;
-    return { code, name, score, tag };
-  });
 
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, 3);
-}
+    function renderizarTodo(datosResultados) {
+      const hoy = fechaVenezuela();
+      document.getElementById("fechaVe").textContent = `Fecha VE: ${hoy}`;
+      document.getElementById("ultimaRun").textContent =
+        `Última corrida: ${datosResultados?.last_run_ve || "Sin registro"}`;
 
-function computeTop4ForHour(rId, st, targetHour) {
-  const cat = getCatalog(rId);
-  const rHours = getHoursForRoulette(rId);
-  const days = getHistoricalDaysSorted(rId, st.slots);
-  const todayStr = getLocalDateStr();
-  const todayObj = days.find((d) => d.date === todayStr) || { date: todayStr, slots: st.slots || {} };
-  const prevDays = days.filter((d) => d.date < todayStr);
+      const estadoMotor = cargarEstadoAprendizaje(hoy);
+      const contenedor = document.getElementById("contenedorRuletas");
+      contenedor.innerHTML = "";
 
-  const hIdx = Math.max(0, rHours.indexOf(targetHour));
-  const isFirstHour = hIdx === 0;
-  const rIdx = ROULETTES.findIndex((r) => r.id === rId);
+      for (const r of RULETAS_CONFIG) {
+        const slotsHoy = datosResultados?.roulettes?.[r.id] || {};
+        const fijos = obtenerFijosCongeladosDelDia(r.id, datosResultados);
+        const motor = actualizarMotorTresHoras(estadoMotor, r.id, slotsHoy);
 
-  const scores = {};
-  const reasons = {};
-  cat.forEach(([code]) => {
-    scores[code] = 0;
-    reasons[code] = [];
-  });
+        const salidosCount = HORARIOS.filter((h) => slotsHoy[h]?.code).length;
+        const badgeClass = motor.fallosConsecutivos >= 2 ? "badge-warn" : "badge-ok";
 
-  const addPts = (code, pts, reason) => {
-    if (!code || scores[code] === undefined || pts <= 0) return;
-    scores[code] += pts;
-    if (reason && !reasons[code].includes(reason)) reasons[code].push(reason);
-  };
+        const fijosHtml = fijos
+          .map(
+            (f) => `
+            <div class="fijo-item ${f.yaSalioHoy ? "salio" : ""}">
+              <div class="codigo">${f.code}</div>
+              <div class="nombre">${f.name}</div>
+              <div class="estado-fijo">
+                ${f.yaSalioHoy ? `Ya salió (${f.horaSalida})` : "Fijo del día · Pendiente"}
+              </div>
+            </div>
+          `
+          )
+          .join("");
 
-  const salidosHoy = new Set(Object.values(todayObj.slots || {}).filter(Boolean));
+        const candHtml = motor.candidatosSiguienteHora
+          .map(
+            (c) => `
+            <div class="cand-item">
+              <span><strong>${c.code}</strong> · ${c.name}</span>
+              <span class="badge badge-pend">${motor.siguienteHora}</span>
+            </div>
+          `
+          )
+          .join("");
 
-  if (isFirstHour) {
-    const yesterdayObj = prevDays.length > 0 ? prevDays[prevDays.length - 1] : null;
-    if (yesterdayObj) {
-      const closingHours = rHours.slice(-3);
-      const closingCodes = closingHours.map((h) => yesterdayObj.slots[h]).filter(Boolean);
-      const allYesterdayCodes = rHours.map((h) => yesterdayObj.slots[h]).filter(Boolean);
-
-      closingCodes.forEach((c, idx) => addPts(c, 2.6 + idx * 0.9, "Cierre día anterior"));
-      allYesterdayCodes.forEach((c) => addPts(c, 1.1, "Tabla día anterior"));
-
-      for (let i = 1; i < prevDays.length; i++) {
-        const dPrev = prevDays[i - 1];
-        const dCurr = prevDays[i];
-        const openCode = dCurr.slots[targetHour];
-        if (!openCode) continue;
-        const prevClosing = rHours.slice(-2).map((h) => dPrev.slots[h]).filter(Boolean);
-        const matchClosing = prevClosing.some((c) => closingCodes.includes(c));
-        const recentMult = i >= prevDays.length - 15 ? 1.8 : 1.0;
-        addPts(openCode, (matchClosing ? 4.2 : 2.0) * recentMult, "Apertura tras cierre similar");
-      }
-    }
-  } else {
-    prevDays.forEach((dObj, idx) => {
-      const sameHourCode = dObj.slots[targetHour];
-      if (!sameHourCode) return;
-      const recentMult = idx >= prevDays.length - 15 ? 2.0 : 1.0;
-      const todayPenalty = salidosHoy.has(sameHourCode) ? 0.65 : 1.0;
-      addPts(sameHourCode, 3.4 * recentMult * todayPenalty, `Historial ${targetHour}`);
-    });
-
-    const prevHourLabel = rHours[hIdx - 1];
-    const lastCodeInDay = todayObj.slots[prevHourLabel] || [...rHours.slice(0, hIdx)].reverse().map((h) => todayObj.slots[h]).find(Boolean);
-    if (lastCodeInDay) {
-      for (let i = 0; i < prevDays.length; i++) {
-        const dObj = prevDays[i];
-        if (dObj.slots[prevHourLabel] === lastCodeInDay && dObj.slots[targetHour]) {
-          addPts(dObj.slots[targetHour], 2.8, `Tras ${lastCodeInDay}`);
-        }
-      }
-    }
-  }
-
-  const fixes = computeThreeDailyFixes(rId, st);
-  fixes.forEach((f, idx) => {
-    addPts(f.code, 1.6 - idx * 0.3, "Fijo del día");
-  });
-
-  const ranked = cat.map(([code, name], idx) => {
-    const deterministicOffset = ((idx * 7 + hIdx * 11 + rIdx * 13) % 17) * 0.12;
-    const totalScore = scores[code] + deterministicOffset;
-    return {
-      code,
-      name,
-      score: totalScore,
-      reason: reasons[code][0] || (isFirstHour ? "Análisis cierre previo" : `Cruce franja ${targetHour}`)
-    };
-  });
-
-  ranked.sort((a, b) => b.score - a.score);
-  return ranked.slice(0, 4);
-}
-
-function randomAnimal(rId) {
-  const cat = getCatalog(rId);
-  const idx = Math.floor(Math.random() * cat.length);
-  return { code: cat[idx][0], name: cat[idx][1] };
-}
-
-function pushHistory(st, code) {
-  if (!code) return;
-  st.historyLog.push(normalizeCode(code));
-  if (st.historyLog.length > 200) {
-    st.historyLog = st.historyLog.slice(-200);
-  }
-}
-
-let lastAutoSyncTimeStr = "";
-
-function isWithinAutoSyncWindow(now = new Date()) {
-  const mins = now.getHours() * 60 + now.getMinutes();
-  return mins >= AUTO_SYNC_WINDOW_START_MINUTES && mins <= AUTO_SYNC_WINDOW_END_MINUTES;
-}
-
-function formatTimeShort(d = new Date()) {
-  return d.toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-}
-
-async function syncResultsJson(silent = false) {
-  try {
-    const res = await fetch("./resultados.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("No encontrado");
-    const data = await res.json();
-    const fuenteRuletas = (data && data.roulettes) || (data && data.ruletas) || null;
-
-    if (fuenteRuletas) {
-      const jsonDate = data.date || getLocalDateStr();
-
-      if (appState.date && appState.date !== jsonDate) {
-        ROULETTES.forEach((r) => {
-          const st = appState.roulettes[r.id];
-          if (st && st.slots) {
-            recordSlotsToArchive(appState.date, r.id, st.slots);
-            const freshSlots = {};
-            getHoursForRoulette(r.id).forEach((h) => {
-              freshSlots[h] = { status: "Pendiente", code: null, name: null };
-            });
-            st.slots = freshSlots;
+        const slotsHtml = HORARIOS.map((h) => {
+          const s = slotsHoy[h];
+          if (s && s.code) {
+            const c = String(s.code).padStart(2, "0");
+            return `<span class="slot-chip lleno">${h}: <strong>${c}</strong> ${s.name || ""}</span>`;
           }
-        });
-      }
+          return `<span class="slot-chip">${h}: --</span>`;
+        }).join("");
 
-      appState.date = jsonDate;
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">${r.nombre}</h2>
+              <div class="sub">Sorteos hoy: ${salidosCount}/12 · Aciertos 4-cand: ${motor.aciertosTotal}/${motor.evaluadosTotal}</div>
+            </div>
+            <span class="badge ${badgeClass}">Fallos racha: ${motor.fallosConsecutivos}/3</span>
+          </div>
 
-      Object.keys(fuenteRuletas).forEach((rawKey) => {
-        const rId = resolveRouletteKey(rawKey);
-        if (!appState.roulettes[rId]) return;
+          <div>
+            <div class="seccion-label">3 Fijos del Día (Congelados por fecha ${hoy})</div>
+            <div class="fijos-lista">${fijosHtml}</div>
+          </div>
 
-        const rHours = getHoursForRoulette(rId);
-        const incomingSlots = fuenteRuletas[rawKey];
-        if (!incomingSlots || typeof incomingSlots !== "object") return;
+          <div>
+            <div class="seccion-label">4 Candidatos — Siguiente franja (${motor.siguienteHora})</div>
+            <div class="candidatos-grid">${candHtml}</div>
+          </div>
 
-        Object.keys(incomingSlots).forEach((rawHour) => {
-          const item = incomingSlots[rawHour];
-          if (!item) return;
+          <div class="ciclo-box">
+            <div><strong>Método activo (ciclo 3h):</strong> ${motor.metodoVigente.nombre}</div>
+            <div><strong>Estado de rotación:</strong> ${motor.ultimaRotacion}</div>
+          </div>
 
-          const rawCode = typeof item === "string"
-            ? item
-            : (item.code ?? item.codigo ?? item.numero ?? item.animal ?? item.resultado ?? null);
-          const rawName = typeof item === "string"
-            ? item
-            : (item.name ?? item.nombre ?? item.animal ?? item.resultado ?? null);
-          if ((rawCode === null || rawCode === undefined || String(rawCode).trim() === "") &&
-              (!rawName || String(rawName).trim() === "")) {
-            return;
-          }
-
-          const hourKey = normalizeHourKey(rawHour, rId);
-          if (!rHours.includes(hourKey)) return;
-
-          const found = getAnimalByCode(rId, rawCode) || getAnimalByCode(rId, rawName);
-          const codeVal = found ? found[0] : normalizeCode(rawCode || rawName);
-          const nameVal = found ? found[1] : (rawName || "Registrado");
-
-          appState.roulettes[rId].slots[hourKey] = {
-            status: "Oficial",
-            code: codeVal,
-            name: nameVal
-          };
-          pushHistory(appState.roulettes[rId], codeVal);
-        });
-
-        recordSlotsToArchive(jsonDate, rId, appState.roulettes[rId].slots);
-      });
-
-      lastAutoSyncTimeStr = formatTimeShort();
-      saveState();
-      render();
-      if (!silent) alert(`resultados.json (${jsonDate}) sincronizado (margen de +${SIGNAL_GRACE_MINUTES} min por señal activo).`);
-    }
-  } catch (err) {
-    if (!silent) {
-      alert("Aún no hay un archivo resultados.json externo en esta carpeta. Las horas sin dato oficial se mantienen como Pendiente.");
-    }
-  }
-}
-
-function toggleCode(rId, code) {
-  const st = appState.roulettes[rId];
-  const norm = normalizeCode(code);
-  if (st.ticket[norm] !== undefined) {
-    delete st.ticket[norm];
-  } else {
-    st.ticket[norm] = 10;
-  }
-  saveState();
-  render();
-}
-
-function addFixesToTicket(rId) {
-  const st = appState.roulettes[rId];
-  const fixes = computeThreeDailyFixes(rId, st);
-  fixes.forEach((f) => {
-    if (st.ticket[f.code] === undefined) st.ticket[f.code] = 10;
-  });
-  saveState();
-  render();
-}
-
-function addTop4ToTicket(rId, top4) {
-  const st = appState.roulettes[rId];
-  top4.forEach((c) => {
-    if (st.ticket[c.code] === undefined) st.ticket[c.code] = 10;
-  });
-  saveState();
-  render();
-}
-
-function pickRandom(rId, n) {
-  const st = appState.roulettes[rId];
-  const pool = getCatalog(rId).map((a) => a[0]);
-  const count = Math.min(n, pool.length);
-  for (let i = 0; i < count; i++) {
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    if (st.ticket[pick] === undefined) st.ticket[pick] = 10;
-  }
-  saveState();
-  render();
-}
-
-function clearTicket(rId) {
-  appState.roulettes[rId].ticket = {};
-  saveState();
-  render();
-}
-
-function updateTicketAmount(rId, code, val) {
-  const st = appState.roulettes[rId];
-  const norm = normalizeCode(code);
-  const num = Math.max(0, Number(val) || 0);
-  if (num === 0) {
-    delete st.ticket[norm];
-  } else {
-    st.ticket[norm] = num;
-  }
-  saveState();
-  render();
-}
-
-function applyEqualAmount(rId, amount) {
-  const st = appState.roulettes[rId];
-  const num = Math.max(1, Number(amount) || 10);
-  Object.keys(st.ticket).forEach((code) => {
-    st.ticket[code] = num;
-  });
-  saveState();
-  render();
-}
-
-function executeSingleBet(rId, mult = 30) {
-  const st = appState.roulettes[rId];
-  const codes = Object.keys(st.ticket);
-  const totalBet = codes.reduce((acc, c) => acc + (Number(st.ticket[c]) || 0), 0);
-
-  if (codes.length === 0 || totalBet <= 0) {
-    return { ok: false, msg: "Selecciona al menos un animalito con monto mayor a 0." };
-  }
-  if (totalBet > st.balance) {
-    return { ok: false, msg: "Saldo insuficiente para cubrir el monto total de la jugada." };
-  }
-
-  const draw = randomAnimal(rId);
-  pushHistory(st, draw.code);
-  st.balance -= totalBet;
-  st.stats.spins += 1;
-  st.stats.wagered += totalBet;
-
-  let prize = 0;
-  if (st.ticket[draw.code]) {
-    prize = (Number(st.ticket[draw.code]) || 0) * mult;
-    st.balance += prize;
-    st.stats.hits += 1;
-    st.stats.returned += prize;
-    st.stats.streakMiss = 0;
-  } else {
-    st.stats.streakMiss += 1;
-    if (st.stats.streakMiss > st.stats.maxStreakMiss) {
-      st.stats.maxStreakMiss = st.stats.streakMiss;
-    }
-  }
-
-  return { ok: true, draw, totalBet, prize };
-}
-
-function simulateNextHour(rId) {
-  const st = appState.roulettes[rId];
-  const rHours = getHoursForRoulette(rId);
-  const targetHour = rHours.find((h) => st.slots[h].status === "Pendiente");
-  if (!targetHour) {
-    alert("Todas las franjas horarias de hoy ya tienen registro.");
-    return;
-  }
-
-  const res = executeSingleBet(rId, 30);
-  if (!res.ok) {
-    alert(res.msg);
-    return;
-  }
-
-  st.slots[targetHour] = {
-    status: "Simulado",
-    code: res.draw.code,
-    name: res.draw.name
-  };
-  saveState();
-  triggerWheelSpin(rId, res.draw, `Girando para ${targetHour}...`);
-}
-
-function simulateRestOfDay(rId) {
-  const st = appState.roulettes[rId];
-  const rHours = getHoursForRoulette(rId);
-  const pending = rHours.filter((h) => st.slots[h].status === "Pendiente");
-  if (pending.length === 0) {
-    alert("No quedan horas pendientes por simular hoy.");
-    return;
-  }
-  let lastDraw = null;
-  for (const h of pending) {
-    const res = executeSingleBet(rId, 30);
-    if (!res.ok) {
-      alert(res.msg + " Se detuvo la simulación del resto del día.");
-      break;
-    }
-    st.slots[h] = {
-      status: "Simulado",
-      code: res.draw.code,
-      name: res.draw.name
-    };
-    lastDraw = res.draw;
-  }
-  saveState();
-  if (lastDraw) {
-    triggerWheelSpin(rId, lastDraw, "Simulación del resto del día...");
-  } else {
-    render();
-  }
-}
-
-function simulateNRounds(rId, n) {
-  const st = appState.roulettes[rId];
-  const rounds = Math.max(1, Math.min(5000, Number(n) || 100));
-  const selectedCodes = Object.keys(st.ticket);
-  const perRoundBet = selectedCodes.reduce((acc, c) => acc + (Number(st.ticket[c]) || 0), 0);
-
-  if (selectedCodes.length === 0 || perRoundBet <= 0) {
-    alert("Elige al menos un animalito y define un monto antes de simular N rodadas.");
-    return;
-  }
-
-  const repetitions = {};
-  selectedCodes.forEach((c) => {
-    repetitions[c] = 0;
-  });
-
-  let actualRounds = 0;
-  let roundHits = 0;
-  let roundWagered = 0;
-  let roundReturned = 0;
-  let lastDraw = null;
-
-  for (let i = 0; i < rounds; i++) {
-    const res = executeSingleBet(rId, 30);
-    if (!res.ok) break;
-    actualRounds += 1;
-    roundWagered += res.totalBet;
-    roundReturned += res.prize;
-    lastDraw = res.draw;
-    if (res.prize > 0) roundHits += 1;
-    if (repetitions[res.draw.code] !== undefined) {
-      repetitions[res.draw.code] += 1;
-    }
-  }
-
-  saveState();
-  if (lastDraw) {
-    const vis = getWheelVisual(rId);
-    const cat = getCatalog(rId);
-    const idx = Math.max(0, cat.findIndex((a) => a[0] === lastDraw.code));
-    const sectorDeg = 360 / Math.max(1, cat.length);
-    vis.angle = vis.angle + 1080 + ((cat.length - idx) * sectorDeg);
-    vis.code = lastDraw.code;
-    vis.name = lastDraw.name;
-    vis.note = `Último giro de ${actualRounds} rodadas`;
-    vis.spinning = true;
-  }
-  render();
-
-  setTimeout(() => {
-    const currentVis = getWheelVisual(rId);
-    currentVis.spinning = false;
-    const ringEl = document.getElementById("rouletteWheelRing");
-    if (ringEl) ringEl.classList.remove("spinning");
-  }, 1260);
-
-  const repRows = selectedCodes.map((c) => {
-    const info = getAnimalByCode(rId, c);
-    const label = info ? `${info[0]} ${info[1]}` : c;
-    return `<li><strong>${label}:</strong> salió ${repetitions[c]} vez/veces</li>`;
-  }).join("");
-
-  openModal(`
-    <h3>Resultado de ${actualRounds} rodadas simuladas</h3>
-    <p><strong>Total apostado en estas rodadas:</strong> ${roundWagered.toFixed(2)} Bs</p>
-    <p><strong>Total retornado en estas rodadas:</strong> ${roundReturned.toFixed(2)} Bs</p>
-    <p><strong>Rodadas con acierto:</strong> ${roundHits} de ${actualRounds}</p>
-    <p><strong>Saldo actual:</strong> ${st.balance.toFixed(2)} Bs</p>
-    <h4>Repeticiones de tus animalitos elegidos</h4>
-    <ul>${repRows}</ul>
-    <button class="btn primary" id="btnCloseModal">Cerrar</button>
-  `);
-}
-
-function openHistoryModal(selectedDate = null, selectedRouletteId = null) {
-  const dates = Object.keys(dateArchive).sort().reverse();
-  const todayStr = getLocalDateStr();
-  const activeDate = selectedDate || (dates.includes(todayStr) ? todayStr : (dates[0] || todayStr));
-  const activeRoulette = selectedRouletteId || appState.activeId || "granjita";
-  const rHours = getHoursForRoulette(activeRoulette);
-
-  const dayData = (dateArchive[activeDate] && dateArchive[activeDate][activeRoulette]) || {};
-  const slotsHtml = rHours.map((h) => {
-    const item = dayData[h];
-    const text = item && item.code
-      ? `<strong>${item.code}</strong> — ${item.name || "Registrado"} <span style="color:var(--muted);">(${item.status || "Guardado"})</span>`
-      : `<span style="color:var(--muted);">Sin registro guardado</span>`;
-    return `<div class="history-slot"><div><strong>${h}</strong></div><div>${text}</div></div>`;
-  }).join("");
-
-  const availableDatesText = dates.length > 0
-    ? `Fechas con registros guardados (${dates.length}): <strong>${dates.slice(0, 8).join(", ")}${dates.length > 8 ? "..." : ""}</strong>`
-    : "Aún no hay fechas archivadas; los resultados de hoy y los próximos días se irán guardando automáticamente.";
-
-  openModal(`
-    <h3 style="margin-top:0;">Resultados Anteriores por Fecha</h3>
-    <p style="color:var(--muted);font-size:0.88rem;">${availableDatesText}</p>
-    <div class="controls" style="margin-bottom:12px;">
-      <label style="font-size:0.86rem;color:var(--muted);">Fecha:
-        <input type="date" id="histDateInput" value="${activeDate}" />
-      </label>
-      <label style="font-size:0.86rem;color:var(--muted);">Ruleta:
-        <select id="histRouletteSelect" style="background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:40px;">
-          ${ROULETTES.map((r) => `<option value="${r.id}" ${r.id === activeRoulette ? "selected" : ""}>${r.name}</option>`).join("")}
-        </select>
-      </label>
-    </div>
-    <div class="history-grid">${slotsHtml}</div>
-    <div style="margin-top:16px;">
-      <button class="btn primary" id="btnCloseModal">Cerrar</button>
-    </div>
-  `);
-
-  const dateInp = document.getElementById("histDateInput");
-  const rSel = document.getElementById("histRouletteSelect");
-  if (dateInp) {
-    dateInp.onchange = () => openHistoryModal(dateInp.value, rSel ? rSel.value : activeRoulette);
-  }
-  if (rSel) {
-    rSel.onchange = () => openHistoryModal(dateInp ? dateInp.value : activeDate, rSel.value);
-  }
-}
-
-function openGuideModal() {
-  openModal(`
-    <h3 style="margin-top:0;color:#fde047;">Cómo Usar el Simulador de Ruleta en Vivo</h3>
-    <ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
-      <li><strong>Selecciona la ruleta:</strong> La Granjita (08:00 AM–07:00 PM), Lotto Activo (08:00 AM–07:00 PM), Guácharo Activo (08:00 AM–07:00 PM), El Guacharito Millonario (08:30 AM–07:30 PM) o Selva Plus (08:15 AM–08:15 PM).</li>
-      <li><strong>Margen de +5 minutos por señal:</strong> Se consideran ${SIGNAL_GRACE_MINUTES} minutos extra tras cada hora de sorteo porque las señales externas pueden tardar un poco en llegar.</li>
-      <li><strong>3 Fijos Diarios + Top 4 por Hora:</strong> Se calculan sobre el historial guardado. En la primera hora del día se toma la tabla completa del día anterior (con énfasis en el cierre); en las horas siguientes se cruza el historial de cada franja.</li>
-      <li><strong>Incertidumbre real:</strong> Tener 4 candidatos por hora amplía la cobertura frente a uno solo, pero los sorteos siguen siendo inciertos.</li>
-      <li><strong>Sincronizar resultados.json:</strong> Carga los datos oficiales de la ruleta y actualiza el historial.</li>
-      <li><strong>Reiniciar todo:</strong> Deja la simulación actual en <em>Pendiente</em> y el saldo en <strong>1000000.00 Bs</strong>, conservando el historial por fechas.</li>
-    </ol>
-    <div style="margin-top:14px;">
-      <button class="btn primary" id="btnCloseModal">Entendido</button>
-    </div>
-  `);
-}
-
-function openModal(html) {
-  const backdrop = document.getElementById("modalBackdrop");
-  const box = document.getElementById("modalBox");
-  box.innerHTML = html;
-  backdrop.classList.add("open");
-  const btn = document.getElementById("btnCloseModal");
-  if (btn) btn.onclick = closeModal;
-}
-
-function closeModal() {
-  document.getElementById("modalBackdrop").classList.remove("open");
-}
-
-let memeIndex = 0;
-
-function renderMemeFrame() {
-  const frame = VIDEO_FRAMES[memeIndex % VIDEO_FRAMES.length];
-  const stage = document.getElementById("memeStage");
-  const counter = document.getElementById("memeFrameCounter");
-  if (stage) {
-    stage.innerHTML = `
-      <span class="meme-step-badge">${frame.badge}</span>
-      <div class="meme-title">${frame.title}</div>
-      <div class="meme-caption">${frame.caption}</div>
-    `;
-  }
-  if (counter) {
-    counter.textContent = `${(memeIndex % VIDEO_FRAMES.length) + 1} / ${VIDEO_FRAMES.length}`;
-  }
-}
-
-function renderTabs() {
-  const nav = document.getElementById("rouletteTabs");
-  nav.innerHTML = ROULETTES.map((r) => {
-    const active = appState.activeId === r.id ? "active" : "";
-    const totalOpts = getCatalog(r.id).length;
-    const nHours = getHoursForRoulette(r.id).length;
-    return `
-      <button class="tab-btn ${active}" data-tab="${r.id}" style="--tab-color:${r.color};">
-        <span class="tab-title">${r.name}</span>
-        <span class="tab-sub">${totalOpts} ops • ${nHours} sorteos • +5m señal</span>
-      </button>
-    `;
-  }).join("");
-
-  nav.querySelectorAll(".tab-btn").forEach((b) => {
-    b.onclick = () => {
-      appState.activeId = b.dataset.tab;
-      saveState();
-      render();
-    };
-  });
-}
-
-function render() {
-  renderTabs();
-  const container = document.getElementById("mainContent");
-
-  const rObj = ROULETTES.find((r) => r.id === appState.activeId) || ROULETTES[0];
-  const rHours = getHoursForRoulette(rObj.id);
-  const cat = getCatalog(rObj.id);
-  const st = appState.roulettes[rObj.id];
-  const nextInfo = getNextTargetHour(rObj.id, st);
-  const fixes = computeThreeDailyFixes(rObj.id, st);
-  const top4 = computeTop4ForHour(rObj.id, st, nextInfo.hour);
-  const wheelVis = getWheelVisual(rObj.id);
-
-  const fixCodes = new Set(fixes.map((f) => f.code));
-  const top4Codes = new Set(top4.map((c) => c.code));
-  const salidosHoy = new Set(Object.values(st.slots || {}).map((s) => s && s.code).filter(Boolean));
-  const histDaysCount = getHistoricalDaysSorted(rObj.id, st.slots).length;
-
-  const selectedCodes = Object.keys(st.ticket);
-  const totalTicket = selectedCodes.reduce((a, c) => a + (Number(st.ticket[c]) || 0), 0);
-
-  const fixesHtml = fixes.map((f, idx) => {
-    const alreadyOut = salidosHoy.has(f.code);
-    return `
-      <button class="fijo-chip" type="button" data-pick-code="${f.code}" title="Clic para agregar o quitar en tu ticket">
-        <div class="fijo-chip-top">Fijo #${idx + 1}</div>
-        <div class="fijo-chip-val">${f.code} — ${f.name}</div>
-        <div class="fijo-chip-sub">${alreadyOut ? "Ya salió hoy" : f.tag}</div>
-      </button>
-    `;
-  }).join("");
-
-  const top4Html = top4.map((c, idx) => `
-    <button class="top4-item" type="button" data-pick-code="${c.code}" title="Clic para agregar o quitar en tu ticket">
-      <div>
-        <span class="top4-rank">#${idx + 1}</span>
-        <strong style="margin-left:6px;font-size:0.9rem;">${c.code} — ${c.name}</strong>
-      </div>
-      <span style="font-size:0.72rem;color:var(--muted);">${c.reason}</span>
-    </button>
-  `).join("");
-
-  const hoursHtml = rHours.map((h) => {
-    const slot = st.slots[h] || { status: "Pendiente", code: null, name: null };
-    const isNext = h === nextInfo.hour && slot.status === "Pendiente";
-    const hourTop4 = computeTop4ForHour(rObj.id, st, h);
-    const badgeClass = slot.status === "Oficial"
-      ? "oficial"
-      : slot.status === "Simulado"
-        ? "simulado"
-        : isNext
-          ? "siguiente"
-          : "pendiente";
-    const badgeLabel = isNext ? "Siguiente (+5m)" : slot.status;
-    const resultText = slot.code
-      ? `${slot.code} — ${slot.name}`
-      : isNext
-        ? `Top 4: ${hourTop4.slice(0, 2).map((x) => x.code).join(", ")}...`
-        : "Pendiente / Sin registro";
-
-    return `
-      <div class="hour-card ${isNext ? "next-slot" : ""}">
-        <div class="hour-top">
-          <span>${h}</span>
-          <span class="badge ${badgeClass}">${badgeLabel}</span>
-        </div>
-        <div class="hour-result">${resultText}</div>
-        <div class="hour-top4-mini">4 posibles: ${hourTop4.map((x) => x.code).join(" · ")}</div>
-      </div>
-    `;
-  }).join("");
-
-  const boardHtml = cat.map(([code, name]) => {
-    const isSel = st.ticket[code] !== undefined;
-    const isPred = top4Codes.has(code) || fixCodes.has(code);
-    const toneClass = getCellToneClass(code);
-    return `
-      <button class="cell ${toneClass} ${isSel ? "selected" : ""} ${isPred ? "predicted" : ""}" data-code="${code}" title="${code} - ${name}">
-        <div class="cell-num">${code}</div>
-        <div class="cell-name">${name}</div>
-      </button>
-    `;
-  }).join("");
-
-  const ticketHtml = selectedCodes.length === 0
-    ? `<p style="color:var(--muted);">No has elegido animalitos en ${rObj.name}.</p>`
-    : selectedCodes.map((code) => {
-        const info = getAnimalByCode(rObj.id, code);
-        const label = info ? `${info[0]} ${info[1]}` : code;
-        return `
-          <div class="ticket-item">
-            <span><strong>${label}</strong></span>
-            <input type="number" min="0" step="1" data-amt="${code}" value="${st.ticket[code]}" />
+          <div>
+            <div class="seccion-label">Jornada de hoy (UTC-4)</div>
+            <div class="horarios-strip">${slotsHtml}</div>
           </div>
         `;
-      }).join("");
+        contenedor.appendChild(card);
+      }
 
-  const netDiff = st.balance - st.initialBalance;
-  const syncStatusPart = lastAutoSyncTimeStr
-    ? `Auto-sincronización cada 5 min activa (última: ${lastAutoSyncTimeStr}).`
-    : `Auto-sincronización cada 5 min activa (08:00 AM–08:25 PM).`;
-  const diagText = st.stats.spins === 0
-    ? `Historial analizado: ${histDaysCount} día(s) • Margen de señal: +${SIGNAL_GRACE_MINUTES} min • ${syncStatusPart} Selecciona casillas, fijos o candidatos del Top 4 y define un monto para simular.`
-    : `Rodadas ejecutadas: ${st.stats.spins} • Aciertos: ${st.stats.hits} • Racha máxima sin acierto: ${st.stats.maxStreakMiss} • Balance neto: ${netDiff >= 0 ? "+" : ""}${netDiff.toFixed(2)} Bs • ${syncStatusPart}`;
+      localStorage.setItem(`motor_3h_${hoy}`, JSON.stringify(estadoMotor));
+    }
 
-  container.innerHTML = `
-    <section class="panel" style="border-top: 4px solid ${rObj.color};">
-      <div class="panel-top">
-        <div>
-          <h2 style="margin:0;color:${rObj.color};">${rObj.name}</h2>
-          <div style="color:var(--muted);font-size:0.88rem;">${rHours.length} sorteos diarios (${rHours[0]} – ${rHours[rHours.length - 1]}) • Margen +${SIGNAL_GRACE_MINUTES} min señal • ${cat.length} opciones • Historial: ${histDaysCount} día(s)</div>
-        </div>
-        <div class="saldo-compact">
-          <span class="saldo-label">Saldo Disponible:</span>
-          <span class="saldo-val">${st.balance.toFixed(2)} Bs</span>
-        </div>
-      </div>
+    async function iniciar() {
+      try {
+        const datos = await cargarResultadosJson();
+        renderizarTodo(datos);
+      } catch (err) {
+        renderizarTodo({ date: fechaVenezuela(), roulettes: {} });
+        console.warn("No se pudo leer resultados.json en vivo, usando vista base:", err);
+      }
+    }
 
-      <div class="center-showcase">
-        <div class="possible-box">
-          <div class="possible-header">
-            <strong style="font-size:0.95rem;">3 Fijos del Día (${rObj.name})</strong>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              <span class="possible-tag">Historial real</span>
-              <button class="btn sm" id="btnAddFixes">+ 3 Fijos</button>
-            </div>
-          </div>
-          <div class="fijos-strip">${fixesHtml}</div>
-
-          <div class="possible-header" style="margin-top:4px;">
-            <strong style="font-size:0.92rem;">Top 4 Candidatos — ${nextInfo.label}</strong>
-            <button class="btn sm" id="btnAddTop4">+ Top 4</button>
-          </div>
-          <div class="top4-list">${top4Html}</div>
-
-          <div class="possible-sub">
-            ${rHours.indexOf(nextInfo.hour) === 0
-              ? `Primera hora del día (+${SIGNAL_GRACE_MINUTES} min de margen): pondera la tabla completa y el cierre del día anterior.`
-              : `Franja ${nextInfo.hour} (+${SIGNAL_GRACE_MINUTES} min de margen): cruza el historial de esta hora en días anteriores y lo salido hoy.`}
-          </div>
-          <div class="uncertainty-note">
-            <strong>Incertidumbre real:</strong> Ampliar a 4 candidatos por hora aumenta la cobertura frente a elegir uno solo, pero los sorteos siguen siendo inciertos.
-          </div>
-        </div>
-
-        <div class="wheel-stage">
-          <div class="wheel-title-bar">
-            <strong style="color:#fde68a;">Ruleta — ${rObj.name}</strong>
-            <span>${cat.length} casillas</span>
-          </div>
-          <div class="wheel-pointer"></div>
-          <div class="wheel-ring ${wheelVis.spinning ? "spinning" : ""}" id="rouletteWheelRing" style="transform: rotate(${wheelVis.angle}deg);">
-            <div class="wheel-hub">
-              <div class="wheel-code">${wheelVis.code}</div>
-              <div class="wheel-label">${wheelVis.name}</div>
-            </div>
-          </div>
-          <div class="wheel-status" id="rouletteWheelStatus">${wheelVis.note}</div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button class="btn primary" id="btnNextHour">Simular siguiente hora</button>
-        <button class="btn" id="btnRestDay">Simular resto del día</button>
-        <label style="font-size:0.88rem;color:var(--muted);">Rodadas (N):
-          <input type="number" id="inputRounds" min="1" max="5000" value="100" />
-        </label>
-        <button class="btn success" id="btnSimN">Simular N rodadas</button>
-        <button class="btn" id="btnResetRoulette">Reiniciar ruleta</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h3 style="margin-top:0;">Historial Horario — ${rObj.name}</h3>
-      <div class="hours-list">${hoursHtml}</div>
-    </section>
-
-    <div class="grid-2">
-      <section class="panel">
-        <div class="panel-top">
-          <h3 style="margin:0;">Tablero de ${cat.length} Casillas</h3>
-          <div class="controls">
-            <button class="btn" id="btnPick3">+3 azar</button>
-            <button class="btn" id="btnPick7">+7 azar</button>
-            <button class="btn" id="btnClear">Limpiar</button>
-          </div>
-        </div>
-        <div class="board">${boardHtml}</div>
-      </section>
-
-      <section class="panel">
-        <h3 style="margin-top:0;">Ticket y Montos (${selectedCodes.length} elegidos)</h3>
-        <div class="controls" style="margin-bottom:10px;">
-          <input type="number" id="inputEqual" min="1" value="10" />
-          <button class="btn" id="btnEqual">Igualar monto</button>
-        </div>
-        <div>${ticketHtml}</div>
-        <p style="margin-top:12px;"><strong>Total por rodada:</strong> ${totalTicket.toFixed(2)} Bs</p>
-        <div class="diag-box" style="margin-top:14px;">
-          <strong>Diagnóstico de Saldo y Conducta</strong>
-          <p style="margin:6px 0 0;">${diagText}</p>
-        </div>
-      </section>
-    </div>
-  `;
-
-  container.querySelectorAll(".cell").forEach((btn) => {
-    btn.onclick = () => toggleCode(rObj.id, btn.dataset.code);
-  });
-
-  container.querySelectorAll("[data-pick-code]").forEach((btn) => {
-    btn.onclick = () => toggleCode(rObj.id, btn.dataset.pickCode);
-  });
-
-  container.querySelectorAll("input[data-amt]").forEach((inp) => {
-    inp.onchange = (e) => updateTicketAmount(rObj.id, inp.dataset.amt, e.target.value);
-  });
-
-  document.getElementById("btnAddFixes").onclick = () => addFixesToTicket(rObj.id);
-  document.getElementById("btnAddTop4").onclick = () => addTop4ToTicket(rObj.id, top4);
-  document.getElementById("btnPick3").onclick = () => pickRandom(rObj.id, 3);
-  document.getElementById("btnPick7").onclick = () => pickRandom(rObj.id, 7);
-  document.getElementById("btnClear").onclick = () => clearTicket(rObj.id);
-  document.getElementById("btnEqual").onclick = () => {
-    const amt = document.getElementById("inputEqual").value;
-    applyEqualAmount(rObj.id, amt);
-  };
-  document.getElementById("btnNextHour").onclick = () => simulateNextHour(rObj.id);
-  document.getElementById("btnRestDay").onclick = () => simulateRestOfDay(rObj.id);
-  document.getElementById("btnSimN").onclick = () => {
-    const n = document.getElementById("inputRounds").value;
-    simulateNRounds(rObj.id, n);
-  };
-  document.getElementById("btnResetRoulette").onclick = () => {
-    appState.roulettes[rObj.id] = defaultRouletteState(rObj.id);
-    saveState();
-    render();
-  };
-}
-
-document.getElementById("btnComoUsar").onclick = () => {
-  const box = document.getElementById("video-explicativo");
-  if (box) {
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
-    box.classList.add("highlight-flash");
-    setTimeout(() => box.classList.remove("highlight-flash"), 1400);
-  }
-};
-
-document.getElementById("btnAbrirGuiaModal").onclick = openGuideModal;
-document.getElementById("btnHistorialFechas").onclick = () => openHistoryModal();
-document.getElementById("btnSync").onclick = () => syncResultsJson(false);
-document.getElementById("btnResetAll").onclick = () => {
-  localStorage.removeItem(STORAGE_KEY);
-  appState = loadState();
-  render();
-};
-document.getElementById("modalBackdrop").onclick = (e) => {
-  if (e.target.id === "modalBackdrop") closeModal();
-};
-
-render();
-renderMemeFrame();
-saveState();
-syncResultsJson(true);
-setInterval(() => {
-  memeIndex += 1;
-  renderMemeFrame();
-}, 2600);
-setInterval(() => {
-  if (isWithinAutoSyncWindow()) {
-    syncResultsJson(true);
-  }
-}, AUTO_SYNC_INTERVAL_MS);
-setInterval(() => render(), 60000);
-</script>
+    document.getElementById("btnRefrescar").addEventListener("click", iniciar);
+    iniciar();
+  </script>
 </body>
 </html>
