@@ -935,7 +935,7 @@
         </div>
         <ul class="info-list">
           <li><strong>1. Elige tu ruleta:</strong> La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario o Selva Plus.</li>
-          <li><strong>2. 3 Fijos + Top 4 por Hora:</strong> Se calculan desde el historial acumulado (la apertura mira la tabla del día anterior; cada hora cruza su franja histórica).</li>
+          <li><strong>2. 3 Fijos + Top 4 por Hora:</strong> Se calculan desde el historial acumulado (la apertura evalúa el día anterior; cada hora cruza su franja histórica).</li>
           <li><strong>3. Sincronizar resultados.json:</strong> Al darle a <em>Sincronizar resultados.json</em>, la página carga los datos oficiales y alimenta el historial.</li>
           <li><strong>4. Reiniciar todo y Ver resultados anteriores:</strong> <em>Reiniciar todo</em> vuelve el saldo a <strong>1000000.00 Bs</strong> y la simulación a <em>Pendiente</em>, conservando tu historial por fecha.</li>
         </ul>
@@ -1176,7 +1176,7 @@ function normalizeText(str) {
     .trim()
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[̀-ͯ]/g, "");
 }
 
 function normalizeCode(code) {
@@ -1191,18 +1191,35 @@ function normalizeCode(code) {
 }
 
 function normalizeHourKey(h, rId = null) {
-  const clean = String(h ?? "").trim().toUpperCase();
+  const raw = String(h ?? "").trim().toUpperCase().replace(/\s+/g, " ");
   const validHours = rId ? getHoursForRoulette(rId) : [...HOURS_00, ...HOURS_30, ...HOURS_15];
-  if (validHours.includes(clean)) return clean;
-  const match = clean.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-  if (!match) return clean;
+  if (validHours.includes(raw)) return raw;
+
+  const match = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if (!match) return raw;
+
   const hh = String(parseInt(match[1], 10)).padStart(2, "0");
   const mm = match[2];
   const ap = match[3];
-  const candidate = `${hh}:${mm} ${ap}`;
-  if (validHours.includes(candidate)) return candidate;
-  const blockCandidate = `${hh}:00 ${ap}`;
-  return validHours.includes(blockCandidate) ? blockCandidate : clean;
+  const exact = `${hh}:${mm} ${ap}`;
+  if (validHours.includes(exact)) return exact;
+
+  const fallbackBlock = `${hh}:00 ${ap}`;
+  return validHours.includes(fallbackBlock) ? fallbackBlock : exact;
+}
+
+function resolveRouletteKey(rawKey) {
+  const k = normalizeText(rawKey).replace(/\s+/g, "_");
+  if (k === "el_guacharito" || k === "el_guacharito_millonario" || k === "guacharito") {
+    return "el_guacharito_millonario";
+  }
+  if (k === "selva_plus" || k === "selvaplus") {
+    return "selva_plus";
+  }
+  if (k === "la_granjita" || k === "granjita") return "granjita";
+  if (k === "lotto_activo" || k === "lottoactivo") return "lotto_activo";
+  if (k === "guacharo_activo" || k === "guacharoactivo") return "guacharo_activo";
+  return rawKey;
 }
 
 function defaultRouletteState(rId = "granjita") {
@@ -1536,7 +1553,9 @@ async function syncResultsJson(silent = false) {
     const res = await fetch("./resultados.json?t=" + Date.now());
     if (!res.ok) throw new Error("No encontrado");
     const data = await res.json();
-    if (data && data.roulettes) {
+    const fuenteRuletas = (data && data.roulettes) || (data && data.ruletas) || null;
+
+    if (fuenteRuletas) {
       const jsonDate = data.date || getLocalDateStr();
 
       if (appState.date && appState.date !== jsonDate) {
@@ -1555,26 +1574,40 @@ async function syncResultsJson(silent = false) {
 
       appState.date = jsonDate;
 
-      Object.keys(data.roulettes).forEach((rId) => {
+      Object.keys(fuenteRuletas).forEach((rawKey) => {
+        const rId = resolveRouletteKey(rawKey);
         if (!appState.roulettes[rId]) return;
-        const incomingSlots = data.roulettes[rId];
+
+        const rHours = getHoursForRoulette(rId);
+        const incomingSlots = fuenteRuletas[rawKey];
+        if (!incomingSlots || typeof incomingSlots !== "object") return;
+
         Object.keys(incomingSlots).forEach((rawHour) => {
           const item = incomingSlots[rawHour];
-          if (item && item.code !== null && item.code !== undefined && String(item.code).trim() !== "") {
-            const hourKey = normalizeHourKey(rawHour, rId);
-            const rHours = getHoursForRoulette(rId);
-            if (!rHours.includes(hourKey)) return;
-            const found = getAnimalByCode(rId, item.code) || getAnimalByCode(rId, item.name);
-            const codeVal = found ? found[0] : normalizeCode(item.code);
-            const nameVal = found ? found[1] : (item.name || "Registrado");
-            appState.roulettes[rId].slots[hourKey] = {
-              status: "Oficial",
-              code: codeVal,
-              name: nameVal
-            };
-            pushHistory(appState.roulettes[rId], codeVal);
+          if (!item) return;
+
+          const rawCode = typeof item === "string" ? item : item.code;
+          const rawName = typeof item === "string" ? item : item.name;
+          if ((rawCode === null || rawCode === undefined || String(rawCode).trim() === "") &&
+              (!rawName || String(rawName).trim() === "")) {
+            return;
           }
+
+          const hourKey = normalizeHourKey(rawHour, rId);
+          if (!rHours.includes(hourKey)) return;
+
+          const found = getAnimalByCode(rId, rawCode) || getAnimalByCode(rId, rawName);
+          const codeVal = found ? found[0] : normalizeCode(rawCode || rawName);
+          const nameVal = found ? found[1] : (rawName || "Registrado");
+
+          appState.roulettes[rId].slots[hourKey] = {
+            status: "Oficial",
+            code: codeVal,
+            name: nameVal
+          };
+          pushHistory(appState.roulettes[rId], codeVal);
         });
+
         recordSlotsToArchive(jsonDate, rId, appState.roulettes[rId].slots);
       });
 
