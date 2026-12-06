@@ -143,19 +143,22 @@ def parsear_sorteos_bloque(
 ) -> dict[str, dict]:
     bloque_plano = re.sub(r"\s+", " ", bloque).strip()
 
-    patron_a = re.compile(
-        r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*(?:[-–:]|\s+).*?(\d{1,2}:\d{2}\s*(?:am|pm))",
-        re.IGNORECASE,
+    # Evita tomar la fecha "6 de diciembre de 2026" como sorteo
+    bloque_limpio = re.sub(
+        r"\b\d{1,2}\s+de\s+[a-zñ]+\s+de\s+\d{4}\b",
+        " ",
+        bloque_plano,
+        flags=re.IGNORECASE,
     )
-    patron_b = re.compile(
-        r"(\d{1,2}:\d{2}\s*(?:am|pm))\s*(?:[-–:]|\s+).*?\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})",
+
+    patron = re.compile(
+        r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,2})\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
         re.IGNORECASE,
     )
 
     encontrados: dict[str, dict] = {}
 
-    for match_hora in re.finditer(r"\b(\d{1,2}:\d{2}\s*(?:am|pm))\b", bloque_plano, re.IGNORECASE):
-        hora_raw = match_hora.group(1)
+    for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
         franja = normalizar_hora_a_franja(
             hora_raw,
             permitir_cuarto_hora=permitir_cuarto_hora,
@@ -164,49 +167,9 @@ def parsear_sorteos_bloque(
         if not franja:
             continue
 
-        ini = max(0, match_hora.start() - 45)
-        fin = min(len(bloque_plano), match_hora.end() + 45)
-
-        m_antes = re.search(
-            r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*[-–:]?\s*$",
-            bloque_plano[ini:match_hora.start()],
-            re.IGNORECASE,
-        )
-        m_despues = re.search(
-            r"^\s*[-–:]?\s*\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})",
-            bloque_plano[match_hora.end():fin],
-            re.IGNORECASE,
-        )
-
-        elegido = m_antes or m_despues
-        if elegido:
-            codigo_raw = elegido.group(1)
-            nombre_raw = elegido.group(2)
-            code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
-            name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
-            encontrados[franja] = {"code": code_norm, "name": name_norm}
-
-    for codigo_raw, nombre_raw, hora_raw in patron_a.findall(bloque_plano):
-        franja = normalizar_hora_a_franja(
-            hora_raw,
-            permitir_cuarto_hora=permitir_cuarto_hora,
-            ajustar_adelanto_30m=ajustar_adelanto_30m,
-        )
-        if franja and franja not in encontrados:
-            code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
-            name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
-            encontrados[franja] = {"code": code_norm, "name": name_norm}
-
-    for hora_raw, codigo_raw, nombre_raw in patron_b.findall(bloque_plano):
-        franja = normalizar_hora_a_franja(
-            hora_raw,
-            permitir_cuarto_hora=permitir_cuarto_hora,
-            ajustar_adelanto_30m=ajustar_adelanto_30m,
-        )
-        if franja and franja not in encontrados:
-            code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
-            name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
-            encontrados[franja] = {"code": code_norm, "name": name_norm}
+        code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
+        name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
+        encontrados[franja] = {"code": code_norm, "name": name_norm}
 
     return encontrados
 
