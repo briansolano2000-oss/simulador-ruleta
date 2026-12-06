@@ -87,14 +87,18 @@ def normalizar_busqueda(texto: str) -> str:
     return re.sub(r"\s+", " ", sin_tildes).strip().lower()
 
 
-def normalizar_hora_a_franja(hora_raw: str) -> str | None:
+def normalizar_hora_a_franja(hora_raw: str, ajustar_30m: bool = False) -> str | None:
     limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
     m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
     if not m:
         return None
     h = int(m.group(1))
+    minuto = m.group(2)
     ampm = m.group(3)
-    franja = f"{h:02d}:00 {ampm}"
+    if ajustar_30m and minuto == "30":
+        franja = f"{h:02d}:00 {ampm}"
+    else:
+        franja = f"{h:02d}:00 {ampm}"
     return franja if franja in HORARIOS else None
 
 
@@ -150,7 +154,7 @@ def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
     return texto_plano_norm[inicio_datos:fin].strip()
 
 
-def parsear_sorteos_bloque(bloque: str) -> dict[str, dict]:
+def parsear_sorteos_bloque(bloque: str, ajustar_30m: bool = False) -> dict[str, dict]:
     if not bloque:
         return {}
 
@@ -168,7 +172,7 @@ def parsear_sorteos_bloque(bloque: str) -> dict[str, dict]:
 
     encontrados: dict[str, dict] = {}
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
-        franja = normalizar_hora_a_franja(hora_raw)
+        franja = normalizar_hora_a_franja(hora_raw, ajustar_30m=ajustar_30m)
         code_norm = normalizar_codigo(codigo_raw)
         if not franja or not code_norm:
             continue
@@ -192,7 +196,10 @@ def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     resultados: dict[str, dict[str, dict]] = {r: {} for r in RULETAS}
     for ruleta, marcador in SECCIONES_RULETA:
         bloque = extraer_bloque_seccion(texto_norm, marcador)
-        resultados[ruleta] = parsear_sorteos_bloque(bloque)
+        resultados[ruleta] = parsear_sorteos_bloque(
+            bloque,
+            ajustar_30m=(ruleta == "el_guacharito_millonario"),
+        )
 
     return resultados
 
