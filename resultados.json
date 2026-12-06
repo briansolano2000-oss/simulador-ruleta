@@ -12,8 +12,8 @@
         "name": "Leon"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "11:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 09:39:41"
+  "last_run_ve": "2026-12-06 10:04:20"
 }
