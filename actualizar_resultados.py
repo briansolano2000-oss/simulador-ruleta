@@ -49,6 +49,19 @@ MARCADORES_FIN_SECCION = [
     "Resultados Loto Chaima el dia",
 ]
 
+CATALOGO_ANIMALITOS = {
+    "00": "Ballena", "01": "Carnero", "02": "Toro", "03": "Ciempies",
+    "04": "Alacran", "05": "Leon", "06": "Rana", "07": "Perico",
+    "08": "Raton", "09": "Aguila", "10": "Tigre", "11": "Gato",
+    "12": "Caballo", "13": "Mono", "14": "Paloma", "15": "Perro",
+    "16": "Elefante", "17": "Caiman", "18": "Pavo", "19": "Dragon",
+    "20": "Cochino", "21": "Gallina", "22": "Camello", "23": "Cebra",
+    "24": "Iguana", "25": "Gallina", "26": "Vaca", "27": "Perro",
+    "28": "Zamuro", "29": "Elefante", "30": "Caiman", "31": "Lapa",
+    "32": "Ardilla", "33": "Pescado", "34": "Venado", "35": "Jirafa",
+    "36": "Culebra",
+}
+
 
 def slot_vacio() -> dict:
     return {"code": None, "name": None}
@@ -74,37 +87,26 @@ def normalizar_busqueda(texto: str) -> str:
     return re.sub(r"\s+", " ", sin_tildes).strip().lower()
 
 
-def normalizar_hora_a_franja(
-    hora_raw: str,
-    permitir_cuarto_hora: bool = False,
-    ajustar_adelanto_30m: bool = False,
-) -> str | None:
+def normalizar_hora_a_franja(hora_raw: str) -> str | None:
     limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
     m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
     if not m:
         return None
-
     h = int(m.group(1))
-    minuto = m.group(2)
     ampm = m.group(3)
-
-    if minuto == "00":
-        franja = f"{h:02d}:00 {ampm}"
-    elif ajustar_adelanto_30m and minuto in ("15", "30", "45"):
-        franja = f"{h:02d}:00 {ampm}"
-    elif permitir_cuarto_hora and minuto in ("15", "30", "45"):
-        franja = f"{h:02d}:00 {ampm}"
-    else:
-        franja = f"{h:02d}:00 {ampm}"
-
+    franja = f"{h:02d}:00 {ampm}"
     return franja if franja in HORARIOS else None
 
 
-def normalizar_codigo(codigo_raw: str) -> str:
+def normalizar_codigo(codigo_raw: str) -> str | None:
     limpio = codigo_raw.strip()
     if limpio in ("0", "00"):
         return "00"
-    return limpio.zfill(2)
+    if limpio.isdigit():
+        num = int(limpio)
+        if 1 <= num <= 36:
+            return f"{num:02d}"
+    return None
 
 
 def obtener_html(url: str) -> str | None:
@@ -148,15 +150,10 @@ def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
     return texto_plano_norm[inicio_datos:fin].strip()
 
 
-def parsear_sorteos_bloque(
-    bloque: str,
-    permitir_cuarto_hora: bool = False,
-    ajustar_adelanto_30m: bool = False,
-) -> dict[str, dict]:
+def parsear_sorteos_bloque(bloque: str) -> dict[str, dict]:
     if not bloque:
         return {}
 
-    # Elimina la fecha inicial tipo "6 de diciembre de 2026 ." para que el día no parezca código
     bloque_limpio = re.sub(
         r"^\s*\d{1,2}\s+de\s+[a-zñ]+\s+de\s+\d{4}\s*\.?\s*",
         "",
@@ -171,16 +168,15 @@ def parsear_sorteos_bloque(
 
     encontrados: dict[str, dict] = {}
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
-        franja = normalizar_hora_a_franja(
-            hora_raw,
-            permitir_cuarto_hora=permitir_cuarto_hora,
-            ajustar_adelanto_30m=ajustar_adelanto_30m,
-        )
-        if not franja:
+        franja = normalizar_hora_a_franja(hora_raw)
+        code_norm = normalizar_codigo(codigo_raw)
+        if not franja or not code_norm:
             continue
 
-        code_norm = normalizar_codigo(codigo_raw)
         name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
+        if not name_norm:
+            name_norm = CATALOGO_ANIMALITOS.get(code_norm, "Animalito")
+
         encontrados[franja] = {"code": code_norm, "name": name_norm}
 
     return encontrados
@@ -196,13 +192,7 @@ def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     resultados: dict[str, dict[str, dict]] = {r: {} for r in RULETAS}
     for ruleta, marcador in SECCIONES_RULETA:
         bloque = extraer_bloque_seccion(texto_norm, marcador)
-        permitir_15 = ruleta == "selva_plus"
-        adelanto_30 = ruleta == "el_guacharito_millonario"
-        resultados[ruleta] = parsear_sorteos_bloque(
-            bloque,
-            permitir_cuarto_hora=permitir_15,
-            ajustar_adelanto_30m=adelanto_30,
-        )
+        resultados[ruleta] = parsear_sorteos_bloque(bloque)
 
     return resultados
 
@@ -222,7 +212,6 @@ def main() -> None:
         data = estructura_base(fecha_hoy, ve_now)
 
     base = estructura_base(fecha_hoy, ve_now)
-
     es_mismo_dia = data.get("date") == fecha_hoy
     roulettes_prev = (
         data.get("roulettes", {})
@@ -234,9 +223,9 @@ def main() -> None:
         prev_slots = roulettes_prev.get(ruleta, {}) if isinstance(roulettes_prev.get(ruleta), dict) else {}
         for hora in HORARIOS:
             prev_item = prev_slots.get(hora, {})
-            if isinstance(prev_item, dict):
+            if isinstance(prev_item, dict) and prev_item.get("code"):
                 base["roulettes"][ruleta][hora] = {
-                    "code": prev_item.get("code"),
+                    "code": str(prev_item.get("code")).zfill(2),
                     "name": prev_item.get("name"),
                 }
 
