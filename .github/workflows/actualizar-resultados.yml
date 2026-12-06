@@ -6,6 +6,8 @@ on:
     - cron: "5 12-23 * * *"
     - cron: "20 12-23 * * *"
     - cron: "35 12-23 * * *"
+    # Cierre tardío para sorteos con retraso de ~30 min (ej. 07:00 PM VE -> 08:00 PM VE = 00:00 UTC)
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
