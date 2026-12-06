@@ -280,6 +280,9 @@ def main() -> None:
             m,
         )
         print(f"[DEBUG] {r}: largo_bloque={len(b)} | tiene_02pm={'02:00 pm' in b}")
+        
+        if r in ("lotto_activo", "granjita"):
+            print(f"[BLOQUE {r}]: {repr(b)}")
 
     total_detectados = 0
     for ruleta in RULETAS:
