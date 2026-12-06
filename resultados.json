@@ -66,8 +66,8 @@
         "name": "Cebra"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Canguro"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "43",
+        "name": "Mariposa"
       },
       "12:00 PM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 10:55:39"
+  "last_run_ve": "2026-12-06 11:07:38"
 }
