@@ -273,7 +273,17 @@ def main() -> None:
 
     html = obtener_html(URL_RESULTADOS)
     detectados_por_ruleta = extraer_sorteos_por_ruleta(html) if html else {r: {} for r in RULETAS}
-
+    for r, m in SECCIONES_RULETA:
+        b = extraer_bloque_seccion(
+            re.sub(
+                r"\s+",
+                " ",
+                re.sub(r"<[^>]+>", " ", unescape(html or "")),
+            ),
+            m,
+        
+        print(f"[DEBUG] {r}: largo_bloque={len(b)} | tiene_02pm={'02:00 pm' in b}")
+        
     total_detectados = 0
     for ruleta in RULETAS:
         hallazgos = detectados_por_ruleta.get(ruleta, {})
