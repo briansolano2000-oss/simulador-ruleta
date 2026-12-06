@@ -166,8 +166,8 @@
         "name": "Caracol"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "12:00 PM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 11:20:09"
+  "last_run_ve": "2026-12-06 11:50:10"
 }
