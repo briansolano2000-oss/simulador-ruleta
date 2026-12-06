@@ -141,7 +141,6 @@ def parsear_sorteos_bloque(
     permitir_cuarto_hora: bool = False,
     ajustar_adelanto_30m: bool = False,
 ) -> dict[str, dict]:
-    # Une líneas cercanas con espacio para no perder "20 Cochino" si la hora está en la línea siguiente
     bloque_plano = re.sub(r"\s+", " ", bloque).strip()
 
     patron_a = re.compile(
@@ -155,7 +154,6 @@ def parsear_sorteos_bloque(
 
     encontrados: dict[str, dict] = {}
 
-    # Busca de forma acotada dentro de cada mención de hora para no saltar de un sorteo a otro
     for match_hora in re.finditer(r"\b(\d{1,2}:\d{2}\s*(?:am|pm))\b", bloque_plano, re.IGNORECASE):
         hora_raw = match_hora.group(1)
         franja = normalizar_hora_a_franja(
@@ -168,7 +166,6 @@ def parsear_sorteos_bloque(
 
         ini = max(0, match_hora.start() - 45)
         fin = min(len(bloque_plano), match_hora.end() + 45)
-        ventana = bloque_plano[ini:fin]
 
         m_antes = re.search(
             r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*[-–:]?\s*$",
@@ -189,7 +186,6 @@ def parsear_sorteos_bloque(
             name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
             encontrados[franja] = {"code": code_norm, "name": name_norm}
 
-    # Respaldo con patrones amplios si alguna franja aún no se capturó
     for codigo_raw, nombre_raw, hora_raw in patron_a.findall(bloque_plano):
         franja = normalizar_hora_a_franja(
             hora_raw,
@@ -273,16 +269,8 @@ def main() -> None:
 
     html = obtener_html(URL_RESULTADOS)
     detectados_por_ruleta = extraer_sorteos_por_ruleta(html) if html else {r: {} for r in RULETAS}
+
     for r, m in SECCIONES_RULETA:
-        b = extraer_bloque_seccion(
-            re.sub(
-                r"\s+",
-                " ",
-                re.sub(r"<[^>]+>", " ", unescape(html or "")),
-            ),
-            m,
-        
-        for r, m in SECCIONES_RULETA:
         b = extraer_bloque_seccion(
             re.sub(
                 r"\s+",
@@ -292,7 +280,7 @@ def main() -> None:
             m,
         )
         print(f"[DEBUG] {r}: largo_bloque={len(b)} | tiene_02pm={'02:00 pm' in b}")
-        
+
     total_detectados = 0
     for ruleta in RULETAS:
         hallazgos = detectados_por_ruleta.get(ruleta, {})
