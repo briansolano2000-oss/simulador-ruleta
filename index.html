@@ -1278,7 +1278,7 @@ function normalizeCode(code) {
   if (s === "0" || s === "00" || s === "A" || s === "B") return s;
   const n = parseInt(s, 10);
   if (!Number.isNaN(n)) {
-    if (n === 0) return "0";
+    if (n === 0) return s === "00" ? "00" : "0";
     return n < 10 ? String(n).padStart(2, "0") : String(n);
   }
   return s;
