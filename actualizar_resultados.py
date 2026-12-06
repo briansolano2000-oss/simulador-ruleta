@@ -71,7 +71,7 @@ def normalizar_busqueda(texto: str) -> str:
         ch for ch in unicodedata.normalize("NFD", texto)
         if unicodedata.category(ch) != "Mn"
     )
-    return re.sub(r"[ \t]+", " ", sin_tildes).strip().lower()
+    return re.sub(r"\s+", " ", sin_tildes).strip().lower()
 
 
 def normalizar_hora_a_franja(
@@ -83,20 +83,28 @@ def normalizar_hora_a_franja(
     m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
     if not m:
         return None
+
     h = int(m.group(1))
     minuto = m.group(2)
     ampm = m.group(3)
 
     if minuto == "00":
         franja = f"{h:02d}:00 {ampm}"
-    elif ajustar_adelanto_30m and minuto == "30":
+    elif ajustar_adelanto_30m and minuto in ("15", "30", "45"):
         franja = f"{h:02d}:00 {ampm}"
-    elif permitir_cuarto_hora and minuto == "15":
+    elif permitir_cuarto_hora and minuto in ("15", "30", "45"):
         franja = f"{h:02d}:00 {ampm}"
     else:
         franja = f"{h:02d}:00 {ampm}"
 
     return franja if franja in HORARIOS else None
+
+
+def normalizar_codigo(codigo_raw: str) -> str:
+    limpio = codigo_raw.strip()
+    if limpio in ("0", "00"):
+        return "00"
+    return limpio.zfill(2)
 
 
 def obtener_html(url: str) -> str | None:
@@ -120,20 +128,24 @@ def obtener_html(url: str) -> str | None:
         return None
 
 
-def extraer_bloque_seccion(texto: str, marcador_inicio: str) -> str:
-    texto_busqueda = normalizar_busqueda(texto)
+def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
     inicio_busqueda = normalizar_busqueda(marcador_inicio)
-    idx = texto_busqueda.find(inicio_busqueda)
+    idx = texto_plano_norm.find(inicio_busqueda)
     if idx == -1:
         return ""
+
     inicio_datos = idx + len(inicio_busqueda)
-    fin = len(texto_busqueda)
+    fin = len(texto_plano_norm)
+
     for marcador in MARCADORES_FIN_SECCION:
         marcador_limpio = normalizar_busqueda(marcador)
-        pos = texto_busqueda.find(marcador_limpio, inicio_datos)
+        if marcador_limpio == inicio_busqueda:
+            continue
+        pos = texto_plano_norm.find(marcador_limpio, inicio_datos)
         if pos != -1 and pos < fin:
             fin = pos
-    return texto_busqueda[inicio_datos:fin]
+
+    return texto_plano_norm[inicio_datos:fin].strip()
 
 
 def parsear_sorteos_bloque(
@@ -141,23 +153,23 @@ def parsear_sorteos_bloque(
     permitir_cuarto_hora: bool = False,
     ajustar_adelanto_30m: bool = False,
 ) -> dict[str, dict]:
-    bloque_plano = re.sub(r"\s+", " ", bloque).strip()
+    if not bloque:
+        return {}
 
-    # Evita tomar la fecha "6 de diciembre de 2026" como sorteo
+    # Elimina la fecha inicial tipo "6 de diciembre de 2026 ." para que el día no parezca código
     bloque_limpio = re.sub(
-        r"\b\d{1,2}\s+de\s+[a-zñ]+\s+de\s+\d{4}\b",
-        " ",
-        bloque_plano,
+        r"^\s*\d{1,2}\s+de\s+[a-zñ]+\s+de\s+\d{4}\s*\.?\s*",
+        "",
+        bloque,
         flags=re.IGNORECASE,
     )
 
     patron = re.compile(
-        r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,2})\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
+        r"(?:^|(?<=\s)|(?<=[^\w]))(\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,2}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))(?=$|\s|[^\w:])",
         re.IGNORECASE,
     )
 
     encontrados: dict[str, dict] = {}
-
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
         franja = normalizar_hora_a_franja(
             hora_raw,
@@ -167,7 +179,7 @@ def parsear_sorteos_bloque(
         if not franja:
             continue
 
-        code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
+        code_norm = normalizar_codigo(codigo_raw)
         name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
         encontrados[franja] = {"code": code_norm, "name": name_norm}
 
@@ -177,15 +189,13 @@ def parsear_sorteos_bloque(
 def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     texto = re.sub(r"<script.*?</script>", " ", html, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<style.*?</style>", " ", texto, flags=re.DOTALL | re.IGNORECASE)
-    texto = re.sub(r"</?(?:p|div|tr|td|th|li|ul|ol|h[1-6]|section|article|br)\b[^>]*>", "\n", texto, flags=re.IGNORECASE)
     texto = re.sub(r"<[^>]+>", " ", texto)
     texto = unescape(texto)
-    texto = re.sub(r"[ \t]+", " ", texto)
-    texto = re.sub(r"\n\s*\n+", "\n", texto).strip()
+    texto_norm = normalizar_busqueda(texto)
 
     resultados: dict[str, dict[str, dict]] = {r: {} for r in RULETAS}
     for ruleta, marcador in SECCIONES_RULETA:
-        bloque = extraer_bloque_seccion(texto, marcador)
+        bloque = extraer_bloque_seccion(texto_norm, marcador)
         permitir_15 = ruleta == "selva_plus"
         adelanto_30 = ruleta == "el_guacharito_millonario"
         resultados[ruleta] = parsear_sorteos_bloque(
@@ -233,28 +243,12 @@ def main() -> None:
     html = obtener_html(URL_RESULTADOS)
     detectados_por_ruleta = extraer_sorteos_por_ruleta(html) if html else {r: {} for r in RULETAS}
 
-    for r, m in SECCIONES_RULETA:
-        b = extraer_bloque_seccion(
-            re.sub(
-                r"\s+",
-                " ",
-                re.sub(r"<[^>]+>", " ", unescape(html or "")),
-            ),
-            m,
-        )
-        print(f"[DEBUG] {r}: largo_bloque={len(b)} | tiene_02pm={'02:00 pm' in b}")
-        
-        if r in ("lotto_activo", "granjita"):
-            print(f"[BLOQUE {r}]: {repr(b)}")
-
     total_detectados = 0
     for ruleta in RULETAS:
         hallazgos = detectados_por_ruleta.get(ruleta, {})
         total_detectados += len(hallazgos)
         for hora, sorteo in hallazgos.items():
-            actual_slot = base["roulettes"][ruleta][hora]
-            if actual_slot["code"] is None or actual_slot["name"] is None or actual_slot != sorteo:
-                base["roulettes"][ruleta][hora] = sorteo
+            base["roulettes"][ruleta][hora] = sorteo
         print(f"{ruleta}: {len(hallazgos)} horarios detectados -> {sorted(hallazgos.keys())}")
 
     print(f"Total horarios detectados en {URL_RESULTADOS}: {total_detectados}")
