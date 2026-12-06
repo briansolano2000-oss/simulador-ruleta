@@ -198,8 +198,8 @@
         "name": "Turpial"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       }
     },
     "selva_plus": {
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-05 19:28:37"
+  "last_run_ve": "2026-12-05 20:18:41"
 }
