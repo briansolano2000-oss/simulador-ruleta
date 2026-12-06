@@ -8,8 +8,8 @@
         "name": "Zebra"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Mono"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Panda"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "10:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 08:59:01"
+  "last_run_ve": "2026-12-06 09:12:07"
 }
