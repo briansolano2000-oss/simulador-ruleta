@@ -1208,14 +1208,40 @@ function normalizeHourKey(h, rId = null) {
   const validHours = rId ? getHoursForRoulette(rId) : [...HOURS_00, ...HOURS_30, ...HOURS_15];
   if (validHours.includes(raw)) return raw;
 
-  const match = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  const match = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/);
   if (!match) return raw;
 
-  const hh = String(parseInt(match[1], 10)).padStart(2, "0");
+  let hrNum = parseInt(match[1], 10);
   const mm = match[2];
-  const ap = match[3];
+  let ap = match[3] || null;
+
+  if (!ap) {
+    if (hrNum >= 12) {
+      ap = "PM";
+      if (hrNum > 12) hrNum -= 12;
+    } else if (hrNum >= 8 && hrNum <= 11) {
+      ap = "AM";
+    } else {
+      ap = "PM";
+    }
+  } else if (hrNum === 0) {
+    hrNum = 12;
+    ap = "AM";
+  } else if (hrNum > 12) {
+    hrNum -= 12;
+    ap = "PM";
+  }
+
+  const hh = String(hrNum).padStart(2, "0");
   const exact = `${hh}:${mm} ${ap}`;
   if (validHours.includes(exact)) return exact;
+
+  // Match same hour and AM/PM period against the roulette's configured schedule (e.g. 08:00 AM -> 08:30 AM or 08:15 AM)
+  const samePeriodSlot = validHours.find((slot) => {
+    const sm = slot.match(/^(\d{2}):(\d{2})\s*(AM|PM)$/);
+    return sm && sm[1] === hh && sm[3] === ap;
+  });
+  if (samePeriodSlot) return samePeriodSlot;
 
   const fallbackBlock = `${hh}:00 ${ap}`;
   return validHours.includes(fallbackBlock) ? fallbackBlock : exact;
@@ -1608,8 +1634,12 @@ async function syncResultsJson(silent = false) {
           const item = incomingSlots[rawHour];
           if (!item) return;
 
-          const rawCode = typeof item === "string" ? item : item.code;
-          const rawName = typeof item === "string" ? item : item.name;
+          const rawCode = typeof item === "string"
+            ? item
+            : (item.code ?? item.codigo ?? item.numero ?? item.animal ?? item.resultado ?? null);
+          const rawName = typeof item === "string"
+            ? item
+            : (item.name ?? item.nombre ?? item.animal ?? item.resultado ?? null);
           if ((rawCode === null || rawCode === undefined || String(rawCode).trim() === "") &&
               (!rawName || String(rawName).trim() === "")) {
             return;
