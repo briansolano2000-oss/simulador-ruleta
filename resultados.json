@@ -208,8 +208,8 @@
         "name": "Lobo"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "42",
+        "name": "Tucan"
       },
       "10:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 09:12:07"
+  "last_run_ve": "2026-12-06 09:26:26"
 }
