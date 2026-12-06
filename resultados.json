@@ -62,8 +62,8 @@
         "name": "Ballena"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Guacamaya"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "41",
+        "name": "Canguro"
       },
       "11:00 AM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Lobo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "53",
+        "name": "Caracol"
       },
       "11:00 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Tucan"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "11:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-06 10:04:20"
+  "last_run_ve": "2026-12-06 10:55:39"
 }
