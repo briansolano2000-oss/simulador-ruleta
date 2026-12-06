@@ -615,7 +615,6 @@
     font-size: 0.9rem;
   }
 
-  /* Cuadrito tipo video corto / meme explicativo */
   .tutorial-box {
     background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(16, 23, 38, 0.97) 48%, rgba(16, 185, 129, 0.14));
     border: 1px solid rgba(253, 224, 71, 0.5);
@@ -922,7 +921,8 @@ const EXTRA_76_TO_99 = [
   ["92", "Cisne"], ["93", "Gaviota"], ["94", "Paujil"], ["95", "Escarabajo"],
   ["96", "Caballito de Mar"], ["97", "Loro"], ["98", "Cocodrilo"], ["99", "Guacharito"]
 ];
-  const CATALOGS_BY_ROULETTE = {
+
+const CATALOGS_BY_ROULETTE = {
   granjita: BASE_38,
   lotto_activo: BASE_38,
   guacharo_activo: [...BASE_38, ...EXTRA_37_TO_75],
@@ -1082,6 +1082,20 @@ function normalizeCode(code) {
   return s;
 }
 
+function normalizeHourKey(h) {
+  const clean = String(h ?? "").trim().toUpperCase();
+  if (HOURS.includes(clean)) return clean;
+  const match = clean.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if (!match) return clean;
+  const hh = String(parseInt(match[1], 10)).padStart(2, "0");
+  const mm = match[2];
+  const ap = match[3];
+  const candidate = `${hh}:${mm} ${ap}`;
+  if (HOURS.includes(candidate)) return candidate;
+  const blockCandidate = `${hh}:00 ${ap}`;
+  return HOURS.includes(blockCandidate) ? blockCandidate : clean;
+}
+
 function defaultRouletteState() {
   const slots = {};
   HOURS.forEach((h) => {
@@ -1105,27 +1119,52 @@ function defaultRouletteState() {
 }
 
 function loadState() {
+  const todayStr = getLocalDateStr();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.roulettes) {
+        const isSameDay = parsed.date === todayStr;
+        const state = {
+          date: todayStr,
+          activeId: ROULETTES.some((r) => r.id === parsed.activeId) ? parsed.activeId : "granjita",
+          roulettes: {}
+        };
+
         ROULETTES.forEach((r) => {
-          if (!parsed.roulettes[r.id]) {
-            parsed.roulettes[r.id] = defaultRouletteState();
-          }
-          if (!Array.isArray(parsed.roulettes[r.id].historyLog)) {
-            parsed.roulettes[r.id].historyLog = [];
+          const prev = parsed.roulettes[r.id] || defaultRouletteState();
+          if (isSameDay) {
+            const slots = {};
+            HOURS.forEach((h) => {
+              slots[h] = (prev.slots && prev.slots[h]) ? prev.slots[h] : { status: "Pendiente", code: null, name: null };
+            });
+            state.roulettes[r.id] = {
+              ...defaultRouletteState(),
+              ...prev,
+              slots,
+              historyLog: Array.isArray(prev.historyLog) ? prev.historyLog : [],
+              stats: { ...defaultRouletteState().stats, ...(prev.stats || {}) }
+            };
+          } else {
+            if (prev.slots && parsed.date) {
+              recordSlotsToArchive(parsed.date, r.id, prev.slots);
+            }
+            state.roulettes[r.id] = {
+              ...defaultRouletteState(),
+              balance: typeof prev.balance === "number" ? prev.balance : 1000000,
+              initialBalance: typeof prev.initialBalance === "number" ? prev.initialBalance : 1000000,
+              ticket: prev.ticket && typeof prev.ticket === "object" ? prev.ticket : {}
+            };
           }
         });
-        if (!ROULETTES.some((r) => r.id === parsed.activeId)) {
-          parsed.activeId = "granjita";
-        }
-        return parsed;
+
+        return state;
       }
     }
   } catch (e) {}
-  const state = { activeId: "granjita", roulettes: {} };
+
+  const state = { date: todayStr, activeId: "granjita", roulettes: {} };
   ROULETTES.forEach((r) => {
     state.roulettes[r.id] = defaultRouletteState();
   });
@@ -1135,10 +1174,11 @@ function loadState() {
 let appState = loadState();
 
 function saveState() {
+  const todayStr = getLocalDateStr();
+  appState.date = todayStr;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
   } catch (e) {}
-  const todayStr = getLocalDateStr();
   ROULETTES.forEach((r) => {
     const st = appState.roulettes[r.id];
     if (st && st.slots) {
@@ -1193,19 +1233,21 @@ function computePossibleNumberForHour(rId, st, targetHour) {
     const slot = st.slots[h];
     if (slot && slot.code) recorded.push(normalizeCode(slot.code));
   });
-  (st.historyLog || []).forEach((c) => recorded.push(normalizeCode(c)));
+
+  const recentExtra = (st.historyLog || []).slice(-12).map((c) => normalizeCode(c));
+  const combined = recorded.length > 0 ? recorded : recentExtra;
 
   const counts = {};
   cat.forEach(([code]) => {
     counts[code] = 0;
   });
-  recorded.forEach((c) => {
+  combined.forEach((c) => {
     if (counts[c] !== undefined) counts[c] += 1;
   });
 
   const rouletteIdx = ROULETTES.findIndex((r) => r.id === rId);
   const hourIdx = Math.max(0, HOURS.indexOf(targetHour));
-  const lastCode = recorded.length > 0 ? recorded[recorded.length - 1] : null;
+  const lastCode = combined.length > 0 ? combined[combined.length - 1] : null;
   const lastIdx = lastCode ? cat.findIndex((a) => a[0] === lastCode) : -1;
 
   let bestCode = cat[(rouletteIdx * 7 + hourIdx * 3) % cat.length][0];
@@ -1223,11 +1265,11 @@ function computePossibleNumberForHour(rId, st, targetHour) {
   });
 
   const info = getAnimalByCode(rId, bestCode) || [bestCode, "Registrado"];
-  const totalObs = recorded.length;
+  const totalObs = combined.length;
   const freqChosen = counts[bestCode] || 0;
   const reason = totalObs === 0
     ? `Calculado para ${targetHour} sobre ${cat.length} opciones de ${ROULETTES[rouletteIdx]?.name || rId}.`
-    : `Basado en ${totalObs} resultados previos de la ruleta (${freqChosen} apariciones previas de ${bestCode}; rota al avanzar la hora).`;
+    : `Basado en ${totalObs} sorteos registrados (${freqChosen} apariciones previas de ${bestCode}; rota al avanzar la hora).`;
 
   return {
     code: info[0],
@@ -1257,17 +1299,36 @@ async function syncResultsJson(silent = false) {
     if (!res.ok) throw new Error("No encontrado");
     const data = await res.json();
     if (data && data.roulettes) {
-      const targetDate = data.date || getLocalDateStr();
+      const jsonDate = data.date || getLocalDateStr();
+
+      if (appState.date && appState.date !== jsonDate) {
+        ROULETTES.forEach((r) => {
+          const st = appState.roulettes[r.id];
+          if (st && st.slots) {
+            recordSlotsToArchive(appState.date, r.id, st.slots);
+            const freshSlots = {};
+            HOURS.forEach((h) => {
+              freshSlots[h] = { status: "Pendiente", code: null, name: null };
+            });
+            st.slots = freshSlots;
+          }
+        });
+      }
+
+      appState.date = jsonDate;
+
       Object.keys(data.roulettes).forEach((rId) => {
         if (!appState.roulettes[rId]) return;
         const incomingSlots = data.roulettes[rId];
-        Object.keys(incomingSlots).forEach((hour) => {
-          const item = incomingSlots[hour];
-          if (item && item.code !== null && item.code !== undefined) {
+        Object.keys(incomingSlots).forEach((rawHour) => {
+          const item = incomingSlots[rawHour];
+          if (item && item.code !== null && item.code !== undefined && String(item.code).trim() !== "") {
+            const hourKey = normalizeHourKey(rawHour);
+            if (!HOURS.includes(hourKey)) return;
             const found = getAnimalByCode(rId, item.code);
             const codeVal = found ? found[0] : normalizeCode(item.code);
             const nameVal = found ? found[1] : (item.name || "Registrado");
-            appState.roulettes[rId].slots[hour] = {
+            appState.roulettes[rId].slots[hourKey] = {
               status: "Oficial",
               code: codeVal,
               name: nameVal
@@ -1275,11 +1336,12 @@ async function syncResultsJson(silent = false) {
             pushHistory(appState.roulettes[rId], codeVal);
           }
         });
-        recordSlotsToArchive(targetDate, rId, appState.roulettes[rId].slots);
+        recordSlotsToArchive(jsonDate, rId, appState.roulettes[rId].slots);
       });
+
       saveState();
       render();
-      if (!silent) alert("resultados.json sincronizado y guardado en el historial.");
+      if (!silent) alert(`resultados.json (${jsonDate}) sincronizado.`);
     }
   } catch (err) {
     if (!silent) {
