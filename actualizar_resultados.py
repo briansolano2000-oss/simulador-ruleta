@@ -71,7 +71,7 @@ def normalizar_busqueda(texto: str) -> str:
         ch for ch in unicodedata.normalize("NFD", texto)
         if unicodedata.category(ch) != "Mn"
     )
-    return re.sub(r"\s+", " ", sin_tildes).strip().lower()
+    return re.sub(r"[ \t]+", " ", sin_tildes).strip().lower()
 
 
 def normalizar_hora_a_franja(
@@ -141,29 +141,67 @@ def parsear_sorteos_bloque(
     permitir_cuarto_hora: bool = False,
     ajustar_adelanto_30m: bool = False,
 ) -> dict[str, dict]:
+    # Une líneas cercanas con espacio para no perder "20 Cochino" si la hora está en la línea siguiente
+    bloque_plano = re.sub(r"\s+", " ", bloque).strip()
+
     patron_a = re.compile(
-        r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*[-–:]?\s*(\d{1,2}:\d{2}\s*(?:am|pm))",
+        r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*(?:[-–:]|\s+).*?(\d{1,2}:\d{2}\s*(?:am|pm))",
         re.IGNORECASE,
     )
     patron_b = re.compile(
-        r"(\d{1,2}:\d{2}\s*(?:am|pm))\s*[-–:]?\s*\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})",
+        r"(\d{1,2}:\d{2}\s*(?:am|pm))\s*(?:[-–:]|\s+).*?\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})",
         re.IGNORECASE,
     )
 
     encontrados: dict[str, dict] = {}
 
-    for codigo_raw, nombre_raw, hora_raw in patron_a.findall(bloque):
+    # Busca de forma acotada dentro de cada mención de hora para no saltar de un sorteo a otro
+    for match_hora in re.finditer(r"\b(\d{1,2}:\d{2}\s*(?:am|pm))\b", bloque_plano, re.IGNORECASE):
+        hora_raw = match_hora.group(1)
         franja = normalizar_hora_a_franja(
             hora_raw,
             permitir_cuarto_hora=permitir_cuarto_hora,
             ajustar_adelanto_30m=ajustar_adelanto_30m,
         )
-        if franja:
+        if not franja:
+            continue
+
+        ini = max(0, match_hora.start() - 45)
+        fin = min(len(bloque_plano), match_hora.end() + 45)
+        ventana = bloque_plano[ini:fin]
+
+        m_antes = re.search(
+            r"\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})\s*[-–:]?\s*$",
+            bloque_plano[ini:match_hora.start()],
+            re.IGNORECASE,
+        )
+        m_despues = re.search(
+            r"^\s*[-–:]?\s*\b(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,3})",
+            bloque_plano[match_hora.end():fin],
+            re.IGNORECASE,
+        )
+
+        elegido = m_antes or m_despues
+        if elegido:
+            codigo_raw = elegido.group(1)
+            nombre_raw = elegido.group(2)
             code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
             name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
             encontrados[franja] = {"code": code_norm, "name": name_norm}
 
-    for hora_raw, codigo_raw, nombre_raw in patron_b.findall(bloque):
+    # Respaldo con patrones amplios si alguna franja aún no se capturó
+    for codigo_raw, nombre_raw, hora_raw in patron_a.findall(bloque_plano):
+        franja = normalizar_hora_a_franja(
+            hora_raw,
+            permitir_cuarto_hora=permitir_cuarto_hora,
+            ajustar_adelanto_30m=ajustar_adelanto_30m,
+        )
+        if franja and franja not in encontrados:
+            code_norm = "00" if codigo_raw == "00" else codigo_raw.zfill(2)
+            name_norm = re.sub(r"\s+", " ", nombre_raw.strip()).title()
+            encontrados[franja] = {"code": code_norm, "name": name_norm}
+
+    for hora_raw, codigo_raw, nombre_raw in patron_b.findall(bloque_plano):
         franja = normalizar_hora_a_franja(
             hora_raw,
             permitir_cuarto_hora=permitir_cuarto_hora,
@@ -180,9 +218,11 @@ def parsear_sorteos_bloque(
 def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
     texto = re.sub(r"<script.*?</script>", " ", html, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<style.*?</style>", " ", texto, flags=re.DOTALL | re.IGNORECASE)
+    texto = re.sub(r"</?(?:p|div|tr|td|th|li|ul|ol|h[1-6]|section|article|br)\b[^>]*>", "\n", texto, flags=re.IGNORECASE)
     texto = re.sub(r"<[^>]+>", " ", texto)
     texto = unescape(texto)
-    texto = re.sub(r"\s+", " ", texto).strip()
+    texto = re.sub(r"[ \t]+", " ", texto)
+    texto = re.sub(r"\n\s*\n+", "\n", texto).strip()
 
     resultados: dict[str, dict[str, dict]] = {r: {} for r in RULETAS}
     for ruleta, marcador in SECCIONES_RULETA:
