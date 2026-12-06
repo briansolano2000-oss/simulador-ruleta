@@ -282,6 +282,15 @@ def main() -> None:
             ),
             m,
         
+        for r, m in SECCIONES_RULETA:
+        b = extraer_bloque_seccion(
+            re.sub(
+                r"\s+",
+                " ",
+                re.sub(r"<[^>]+>", " ", unescape(html or "")),
+            ),
+            m,
+        )
         print(f"[DEBUG] {r}: largo_bloque={len(b)} | tiene_02pm={'02:00 pm' in b}")
         
     total_detectados = 0
