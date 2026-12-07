@@ -222,7 +222,7 @@ def parsear_sorteos_bloque(
 
     # Acepta formatos como: "54 grillo 08:00 am", "88 erizo de mar 08:15 am" o con separadores
     patron = re.compile(
-        r"(?:^|(?<=\s)|(?<=[^\w]))(00|\d{1,2})\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+[-–:]?\s*(\d{1,2}:\d{2}\s*(?:am|pm))(?=$|\s|[^\w:])",
+        r"\b(00|\d{1,2})\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
         re.IGNORECASE,
     )
 
