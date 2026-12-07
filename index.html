@@ -957,8 +957,8 @@
         </div>
         <ul class="info-list">
           <li><strong>1. Elige tu ruleta:</strong> La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario o Selva Plus.</li>
-          <li><strong>2. 3 Fijos Congelados + Método Único Fijo:</strong> Los 3 Fijos se congelan por fecha (UTC-4) sin moverse durante el día; el Top 4 usa siempre un solo criterio fijo (Frecuencia + Hora Espejo en ventana de 45 días).</li>
-          <li><strong>3. Sincronización automática cada 5 minutos + margen de señal:</strong> La página revisa <code>resultados.json</code> cada 5 minutos durante el horario operativo y aplica un colchón de +5 minutos por si la señal tarda en llegar.</li>
+          <li><strong>2. 3 Fijos Congelados + Método Único Fijo:</strong> Los 3 Fijos quedan fijos por fecha (UTC-4) sin moverse durante el día; el Top 4 usa siempre el método fijo Frecuencia + Hora Espejo (45d).</li>
+          <li><strong>3. Sincronización automática cada 1 segundo (0m margen):</strong> La página revisa <code>resultados.json</code> cada 1 segundo durante el horario operativo sin espera adicional de 5 minutos.</li>
           <li><strong>4. Reiniciar todo y Ver resultados anteriores:</strong> <em>Reiniciar todo</em> vuelve el saldo a <strong>1000000.00 Bs</strong> y la simulación a <em>Pendiente</em>, conservando tu historial por fecha.</li>
         </ul>
       </div>
@@ -993,10 +993,10 @@
 </div>
 
 <script>
-const SIGNAL_GRACE_MINUTES = 5;
-const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
+const SIGNAL_GRACE_MINUTES = 0;
+const AUTO_SYNC_INTERVAL_MS = 1000;
 const AUTO_SYNC_WINDOW_START_MINUTES = 8 * 60;
-const AUTO_SYNC_WINDOW_END_MINUTES = 20 * 60 + 25;
+const AUTO_SYNC_WINDOW_END_MINUTES = 20 * 60 + 30;
 const VE_OFFSET_MINUTES = -4 * 60;
 
 const BASE_38 = [
@@ -1047,7 +1047,7 @@ const CATALOGS_BY_ROULETTE = {
     ["B", "Selva Plus"]
   ]
 };
-  
+
 const HOURS_00 = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
@@ -1073,9 +1073,7 @@ const ROULETTES = [
   { id: "el_guacharito_millonario", name: "El Guacharito Millonario", color: "#38bdf8", mult: 30, hours: HOURS_30 },
   { id: "selva_plus", name: "Selva Plus", color: "#a855f7", mult: 30, hours: HOURS_15 }
 ];
-
-// Método único fijo definido desde el inicio
-const SINGLE_FIXED_METHOD = {
+  const SINGLE_FIXED_METHOD = {
   id: "FIXED_FREQ_MIRROR_45D",
   name: "Frecuencia + Hora Espejo (45d)"
 };
@@ -1110,14 +1108,14 @@ const VIDEO_FRAMES = [
     caption: "Cambia entre La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario y Selva Plus."
   },
   {
-    badge: "ESCENA 2/5 • MÉTODO ÚNICO FIJO",
-    title: "3 Fijos congelados + Frecuencia y Hora Espejo (45d)",
-    caption: "Los 3 Fijos se congelan por fecha (UTC-4) y los 4 candidatos usan siempre el mismo criterio fijo sin rotar reglas."
+    badge: "ESCENA 2/5 • FIJOS CONGELADOS",
+    title: "3 Fijos congelados por fecha + Método Único Fijo",
+    caption: "Los 3 Fijos se fijan por fecha (UTC-4) y no se mueven al llegar resultados; el Top 4 usa Frecuencia + Hora Espejo (45d)."
   },
   {
-    badge: "ESCENA 3/5 • MARGEN +5 MIN",
-    title: "Margen de 5 minutos para la señal",
-    caption: "Como la señal puede tardar unos minutos en llegar, se consideran +5 min después de cada hora de sorteo."
+    badge: "ESCENA 3/5 • CADA 1 SEGUNDO",
+    title: "Revisión cada 1 segundo sin espera extra",
+    caption: "Con margen de 0 min y revisión cada segundo en horario operativo, la página consulta resultados.json sin retrasos de 5 minutos."
   },
   {
     badge: "ESCENA 4/5 • REINICIAR TODO",
@@ -1456,16 +1454,17 @@ function getNextTargetHour(rId, st) {
   const isFirstHour = rHours.indexOf(upcoming) === 0;
   return {
     hour: upcoming,
-    label: isFirstHour ? `Apertura (${upcoming} • +${SIGNAL_GRACE_MINUTES}m señal)` : `Próxima franja (${upcoming} • +${SIGNAL_GRACE_MINUTES}m)`
+    label: isFirstHour ? `Apertura (${upcoming})` : `Próxima franja (${upcoming})`
   };
 }
 
-function getHistoricalDaysSorted(rId, includeTodaySlots = null) {
+function getHistoricalDaysSorted(rId, includeTodaySlots = null, frozenDateRef = null) {
   const rHours = getHoursForRoulette(rId);
-  const todayStr = getLocalDateStr();
+  const refDateStr = frozenDateRef || getLocalDateStr();
   const merged = {};
 
   Object.keys(dateArchive).forEach((dStr) => {
+    if (frozenDateRef && dStr >= frozenDateRef) return;
     const dayObj = dateArchive[dStr] && dateArchive[dStr][rId];
     if (dayObj && typeof dayObj === "object") {
       merged[dStr] = { ...(merged[dStr] || {}) };
@@ -1479,13 +1478,13 @@ function getHistoricalDaysSorted(rId, includeTodaySlots = null) {
     }
   });
 
-  if (includeTodaySlots) {
-    merged[todayStr] = { ...(merged[todayStr] || {}) };
+  if (!frozenDateRef && includeTodaySlots) {
+    merged[refDateStr] = { ...(merged[refDateStr] || {}) };
     rHours.forEach((h) => {
       const it = includeTodaySlots[h];
       if (it && it.code) {
         const found = getAnimalByCode(rId, it.code) || getAnimalByCode(rId, it.name);
-        merged[todayStr][h] = found ? found[0] : normalizeCode(it.code);
+        merged[refDateStr][h] = found ? found[0] : normalizeCode(it.code);
       }
     });
   }
@@ -1493,12 +1492,10 @@ function getHistoricalDaysSorted(rId, includeTodaySlots = null) {
   return Object.keys(merged).sort().map((date) => ({ date, slots: merged[date] }));
 }
 
-// Memoria histórica de 45 días para los 3 Fijos del Día (sin moverse por resultados parciales de hoy)
-function computeBaseThreeDailyFixes(rId, st) {
+function computeBaseThreeDailyFixes(rId, frozenDateStr) {
   const cat = getCatalog(rId);
   const rHours = getHoursForRoulette(rId);
-  const todayStr = getLocalDateStr();
-  const historicalOnly = getHistoricalDaysSorted(rId, null).filter((d) => d.date < todayStr);
+  const historicalOnly = getHistoricalDaysSorted(rId, null, frozenDateStr);
   const windowDays = historicalOnly.slice(-45);
 
   const freqTotal = {};
@@ -1547,15 +1544,28 @@ function computeBaseThreeDailyFixes(rId, st) {
   }));
 }
 
-// Congela los 3 Fijos del Día por fecha (YYYY-MM-DD en UTC-4) y solo marca si ya salieron hoy
 function getFrozenThreeDailyFixes(rId, st) {
   const hoy = getLocalDateStr();
   if (!dailyFixesStore[hoy] || typeof dailyFixesStore[hoy] !== "object") {
     dailyFixesStore[hoy] = {};
   }
 
+  let dirty = false;
   if (!Array.isArray(dailyFixesStore[hoy][rId]) || dailyFixesStore[hoy][rId].length !== 3) {
-    dailyFixesStore[hoy][rId] = computeBaseThreeDailyFixes(rId, st);
+    dailyFixesStore[hoy][rId] = computeBaseThreeDailyFixes(rId, hoy);
+    dirty = true;
+  } else {
+    dailyFixesStore[hoy][rId] = dailyFixesStore[hoy][rId].map((f) => {
+      const matched = getAnimalByCode(rId, f.code) || getAnimalByCode(rId, f.name);
+      return {
+        code: matched ? matched[0] : normalizeCode(f.code),
+        name: matched ? matched[1] : f.name,
+        tag: f.tag || "Fijo del día"
+      };
+    });
+  }
+
+  if (dirty) {
     saveDailyFixesStore();
   }
 
@@ -1580,7 +1590,6 @@ function getFrozenThreeDailyFixes(rId, st) {
   });
 }
 
-// Método único fijo: Frecuencia + Hora Espejo (45d) junto con Fijos del Día
 function computeTop4FixedMethod(rId, st, targetHour) {
   const cat = getCatalog(rId);
   const rHours = getHoursForRoulette(rId);
@@ -1682,6 +1691,7 @@ function pushHistory(st, code) {
 }
 
 let lastAutoSyncTimeStr = "";
+let isSyncingNow = false;
 
 function isWithinAutoSyncWindow(now = new Date()) {
   const mins = getVenezuelaMinutesOfDay(now);
@@ -1693,6 +1703,8 @@ function formatTimeShort(d = new Date()) {
 }
 
 async function syncResultsJson(silent = false) {
+  if (isSyncingNow) return;
+  isSyncingNow = true;
   try {
     const res = await fetch("./resultados.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("No encontrado");
@@ -1701,6 +1713,7 @@ async function syncResultsJson(silent = false) {
 
     if (fuenteRuletas) {
       const jsonDate = data.date || getLocalDateStr();
+      let changedAny = false;
 
       if (appState.date && appState.date !== jsonDate) {
         ROULETTES.forEach((r) => {
@@ -1714,6 +1727,7 @@ async function syncResultsJson(silent = false) {
             st.slots = freshSlots;
           }
         });
+        changedAny = true;
       }
 
       appState.date = jsonDate;
@@ -1748,12 +1762,16 @@ async function syncResultsJson(silent = false) {
           const codeVal = found ? found[0] : normalizeCode(rawCode || rawName);
           const nameVal = found ? found[1] : (rawName || "Registrado");
 
-          appState.roulettes[rId].slots[hourKey] = {
-            status: "Oficial",
-            code: codeVal,
-            name: nameVal
-          };
-          pushHistory(appState.roulettes[rId], codeVal);
+          const currentSlot = appState.roulettes[rId].slots[hourKey];
+          if (!currentSlot || currentSlot.status !== "Oficial" || currentSlot.code !== codeVal || currentSlot.name !== nameVal) {
+            appState.roulettes[rId].slots[hourKey] = {
+              status: "Oficial",
+              code: codeVal,
+              name: nameVal
+            };
+            pushHistory(appState.roulettes[rId], codeVal);
+            changedAny = true;
+          }
         });
 
         recordSlotsToArchive(jsonDate, rId, appState.roulettes[rId].slots);
@@ -1761,13 +1779,17 @@ async function syncResultsJson(silent = false) {
 
       lastAutoSyncTimeStr = formatTimeShort();
       saveState();
-      render();
-      if (!silent) alert(`resultados.json (${jsonDate}) sincronizado (margen de +${SIGNAL_GRACE_MINUTES} min por señal activo).`);
+      if (changedAny || !silent) {
+        render();
+      }
+      if (!silent) alert(`resultados.json (${jsonDate}) sincronizado (revisión cada 1s, 0m margen).`);
     }
   } catch (err) {
     if (!silent) {
       alert("Aún no hay un archivo resultados.json externo en esta carpeta. Las horas sin dato oficial se mantienen como Pendiente.");
     }
+  } finally {
+    isSyncingNow = false;
   }
 }
 
@@ -2060,8 +2082,8 @@ function openGuideModal() {
     <h3 style="margin-top:0;color:#fde047;">Cómo Usar el Simulador de Ruleta en Vivo</h3>
     <ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
       <li><strong>Selecciona la ruleta:</strong> La Granjita (08:00 AM–07:00 PM), Lotto Activo (08:00 AM–07:00 PM), Guácharo Activo (08:00 AM–07:00 PM), El Guacharito Millonario (08:30 AM–07:30 PM) o Selva Plus (08:15 AM–08:15 PM).</li>
-      <li><strong>Margen de +5 minutos por señal:</strong> Se consideran ${SIGNAL_GRACE_MINUTES} minutos extra tras cada hora de sorteo porque las señales externas pueden tardar un poco en llegar.</li>
-      <li><strong>3 Fijos Congelados + Método Único Fijo:</strong> Los 3 Fijos del Día se calculan y fijan por fecha (UTC-4) para no cambiar durante la jornada, marcando si ya salieron hoy. Los 4 candidatos por hora usan siempre el método fijo <strong>Frecuencia + Hora Espejo (45d)</strong> sin rotar de criterio.</li>
+      <li><strong>Revisión cada 1 segundo (0m margen):</strong> Se consulta <code>resultados.json</code> cada 1 segundo durante el horario operativo sin colchón extra de 5 minutos.</li>
+      <li><strong>3 Fijos Congelados + Método Único Fijo:</strong> Los 3 Fijos quedan congelados por fecha (UTC-4) sin moverse al entrar resultados; los 4 candidatos por hora usan el método fijo <strong>Frecuencia + Hora Espejo (45d)</strong>.</li>
       <li><strong>Incertidumbre real:</strong> Tener 4 candidatos por hora amplía la cobertura frente a uno solo, pero los sorteos siguen siendo inciertos.</li>
       <li><strong>Sincronizar resultados.json:</strong> Carga los datos oficiales de la ruleta y actualiza el historial.</li>
       <li><strong>Reiniciar todo:</strong> Deja la simulación actual en <em>Pendiente</em> y el saldo en <strong>1000000.00 Bs</strong>, conservando el historial por fechas.</li>
@@ -2112,7 +2134,7 @@ function renderTabs() {
     return `
       <button class="tab-btn ${active}" data-tab="${r.id}" style="--tab-color:${r.color};">
         <span class="tab-title">${r.name}</span>
-        <span class="tab-sub">${totalOpts} ops • ${nHours} sorteos • +5m señal</span>
+        <span class="tab-sub">${totalOpts} ops • ${nHours} sorteos • 1s sync</span>
       </button>
     `;
   }).join("");
@@ -2179,7 +2201,7 @@ function render() {
         : isNext
           ? "siguiente"
           : "pendiente";
-    const badgeLabel = isNext ? "Siguiente (+5m)" : slot.status;
+    const badgeLabel = isNext ? "Siguiente" : slot.status;
     const resultText = slot.code
       ? `${slot.code} — ${slot.name}`
       : isNext
@@ -2225,8 +2247,8 @@ function render() {
 
   const netDiff = st.balance - st.initialBalance;
   const syncStatusPart = lastAutoSyncTimeStr
-    ? `Auto-sincronización cada 5 min activa (última VE: ${lastAutoSyncTimeStr}).`
-    : `Auto-sincronización cada 5 min activa (08:00 AM–08:25 PM VE).`;
+    ? `Auto-sincronización cada 1s activa (última VE: ${lastAutoSyncTimeStr}).`
+    : `Auto-sincronización cada 1s activa (08:00 AM–08:30 PM VE).`;
   const diagText = st.stats.spins === 0
     ? `Historial analizado (máx. 45d): ${histDaysCount} día(s) • Margen de señal: +${SIGNAL_GRACE_MINUTES} min • ${syncStatusPart} Selecciona casillas, fijos o candidatos del Top 4 y define un monto para simular.`
     : `Rodadas ejecutadas: ${st.stats.spins} • Aciertos: ${st.stats.hits} • Racha máxima sin acierto: ${st.stats.maxStreakMiss} • Balance neto: ${netDiff >= 0 ? "+" : ""}${netDiff.toFixed(2)} Bs • ${syncStatusPart}`;
@@ -2236,7 +2258,7 @@ function render() {
       <div class="panel-top">
         <div>
           <h2 style="margin:0;color:${rObj.color};">${rObj.name}</h2>
-          <div style="color:var(--muted);font-size:0.88rem;">${rHours.length} sorteos diarios (${rHours[0]} – ${rHours[rHours.length - 1]}) • Margen +${SIGNAL_GRACE_MINUTES} min señal • ${cat.length} opciones • Ventana 45d: ${histDaysCount} día(s)</div>
+          <div style="color:var(--muted);font-size:0.88rem;">${rHours.length} sorteos diarios (${rHours[0]} – ${rHours[rHours.length - 1]}) • Margen +${SIGNAL_GRACE_MINUTES} min • ${cat.length} opciones • Ventana 45d: ${histDaysCount} día(s)</div>
         </div>
         <div class="saldo-compact">
           <span class="saldo-label">Saldo Disponible:</span>
@@ -2263,13 +2285,13 @@ function render() {
 
           <div class="motor-meta-box">
             <div><strong>Método único fijo:</strong> ${methodSummary.method.name} · <strong>Aciertos Top 4 hoy:</strong> ${methodSummary.hitsCount}/${methodSummary.evaluatedCount}</div>
-            <div style="color:var(--muted);">Criterio estable sin rotación automática de métodos para evaluar el rendimiento real.</div>
+            <div style="color:var(--muted);">3 Fijos congelados todo el día y Top 4 con criterio estable sin rotación automática.</div>
           </div>
 
           <div class="possible-sub">
             ${rHours.indexOf(nextInfo.hour) === 0
-              ? `Primera hora del día (+${SIGNAL_GRACE_MINUTES} min de margen): pondera el cierre previo y el histórico de 45 días.`
-              : `Franja ${nextInfo.hour} (+${SIGNAL_GRACE_MINUTES} min de margen): calcula el Top 4 con el método fijo Frecuencia + Hora Espejo (45d).`}
+              ? `Primera hora del día (0m margen): pondera el cierre previo y el histórico de 45 días.`
+              : `Franja ${nextInfo.hour} (0m margen): calcula el Top 4 con el método fijo Frecuencia + Hora Espejo (45d).`}
           </div>
           <div class="uncertainty-note">
             <strong>Incertidumbre real:</strong> Cada sorteo es independiente; tener 4 candidatos amplía cobertura, pero no garantiza el resultado.
