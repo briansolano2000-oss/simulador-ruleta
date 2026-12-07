@@ -24,8 +24,8 @@
         "name": "Alacran"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "02:00 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Panda"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "60",
+        "name": "Camaleon"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 13:06:17"
+  "last_run_ve": "2026-12-07 13:24:29"
 }
