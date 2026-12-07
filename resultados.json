@@ -8,8 +8,8 @@
         "name": "Elefante"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Pescado"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "10:00 AM": {
         "code": null,
@@ -104,12 +104,12 @@
     },
     "guacharo_activo": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "52",
+        "name": "Pulpo"
       },
       "10:00 AM": {
         "code": null,
@@ -204,8 +204,8 @@
     },
     "selva_plus": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "63",
+        "name": "Cangrejo"
       },
       "09:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 09:01:21"
+  "last_run_ve": "2026-12-07 09:07:06"
 }
