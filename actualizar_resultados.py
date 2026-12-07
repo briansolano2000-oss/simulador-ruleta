@@ -134,8 +134,8 @@ def normalizar_codigo(codigo_raw: str, nombre_raw: str = "") -> str | None:
         return "0"
     if limpio.isdigit():
         num = int(limpio)
-        if 1 <= num <= 36:
-            return f"{num:02d}"
+        if 1 <= num <= 100:
+            return f"{num:02d}" if num < 100 else "100"
     return None
 
 
@@ -199,6 +199,7 @@ def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
 
     return texto_plano_norm[inicio_datos:fin].strip()
 
+
 def parsear_sorteos_bloque(
     bloque: str,
     fecha_hoy: str,
@@ -220,9 +221,8 @@ def parsear_sorteos_bloque(
         flags=re.IGNORECASE,
     )
 
-    # Acepta formatos como: "54 grillo 08:00 am", "88 erizo de mar 08:15 am" o con separadores
     patron = re.compile(
-        r"\b(00|\d{1,2})\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
+        r"\b(00|\d{1,3})\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
         re.IGNORECASE,
     )
 
@@ -244,6 +244,7 @@ def parsear_sorteos_bloque(
         encontrados[franja] = {"code": code_norm, "name": name_norm}
 
     return encontrados
+
 
 def extraer_sorteos_por_ruleta(
     html: str,
@@ -271,6 +272,7 @@ def extraer_sorteos_por_ruleta(
             print(f"[DEBUG {ruleta}] len={len(bloque)} | muestra={muestra}")
 
     return resultados
+
 
 def main() -> None:
     ve_dt = datetime.now(timezone(timedelta(hours=-4)))
