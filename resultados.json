@@ -166,8 +166,8 @@
         "name": "Cabra"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "12:00 PM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 11:31:21"
+  "last_run_ve": "2026-12-07 11:42:50"
 }
