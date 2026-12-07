@@ -40,8 +40,8 @@
         "name": "Camello"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Zebra"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Toro"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "06:00 PM": {
         "code": null,
@@ -140,8 +140,8 @@
         "name": "Zamuro"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "06:00 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Escarabajo"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "41",
+        "name": "Canguro"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 16:58:40"
+  "last_run_ve": "2026-12-07 17:21:07"
 }
