@@ -8,19 +8,34 @@ from urllib.request import Request, urlopen
 
 URL_RESULTADOS = "https://loteriadehoy.com/animalitos/resultados/"
 
-HORARIOS = [
+HORARIOS_00 = [
     "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
     "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
     "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM",
 ]
 
-RULETAS = [
-    "granjita",
-    "lotto_activo",
-    "guacharo_activo",
-    "el_guacharito_millonario",
-    "selva_plus",
+HORARIOS_30 = [
+    "08:30 AM", "09:30 AM", "10:30 AM", "11:30 AM",
+    "12:30 PM", "01:30 PM", "02:30 PM", "03:30 PM",
+    "04:30 PM", "05:30 PM", "06:30 PM", "07:30 PM",
 ]
+
+HORARIOS_15 = [
+    "08:15 AM", "09:15 AM", "10:15 AM", "11:15 AM",
+    "12:15 PM", "01:15 PM", "02:15 PM", "03:15 PM",
+    "04:15 PM", "05:15 PM", "06:15 PM", "07:15 PM",
+    "08:15 PM",
+]
+
+HORARIOS_POR_RULETA = {
+    "granjita": HORARIOS_00,
+    "lotto_activo": HORARIOS_00,
+    "guacharo_activo": HORARIOS_00,
+    "el_guacharito_millonario": HORARIOS_30,
+    "selva_plus": HORARIOS_15,
+}
+
+RULETAS = list(HORARIOS_POR_RULETA.keys())
 
 SECCIONES_RULETA = [
     ("lotto_activo", "Resultados Lotto Activo el dia"),
@@ -62,12 +77,14 @@ CATALOGO_ANIMALITOS = {
     "01": "Carnero", "02": "Toro", "03": "Ciempies", "04": "Alacran",
     "05": "Leon", "06": "Rana", "07": "Perico", "08": "Raton",
     "09": "Aguila", "10": "Tigre", "11": "Gato", "12": "Caballo",
-    "13": "Mono", "14": "Paloma", "15": "Perro", "16": "Elefante",
-    "17": "Caiman", "18": "Pavo", "19": "Dragon", "20": "Cochino",
-    "21": "Gallina", "22": "Camello", "23": "Cebra", "24": "Iguana",
+    "13": "Mono", "14": "Paloma", "15": "Zorro", "16": "Oso",
+    "17": "Pavo", "18": "Burro", "19": "Chivo", "20": "Cochino",
+    "21": "Gallo", "22": "Camello", "23": "Cebra", "24": "Iguana",
     "25": "Gallina", "26": "Vaca", "27": "Perro", "28": "Zamuro",
     "29": "Elefante", "30": "Caiman", "31": "Lapa", "32": "Ardilla",
     "33": "Pescado", "34": "Venado", "35": "Jirafa", "36": "Culebra",
+    "A": "Leoncito",
+    "B": "Selva Plus",
 }
 
 
@@ -80,7 +97,7 @@ def estructura_base(fecha_str: str, ahora_str: str) -> dict:
         "date": fecha_str,
         "timezone": "UTC-4",
         "roulettes": {
-            ruleta: {hora: slot_vacio() for hora in HORARIOS}
+            ruleta: {hora: slot_vacio() for hora in HORARIOS_POR_RULETA[ruleta]}
             for ruleta in RULETAS
         },
         "last_run_ve": ahora_str,
@@ -107,7 +124,7 @@ def hora_str_a_minutos(hora_raw: str) -> int | None:
     return h * 60 + minuto
 
 
-def normalizar_hora_a_franja(hora_raw: str, ajustar_30m: bool = False) -> str | None:
+def normalizar_hora_a_franja(hora_raw: str, ruleta: str) -> str | None:
     limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
     m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
     if not m:
@@ -115,17 +132,26 @@ def normalizar_hora_a_franja(hora_raw: str, ajustar_30m: bool = False) -> str | 
     h = int(m.group(1))
     minuto = m.group(2)
     ampm = m.group(3)
-    if ajustar_30m and minuto == "30":
-        franja = f"{h:02d}:00 {ampm}"
-    else:
-        franja = f"{h:02d}:00 {ampm}"
-    return franja if franja in HORARIOS else None
+    validas = HORARIOS_POR_RULETA.get(ruleta, HORARIOS_00)
+
+    exacta = f"{h:02d}:{minuto} {ampm}"
+    if exacta in validas:
+        return exacta
+
+    for candidata in validas:
+        cm = re.match(r"^(\d{2}):(\d{2})\s*(AM|PM)$", candidata)
+        if cm and int(cm.group(1)) == h and cm.group(3) == ampm:
+            return candidata
+
+    return None
 
 
 def normalizar_codigo(codigo_raw: str, nombre_raw: str = "") -> str | None:
-    limpio = codigo_raw.strip()
+    limpio = codigo_raw.strip().upper()
     nombre_limpio = normalizar_busqueda(nombre_raw)
 
+    if limpio in {"A", "B"}:
+        return limpio
     if limpio == "00":
         return "00"
     if limpio == "0":
@@ -202,9 +228,9 @@ def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
 
 def parsear_sorteos_bloque(
     bloque: str,
+    ruleta: str,
     fecha_hoy: str,
     minutos_actuales_ve: int,
-    ajustar_30m: bool = False,
 ) -> dict[str, dict]:
     if not bloque:
         return {}
@@ -222,17 +248,17 @@ def parsear_sorteos_bloque(
     )
 
     patron = re.compile(
-        r"\b(00|\d{1,3})\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
+        r"\b(00|\d{1,3}|[ab])\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))\b",
         re.IGNORECASE,
     )
 
     encontrados: dict[str, dict] = {}
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
         mins_sorteo = hora_str_a_minutos(hora_raw)
-        if mins_sorteo is None or mins_sorteo > (minutos_actuales_ve + 5):
+        if mins_sorteo is None or mins_sorteo > (minutos_actuales_ve + 15):
             continue
 
-        franja = normalizar_hora_a_franja(hora_raw, ajustar_30m=ajustar_30m)
+        franja = normalizar_hora_a_franja(hora_raw, ruleta=ruleta)
         code_norm = normalizar_codigo(codigo_raw, nombre_raw)
         if not franja or not code_norm:
             continue
@@ -262,9 +288,9 @@ def extraer_sorteos_por_ruleta(
         bloque = extraer_bloque_seccion(texto_norm, marcador)
         hallazgos = parsear_sorteos_bloque(
             bloque,
+            ruleta=ruleta,
             fecha_hoy=fecha_hoy,
             minutos_actuales_ve=minutos_actuales_ve,
-            ajustar_30m=(ruleta == "el_guacharito_millonario"),
         )
         resultados[ruleta] = hallazgos
         if not hallazgos:
@@ -299,11 +325,11 @@ def main() -> None:
 
     for ruleta in RULETAS:
         prev_slots = roulettes_prev.get(ruleta, {}) if isinstance(roulettes_prev.get(ruleta), dict) else {}
-        for hora in HORARIOS:
+        for hora in HORARIOS_POR_RULETA[ruleta]:
             prev_item = prev_slots.get(hora, {})
             if isinstance(prev_item, dict) and prev_item.get("code") is not None:
                 mins_slot = hora_str_a_minutos(hora)
-                if mins_slot is not None and mins_slot <= (minutos_actuales_ve + 5):
+                if mins_slot is not None and mins_slot <= (minutos_actuales_ve + 15):
                     prev_code = normalizar_codigo(str(prev_item.get("code")), str(prev_item.get("name") or ""))
                     base["roulettes"][ruleta][hora] = {
                         "code": prev_code or str(prev_item.get("code")),
