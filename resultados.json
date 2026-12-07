@@ -12,8 +12,8 @@
         "name": "Chivo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Zorro"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Pulpo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "11:00 AM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Murcielago"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "11:00 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Lapa"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "11:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 09:56:14"
+  "last_run_ve": "2026-12-07 10:33:05"
 }
