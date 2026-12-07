@@ -49,6 +49,13 @@ MARCADORES_FIN_SECCION = [
     "Resultados Loto Chaima el dia",
 ]
 
+MESES_ES = {
+    "enero": 1, "febrero": 2, "marzo": 3, "abril": 4,
+    "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
+    "septiembre": 9, "setiembre": 9, "octubre": 10,
+    "noviembre": 11, "diciembre": 12,
+}
+
 CATALOGO_ANIMALITOS = {
     "0": "Delfin",
     "00": "Ballena",
@@ -88,6 +95,18 @@ def normalizar_busqueda(texto: str) -> str:
     return re.sub(r"\s+", " ", sin_tildes).strip().lower()
 
 
+def hora_str_a_minutos(hora_raw: str) -> int | None:
+    limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
+    m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
+    if not m:
+        return None
+    h = int(m.group(1)) % 12
+    minuto = int(m.group(2))
+    if m.group(3) == "PM":
+        h += 12
+    return h * 60 + minuto
+
+
 def normalizar_hora_a_franja(hora_raw: str, ajustar_30m: bool = False) -> str | None:
     limpia = re.sub(r"\s+", " ", hora_raw.strip().upper())
     m = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", limpia)
@@ -118,6 +137,26 @@ def normalizar_codigo(codigo_raw: str, nombre_raw: str = "") -> str | None:
         if 1 <= num <= 36:
             return f"{num:02d}"
     return None
+
+
+def extraer_fecha_bloque(bloque: str) -> str | None:
+    m = re.search(
+        r"\b(\d{1,2})\s+de\s+([a-zñ]+)\s+de\s+(\d{4})\b",
+        bloque,
+        flags=re.IGNORECASE,
+    )
+    if not m:
+        return None
+    dia = int(m.group(1))
+    mes_nombre = normalizar_busqueda(m.group(2))
+    anio = int(m.group(3))
+    mes = MESES_ES.get(mes_nombre)
+    if not mes:
+        return None
+    try:
+        return datetime(anio, mes, dia).strftime("%Y-%m-%d")
+    except ValueError:
+        return None
 
 
 def obtener_html(url: str) -> str | None:
@@ -161,8 +200,18 @@ def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
     return texto_plano_norm[inicio_datos:fin].strip()
 
 
-def parsear_sorteos_bloque(bloque: str, ajustar_30m: bool = False) -> dict[str, dict]:
+def parsear_sorteos_bloque(
+    bloque: str,
+    fecha_hoy: str,
+    minutos_actuales_ve: int,
+    ajustar_30m: bool = False,
+) -> dict[str, dict]:
     if not bloque:
+        return {}
+
+    fecha_bloque = extraer_fecha_bloque(bloque)
+    if fecha_bloque and fecha_bloque != fecha_hoy:
+        print(f"Bloque descartado por fecha distinta ({fecha_bloque} != {fecha_hoy})")
         return {}
 
     bloque_limpio = re.sub(
@@ -179,6 +228,10 @@ def parsear_sorteos_bloque(bloque: str, ajustar_30m: bool = False) -> dict[str, 
 
     encontrados: dict[str, dict] = {}
     for codigo_raw, nombre_raw, hora_raw in patron.findall(bloque_limpio):
+        mins_sorteo = hora_str_a_minutos(hora_raw)
+        if mins_sorteo is None or mins_sorteo > (minutos_actuales_ve + 5):
+            continue
+
         franja = normalizar_hora_a_franja(hora_raw, ajustar_30m=ajustar_30m)
         code_norm = normalizar_codigo(codigo_raw, nombre_raw)
         if not franja or not code_norm:
@@ -193,7 +246,11 @@ def parsear_sorteos_bloque(bloque: str, ajustar_30m: bool = False) -> dict[str, 
     return encontrados
 
 
-def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
+def extraer_sorteos_por_ruleta(
+    html: str,
+    fecha_hoy: str,
+    minutos_actuales_ve: int,
+) -> dict[str, dict[str, dict]]:
     texto = re.sub(r"<script.*?</script>", " ", html, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<style.*?</style>", " ", texto, flags=re.DOTALL | re.IGNORECASE)
     texto = re.sub(r"<[^>]+>", " ", texto)
@@ -205,6 +262,8 @@ def extraer_sorteos_por_ruleta(html: str) -> dict[str, dict[str, dict]]:
         bloque = extraer_bloque_seccion(texto_norm, marcador)
         resultados[ruleta] = parsear_sorteos_bloque(
             bloque,
+            fecha_hoy=fecha_hoy,
+            minutos_actuales_ve=minutos_actuales_ve,
             ajustar_30m=(ruleta == "el_guacharito_millonario"),
         )
 
@@ -215,6 +274,7 @@ def main() -> None:
     ve_dt = datetime.now(timezone(timedelta(hours=-4)))
     ve_now = ve_dt.strftime("%Y-%m-%d %H:%M:%S")
     fecha_hoy = ve_dt.strftime("%Y-%m-%d")
+    minutos_actuales_ve = ve_dt.hour * 60 + ve_dt.minute
 
     try:
         with open("resultados.json", "r", encoding="utf-8") as f:
@@ -238,14 +298,20 @@ def main() -> None:
         for hora in HORARIOS:
             prev_item = prev_slots.get(hora, {})
             if isinstance(prev_item, dict) and prev_item.get("code") is not None:
-                prev_code = normalizar_codigo(str(prev_item.get("code")), str(prev_item.get("name") or ""))
-                base["roulettes"][ruleta][hora] = {
-                    "code": prev_code or str(prev_item.get("code")),
-                    "name": prev_item.get("name"),
-                }
+                mins_slot = hora_str_a_minutos(hora)
+                if mins_slot is not None and mins_slot <= (minutos_actuales_ve + 5):
+                    prev_code = normalizar_codigo(str(prev_item.get("code")), str(prev_item.get("name") or ""))
+                    base["roulettes"][ruleta][hora] = {
+                        "code": prev_code or str(prev_item.get("code")),
+                        "name": prev_item.get("name"),
+                    }
 
     html = obtener_html(URL_RESULTADOS)
-    detectados_por_ruleta = extraer_sorteos_por_ruleta(html) if html else {r: {} for r in RULETAS}
+    detectados_por_ruleta = (
+        extraer_sorteos_por_ruleta(html, fecha_hoy, minutos_actuales_ve)
+        if html
+        else {r: {} for r in RULETAS}
+    )
 
     total_detectados = 0
     for ruleta in RULETAS:
