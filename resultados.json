@@ -36,8 +36,8 @@
         "name": "Delfin"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Aguila"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Caracol"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Cochino"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "95",
+        "name": "Escarabajo"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 16:03:45"
+  "last_run_ve": "2026-12-07 16:58:40"
 }
