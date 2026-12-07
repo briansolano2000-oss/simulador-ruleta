@@ -259,15 +259,18 @@ def extraer_sorteos_por_ruleta(
     resultados: dict[str, dict[str, dict]] = {r: {} for r in RULETAS}
     for ruleta, marcador in SECCIONES_RULETA:
         bloque = extraer_bloque_seccion(texto_norm, marcador)
-        resultados[ruleta] = parsear_sorteos_bloque(
+        hallazgos = parsear_sorteos_bloque(
             bloque,
             fecha_hoy=fecha_hoy,
             minutos_actuales_ve=minutos_actuales_ve,
             ajustar_30m=(ruleta == "el_guacharito_millonario"),
         )
+        resultados[ruleta] = hallazgos
+        if not hallazgos:
+            muestra = bloque[:180] if bloque else "[BLOQUE VACIO - NO ENCONTRO EL MARCADOR]"
+            print(f"[DEBUG {ruleta}] len={len(bloque)} | muestra={muestra}")
 
     return resultados
-
 
 def main() -> None:
     ve_dt = datetime.now(timezone(timedelta(hours=-4)))
