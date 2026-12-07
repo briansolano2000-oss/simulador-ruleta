@@ -154,8 +154,8 @@
     },
     "el_guacharito_millonario": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "09:00 AM": {
         "code": null,
@@ -253,5 +253,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 08:20:20"
+  "last_run_ve": "2026-12-07 08:38:34"
 }
