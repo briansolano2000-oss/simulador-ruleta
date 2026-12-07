@@ -199,7 +199,6 @@ def extraer_bloque_seccion(texto_plano_norm: str, marcador_inicio: str) -> str:
 
     return texto_plano_norm[inicio_datos:fin].strip()
 
-
 def parsear_sorteos_bloque(
     bloque: str,
     fecha_hoy: str,
@@ -221,8 +220,9 @@ def parsear_sorteos_bloque(
         flags=re.IGNORECASE,
     )
 
+    # Acepta formatos como: "54 grillo 08:00 am", "88 erizo de mar 08:15 am" o con separadores
     patron = re.compile(
-        r"(?:^|(?<=\s)|(?<=[^\w]))(00|\d{1,2})\s+([a-zñ]+(?:\s+[a-zñ]+){0,2}?)\s+(\d{1,2}:\d{2}\s*(?:am|pm))(?=$|\s|[^\w:])",
+        r"(?:^|(?<=\s)|(?<=[^\w]))(00|\d{1,2})\s+([a-zñ\-]+(?:\s+[a-zñ\-]+){0,4}?)\s+[-–:]?\s*(\d{1,2}:\d{2}\s*(?:am|pm))(?=$|\s|[^\w:])",
         re.IGNORECASE,
     )
 
@@ -244,7 +244,6 @@ def parsear_sorteos_bloque(
         encontrados[franja] = {"code": code_norm, "name": name_norm}
 
     return encontrados
-
 
 def extraer_sorteos_por_ruleta(
     html: str,
