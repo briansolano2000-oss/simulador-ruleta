@@ -190,8 +190,8 @@
         "name": "Garza"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       },
       "06:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-07 17:21:07"
+  "last_run_ve": "2026-12-07 17:33:37"
 }
