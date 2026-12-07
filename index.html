@@ -926,7 +926,7 @@
   <header>
     <div>
       <h1>Simulador de Ruleta en Vivo</h1>
-      <p>Tableros de 38, 77 y 101 opciones • 3 Fijos Diarios Congelados + Top 4 Adaptativo (3h) • Historial 45d</p>
+      <p>Tableros de 38, 77 y 101 opciones • 3 Fijos Diarios Congelados + Método Único Fijo (Frecuencia + Hora Espejo 45d)</p>
     </div>
     <div class="controls">
       <button class="btn how-to-glow" id="btnComoUsar">¿Cómo usar la página?</button>
@@ -957,7 +957,7 @@
         </div>
         <ul class="info-list">
           <li><strong>1. Elige tu ruleta:</strong> La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario o Selva Plus.</li>
-          <li><strong>2. 3 Fijos Congelados + Top 4 Adaptativo:</strong> Los 3 Fijos se fijan por fecha (UTC-4) sin moverse durante el día y marcan si ya salieron; los 4 candidatos por hora rotan de método cada 3 fallos según el historial de 45 días.</li>
+          <li><strong>2. 3 Fijos Congelados + Método Único Fijo:</strong> Los 3 Fijos se congelan por fecha (UTC-4) sin moverse durante el día; el Top 4 usa siempre un solo criterio fijo (Frecuencia + Hora Espejo en ventana de 45 días).</li>
           <li><strong>3. Sincronización automática cada 5 minutos + margen de señal:</strong> La página revisa <code>resultados.json</code> cada 5 minutos durante el horario operativo y aplica un colchón de +5 minutos por si la señal tarda en llegar.</li>
           <li><strong>4. Reiniciar todo y Ver resultados anteriores:</strong> <em>Reiniciar todo</em> vuelve el saldo a <strong>1000000.00 Bs</strong> y la simulación a <em>Pendiente</em>, conservando tu historial por fecha.</li>
         </ul>
@@ -1033,7 +1033,8 @@ const EXTRA_76_TO_99 = [
   ["92", "Cisne"], ["93", "Gaviota"], ["94", "Paujil"], ["95", "Escarabajo"],
   ["96", "Caballito de Mar"], ["97", "Loro"], ["98", "Cocodrilo"], ["99", "Guacharito"]
 ];
-  const CATALOGS_BY_ROULETTE = {
+
+const CATALOGS_BY_ROULETTE = {
   granjita: BASE_38,
   lotto_activo: BASE_38,
   guacharo_activo: [...BASE_38, ...EXTRA_37_TO_75],
@@ -1046,7 +1047,7 @@ const EXTRA_76_TO_99 = [
     ["B", "Selva Plus"]
   ]
 };
-
+  
 const HOURS_00 = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
@@ -1073,12 +1074,11 @@ const ROULETTES = [
   { id: "selva_plus", name: "Selva Plus", color: "#a855f7", mult: 30, hours: HOURS_15 }
 ];
 
-const ADAPTIVE_METHODS = [
-  { id: "A", name: "Frecuencia + Hora Espejo (45d)" },
-  { id: "B", name: "Dinámica Reciente / Repetición" },
-  { id: "C", name: "Ausencia / Rezago por Ruleta" },
-  { id: "D", name: "Cruce y Equilibrio del Día" }
-];
+// Método único fijo definido desde el inicio
+const SINGLE_FIXED_METHOD = {
+  id: "FIXED_FREQ_MIRROR_45D",
+  name: "Frecuencia + Hora Espejo (45d)"
+};
 
 function getHoursForRoulette(rId) {
   const found = ROULETTES.find((r) => r.id === rId);
@@ -1110,9 +1110,9 @@ const VIDEO_FRAMES = [
     caption: "Cambia entre La Granjita, Lotto Activo, Guácharo Activo, El Guacharito Millonario y Selva Plus."
   },
   {
-    badge: "ESCENA 2/5 • 3 FIJOS CONGELADOS",
-    title: "3 Fijos fijos por fecha + Top 4 adaptativo",
-    caption: "Los 3 Fijos se congelan por fecha (UTC-4) para no moverse durante el día; los 4 candidatos rotan de método cada 3 fallos."
+    badge: "ESCENA 2/5 • MÉTODO ÚNICO FIJO",
+    title: "3 Fijos congelados + Frecuencia y Hora Espejo (45d)",
+    caption: "Los 3 Fijos se congelan por fecha (UTC-4) y los 4 candidatos usan siempre el mismo criterio fijo sin rotar reglas."
   },
   {
     badge: "ESCENA 3/5 • MARGEN +5 MIN",
@@ -1134,7 +1134,6 @@ const VIDEO_FRAMES = [
 const STORAGE_KEY = "simulador_ruleta_vivo_v4";
 const ARCHIVE_KEY = "simulador_ruleta_archivo_fechas_v1";
 const DAILY_FIXES_KEY = "simulador_ruleta_fijos_congelados_v1";
-const ADAPTIVE_MOTOR_KEY = "simulador_ruleta_motor_3h_v1";
 
 function getLocalDateStr(d = new Date()) {
   const ve = getVenezuelaNow(d);
@@ -1179,25 +1178,6 @@ let dailyFixesStore = loadDailyFixesStore();
 function saveDailyFixesStore() {
   try {
     localStorage.setItem(DAILY_FIXES_KEY, JSON.stringify(dailyFixesStore));
-  } catch (e) {}
-}
-
-function loadAdaptiveMotorStore() {
-  try {
-    const raw = localStorage.getItem(ADAPTIVE_MOTOR_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") return parsed;
-    }
-  } catch (e) {}
-  return {};
-}
-
-let adaptiveMotorStore = loadAdaptiveMotorStore();
-
-function saveAdaptiveMotorStore() {
-  try {
-    localStorage.setItem(ADAPTIVE_MOTOR_KEY, JSON.stringify(adaptiveMotorStore));
   } catch (e) {}
 }
 
@@ -1270,7 +1250,7 @@ function normalizeText(str) {
     .trim()
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
 function normalizeCode(code) {
@@ -1513,7 +1493,7 @@ function getHistoricalDaysSorted(rId, includeTodaySlots = null) {
   return Object.keys(merged).sort().map((date) => ({ date, slots: merged[date] }));
 }
 
-// Capa 2: Memoria histórica de 45 días para base de fijos diarios (sin incluir resultados parciales de hoy para evitar que cambien en el día)
+// Memoria histórica de 45 días para los 3 Fijos del Día (sin moverse por resultados parciales de hoy)
 function computeBaseThreeDailyFixes(rId, st) {
   const cat = getCatalog(rId);
   const rHours = getHoursForRoulette(rId);
@@ -1567,7 +1547,7 @@ function computeBaseThreeDailyFixes(rId, st) {
   }));
 }
 
-// Capa 4: Congela los 3 Fijos del Día por fecha (YYYY-MM-DD en UTC-4) y solo marca si ya salieron hoy
+// Congela los 3 Fijos del Día por fecha (YYYY-MM-DD en UTC-4) y solo marca si ya salieron hoy
 function getFrozenThreeDailyFixes(rId, st) {
   const hoy = getLocalDateStr();
   if (!dailyFixesStore[hoy] || typeof dailyFixesStore[hoy] !== "object") {
@@ -1600,8 +1580,8 @@ function getFrozenThreeDailyFixes(rId, st) {
   });
 }
 
-// Capa 2 + 3: Selección de 4 candidatos por hora según método activo y evaluación cada 3 sorteos (3h)
-function computeTop4WithMethod(rId, st, targetHour, methodId = "A") {
+// Método único fijo: Frecuencia + Hora Espejo (45d) junto con Fijos del Día
+function computeTop4FixedMethod(rId, st, targetHour) {
   const cat = getCatalog(rId);
   const rHours = getHoursForRoulette(rId);
   const days = getHistoricalDaysSorted(rId, st.slots).slice(-45);
@@ -1615,19 +1595,9 @@ function computeTop4WithMethod(rId, st, targetHour, methodId = "A") {
 
   const scores = {};
   const reasons = {};
-  const lastSeenDayIdx = {};
   cat.forEach(([code]) => {
     scores[code] = 0;
     reasons[code] = [];
-  });
-
-  days.forEach((dObj, dIdx) => {
-    rHours.forEach((h) => {
-      const c = dObj.slots[h];
-      if (c && scores[c] !== undefined) {
-        lastSeenDayIdx[c] = dIdx;
-      }
-    });
   });
 
   const addPts = (code, pts, reason) => {
@@ -1637,60 +1607,25 @@ function computeTop4WithMethod(rId, st, targetHour, methodId = "A") {
   };
 
   const salidosHoy = new Set(Object.values(todayObj.slots || {}).filter(Boolean));
-  const fixes = computeBaseThreeDailyFixes(rId, st);
+  const fixes = getFrozenThreeDailyFixes(rId, st);
 
-  if (methodId === "A") {
-    // Método A: Frecuencia 45d + Hora Espejo
-    if (isFirstHour) {
-      const yesterdayObj = prevDays.length > 0 ? prevDays[prevDays.length - 1] : null;
-      if (yesterdayObj) {
-        rHours.slice(-3).forEach((h, idx) => addPts(yesterdayObj.slots[h], 2.6 + idx * 0.9, "Cierre día anterior"));
-        rHours.forEach((h) => addPts(yesterdayObj.slots[h], 1.1, "Tabla día anterior"));
-      }
-    } else {
-      prevDays.forEach((dObj, idx) => {
-        const sameHourCode = dObj.slots[targetHour];
-        if (!sameHourCode) return;
-        const recentMult = idx >= prevDays.length - 15 ? 2.0 : 1.0;
-        const todayPenalty = salidosHoy.has(sameHourCode) ? 0.65 : 1.0;
-        addPts(sameHourCode, 3.5 * recentMult * todayPenalty, `Hora espejo ${targetHour}`);
-      });
+  if (isFirstHour) {
+    const yesterdayObj = prevDays.length > 0 ? prevDays[prevDays.length - 1] : null;
+    if (yesterdayObj) {
+      rHours.slice(-3).forEach((h, idx) => addPts(yesterdayObj.slots[h], 2.6 + idx * 0.9, "Cierre día anterior"));
+      rHours.forEach((h) => addPts(yesterdayObj.slots[h], 1.1, "Tabla día anterior"));
     }
-    fixes.forEach((f, idx) => addPts(f.code, 1.5 - idx * 0.25, "Fijo del día"));
-  } else if (methodId === "B") {
-    // Método B: Dinámica reciente y secuencia inmediata
-    const prevHourLabel = hIdx > 0 ? rHours[hIdx - 1] : null;
-    const lastCodeInDay = prevHourLabel
-      ? (todayObj.slots[prevHourLabel] || [...rHours.slice(0, hIdx)].reverse().map((h) => todayObj.slots[h]).find(Boolean))
-      : null;
-
-    if (lastCodeInDay) {
-      prevDays.forEach((dObj, idx) => {
-        if (dObj.slots[prevHourLabel] === lastCodeInDay && dObj.slots[targetHour]) {
-          const mult = idx >= prevDays.length - 12 ? 2.2 : 1.1;
-          addPts(dObj.slots[targetHour], 3.6 * mult, `Tras ${lastCodeInDay}`);
-        }
-      });
-    }
-    salidosHoy.forEach((c) => addPts(c, 2.4, "Activo hoy"));
-  } else if (methodId === "C") {
-    // Método C: Ausencia / Rezago en ventana de 45 días
-    cat.forEach(([code]) => {
-      const lag = lastSeenDayIdx[code] !== undefined
-        ? Math.max(0, (days.length - 1) - lastSeenDayIdx[code])
-        : 8;
-      const notTodayBonus = salidosHoy.has(code) ? -2.0 : 1.4;
-      addPts(code, lag * 1.1 + notTodayBonus, `Rezago ${lag}d`);
-    });
   } else {
-    // Método D: Cruce y equilibrio priorizando códigos aún no salidos hoy
-    fixes.forEach((f, idx) => addPts(f.code, 2.2 - idx * 0.3, "Fijo del día"));
-    cat.forEach(([code], idx) => {
-      const freshBonus = salidosHoy.has(code) ? 0.4 : 3.2;
-      const balanceWave = ((idx + hIdx + rIdx) % 5) * 0.7;
-      addPts(code, freshBonus + balanceWave, salidosHoy.has(code) ? "Cruce hoy" : "Sin salir hoy");
+    prevDays.forEach((dObj, idx) => {
+      const sameHourCode = dObj.slots[targetHour];
+      if (!sameHourCode) return;
+      const recentMult = idx >= prevDays.length - 15 ? 2.0 : 1.0;
+      const todayPenalty = salidosHoy.has(sameHourCode) ? 0.65 : 1.0;
+      addPts(sameHourCode, 3.5 * recentMult * todayPenalty, `Hora espejo ${targetHour}`);
     });
   }
+
+  fixes.forEach((f, idx) => addPts(f.code, 1.5 - idx * 0.25, "Fijo del día"));
 
   const ranked = cat.map(([code, name], idx) => {
     const deterministicOffset = ((idx * 7 + hIdx * 11 + rIdx * 13) % 17) * 0.12;
@@ -1698,7 +1633,7 @@ function computeTop4WithMethod(rId, st, targetHour, methodId = "A") {
       code,
       name,
       score: scores[code] + deterministicOffset,
-      reason: reasons[code][0] || `Método ${methodId}`
+      reason: reasons[code][0] || "Frecuencia 45d"
     };
   });
 
@@ -1706,109 +1641,30 @@ function computeTop4WithMethod(rId, st, targetHour, methodId = "A") {
   return ranked.slice(0, 4);
 }
 
-function ensureDayAdaptiveMotor(hoy) {
-  if (!adaptiveMotorStore[hoy] || typeof adaptiveMotorStore[hoy] !== "object") {
-    adaptiveMotorStore[hoy] = {};
-  }
-  ROULETTES.forEach((r) => {
-    if (!adaptiveMotorStore[hoy][r.id]) {
-      adaptiveMotorStore[hoy][r.id] = {
-        methodIndex: 0,
-        consecutiveMisses: 0,
-        hitsCount: 0,
-        evaluatedCount: 0,
-        lastEvaluationNote: "Sin sorteos evaluados aún hoy",
-        evaluatedHours: [],
-        candidatesByHour: {}
-      };
-    }
-  });
-  return adaptiveMotorStore[hoy];
-}
-
-// Capa 3: Evalúa cada sorteo registrado y rota de método cada 3 fallos consecutivos (ciclo de 3 horas)
-function evaluateAndUpdateAdaptiveMotor(rId, st, nextHour) {
-  const hoy = getLocalDateStr();
-  const dayMotor = ensureDayAdaptiveMotor(hoy);
-  const mState = dayMotor[rId];
+function getFixedMethodSummary(rId, st, nextHour) {
   const rHours = getHoursForRoulette(rId);
+  const candidates = computeTop4FixedMethod(rId, st, nextHour);
+  let hitsCount = 0;
+  let evaluatedCount = 0;
 
   rHours.forEach((h) => {
-    const activeMethod = ADAPTIVE_METHODS[mState.methodIndex % ADAPTIVE_METHODS.length];
-    if (!Array.isArray(mState.candidatesByHour[h]) || mState.candidatesByHour[h].length !== 4) {
-      mState.candidatesByHour[h] = computeTop4WithMethod(rId, st, h, activeMethod.id);
-    }
-
     const slot = st.slots && st.slots[h];
-    const alreadyEval = mState.evaluatedHours.some((ev) => ev.hour === h);
-    if (slot && slot.code && !alreadyEval) {
+    if (slot && slot.code) {
+      evaluatedCount += 1;
       const actualCode = normalizeCode(slot.code);
-      const candCodes = mState.candidatesByHour[h].map((c) => normalizeCode(c.code));
-      const hit = candCodes.includes(actualCode);
-
-      mState.evaluatedCount += 1;
-      if (hit) {
-        mState.hitsCount += 1;
-        mState.consecutiveMisses = 0;
-        mState.lastEvaluationNote = `Acierto en ${h} (${actualCode}) con ${activeMethod.name}`;
-      } else {
-        mState.consecutiveMisses += 1;
-        mState.lastEvaluationNote = `Fallo #${mState.consecutiveMisses} en ${h} (${actualCode}) con ${activeMethod.name}`;
-      }
-
-      mState.evaluatedHours.push({
-        hour: h,
-        actualCode,
-        hit,
-        methodId: activeMethod.id
-      });
-
-      const lastThree = mState.evaluatedHours.slice(-3);
-      const zeroHitsInThree = lastThree.length === 3 && lastThree.every((x) => !x.hit);
-
-      if (mState.consecutiveMisses >= 3 || zeroHitsInThree) {
-        const prevMethodName = ADAPTIVE_METHODS[mState.methodIndex % ADAPTIVE_METHODS.length].name;
-        mState.methodIndex = (mState.methodIndex + 1) % ADAPTIVE_METHODS.length;
-        const newMethod = ADAPTIVE_METHODS[mState.methodIndex % ADAPTIVE_METHODS.length];
-        mState.consecutiveMisses = 0;
-        mState.lastEvaluationNote = `Rotación tras 3 fallos: "${prevMethodName}" → "${newMethod.name}"`;
-
-        const idxNow = rHours.indexOf(h);
-        for (let i = idxNow + 1; i < rHours.length; i++) {
-          const futH = rHours[i];
-          mState.candidatesByHour[futH] = computeTop4WithMethod(rId, st, futH, newMethod.id);
-        }
+      const hourCands = computeTop4FixedMethod(rId, st, h).map((c) => normalizeCode(c.code));
+      if (hourCands.includes(actualCode)) {
+        hitsCount += 1;
       }
     }
   });
 
-  const currentMethod = ADAPTIVE_METHODS[mState.methodIndex % ADAPTIVE_METHODS.length];
-  if (!Array.isArray(mState.candidatesByHour[nextHour]) || mState.candidatesByHour[nextHour].length !== 4) {
-    mState.candidatesByHour[nextHour] = computeTop4WithMethod(rId, st, nextHour, currentMethod.id);
-  }
-
-  saveAdaptiveMotorStore();
-
   return {
-    method: currentMethod,
-    candidates: mState.candidatesByHour[nextHour],
-    consecutiveMisses: mState.consecutiveMisses,
-    hitsCount: mState.hitsCount,
-    evaluatedCount: mState.evaluatedCount,
-    lastEvaluationNote: mState.lastEvaluationNote,
-    candidatesByHour: mState.candidatesByHour
+    method: SINGLE_FIXED_METHOD,
+    candidates,
+    hitsCount,
+    evaluatedCount
   };
-}
-
-function computeTop4ForHour(rId, st, targetHour) {
-  const hoy = getLocalDateStr();
-  const dayMotor = ensureDayAdaptiveMotor(hoy);
-  const mState = dayMotor[rId];
-  if (mState && Array.isArray(mState.candidatesByHour[targetHour]) && mState.candidatesByHour[targetHour].length === 4) {
-    return mState.candidatesByHour[targetHour];
-  }
-  const activeMethod = ADAPTIVE_METHODS[(mState ? mState.methodIndex : 0) % ADAPTIVE_METHODS.length];
-  return computeTop4WithMethod(rId, st, targetHour, activeMethod.id);
 }
 
 function randomAnimal(rId) {
@@ -2205,7 +2061,7 @@ function openGuideModal() {
     <ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
       <li><strong>Selecciona la ruleta:</strong> La Granjita (08:00 AM–07:00 PM), Lotto Activo (08:00 AM–07:00 PM), Guácharo Activo (08:00 AM–07:00 PM), El Guacharito Millonario (08:30 AM–07:30 PM) o Selva Plus (08:15 AM–08:15 PM).</li>
       <li><strong>Margen de +5 minutos por señal:</strong> Se consideran ${SIGNAL_GRACE_MINUTES} minutos extra tras cada hora de sorteo porque las señales externas pueden tardar un poco en llegar.</li>
-      <li><strong>3 Fijos Congelados por Fecha + Top 4 Adaptativo:</strong> Los 3 Fijos del Día se calculan y fijan por fecha (UTC-4) para no cambiar durante la jornada, marcando si ya salieron hoy. Los 4 candidatos por hora evalúan cada sorteo y rotan de método cada 3 fallos con base en 45 días.</li>
+      <li><strong>3 Fijos Congelados + Método Único Fijo:</strong> Los 3 Fijos del Día se calculan y fijan por fecha (UTC-4) para no cambiar durante la jornada, marcando si ya salieron hoy. Los 4 candidatos por hora usan siempre el método fijo <strong>Frecuencia + Hora Espejo (45d)</strong> sin rotar de criterio.</li>
       <li><strong>Incertidumbre real:</strong> Tener 4 candidatos por hora amplía la cobertura frente a uno solo, pero los sorteos siguen siendo inciertos.</li>
       <li><strong>Sincronizar resultados.json:</strong> Carga los datos oficiales de la ruleta y actualiza el historial.</li>
       <li><strong>Reiniciar todo:</strong> Deja la simulación actual en <em>Pendiente</em> y el saldo en <strong>1000000.00 Bs</strong>, conservando el historial por fechas.</li>
@@ -2281,8 +2137,8 @@ function render() {
   const st = appState.roulettes[rObj.id];
   const nextInfo = getNextTargetHour(rObj.id, st);
   const fixes = getFrozenThreeDailyFixes(rObj.id, st);
-  const motorInfo = evaluateAndUpdateAdaptiveMotor(rObj.id, st, nextInfo.hour);
-  const top4 = motorInfo.candidates;
+  const methodSummary = getFixedMethodSummary(rObj.id, st, nextInfo.hour);
+  const top4 = methodSummary.candidates;
   const wheelVis = getWheelVisual(rObj.id);
 
   const fixCodes = new Set(fixes.map((f) => f.code));
@@ -2315,7 +2171,7 @@ function render() {
   const hoursHtml = rHours.map((h) => {
     const slot = st.slots[h] || { status: "Pendiente", code: null, name: null };
     const isNext = h === nextInfo.hour && slot.status === "Pendiente";
-    const hourTop4 = computeTop4ForHour(rObj.id, st, h);
+    const hourTop4 = computeTop4FixedMethod(rObj.id, st, h);
     const badgeClass = slot.status === "Oficial"
       ? "oficial"
       : slot.status === "Simulado"
@@ -2406,14 +2262,14 @@ function render() {
           <div class="top4-list">${top4Html}</div>
 
           <div class="motor-meta-box">
-            <div><strong>Método activo (ciclo 3h):</strong> ${motorInfo.method.name} · <strong>Fallos racha:</strong> ${motorInfo.consecutiveMisses}/3 · <strong>Aciertos Top 4 hoy:</strong> ${motorInfo.hitsCount}/${motorInfo.evaluatedCount}</div>
-            <div style="color:var(--muted);">${motorInfo.lastEvaluationNote}</div>
+            <div><strong>Método único fijo:</strong> ${methodSummary.method.name} · <strong>Aciertos Top 4 hoy:</strong> ${methodSummary.hitsCount}/${methodSummary.evaluatedCount}</div>
+            <div style="color:var(--muted);">Criterio estable sin rotación automática de métodos para evaluar el rendimiento real.</div>
           </div>
 
           <div class="possible-sub">
             ${rHours.indexOf(nextInfo.hour) === 0
               ? `Primera hora del día (+${SIGNAL_GRACE_MINUTES} min de margen): pondera el cierre previo y el histórico de 45 días.`
-              : `Franja ${nextInfo.hour} (+${SIGNAL_GRACE_MINUTES} min de margen): evalúa cada 3 sorteos y rota de método ante 3 fallos seguidos.`}
+              : `Franja ${nextInfo.hour} (+${SIGNAL_GRACE_MINUTES} min de margen): calcula el Top 4 con el método fijo Frecuencia + Hora Espejo (45d).`}
           </div>
           <div class="uncertainty-note">
             <strong>Incertidumbre real:</strong> Cada sorteo es independiente; tener 4 candidatos amplía cobertura, pero no garantiza el resultado.
