@@ -32,8 +32,8 @@
         "name": "Carnero"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "04:00 PM": {
         "code": null,
@@ -82,8 +82,8 @@
         "name": "Leon"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "04:00 PM": {
         "code": null,
@@ -132,8 +132,8 @@
         "name": "Cachicamo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "04:00 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Tucan"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 15:01:44"
+  "last_run_ve": "2026-12-08 15:26:52"
 }
