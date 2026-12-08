@@ -174,8 +174,8 @@
         "name": "Cangrejo"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "02:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 13:27:21"
+  "last_run_ve": "2026-12-08 13:32:03"
 }
