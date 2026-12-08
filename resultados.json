@@ -178,8 +178,8 @@
         "name": "Cabra"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "03:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 14:25:15"
+  "last_run_ve": "2026-12-08 15:01:44"
 }
