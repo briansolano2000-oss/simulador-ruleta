@@ -224,8 +224,8 @@
         "name": "Mariposa"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 13:13:53"
+  "last_run_ve": "2026-12-08 13:27:21"
 }
