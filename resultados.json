@@ -194,8 +194,8 @@
         "name": "Hipopotamo"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "07:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 18:30:19"
+  "last_run_ve": "2026-12-08 19:01:56"
 }
