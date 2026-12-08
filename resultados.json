@@ -240,8 +240,8 @@
         "name": "Oso Hormiguero"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 17:13:20"
+  "last_run_ve": "2026-12-08 17:26:38"
 }
