@@ -166,8 +166,8 @@
         "name": "Lechuza"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "90",
+        "name": "Huron"
       },
       "12:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 11:26:34"
+  "last_run_ve": "2026-12-08 11:37:49"
 }
