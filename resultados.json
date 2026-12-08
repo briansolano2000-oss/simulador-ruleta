@@ -182,8 +182,8 @@
         "name": "Burro"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 15:26:52"
+  "last_run_ve": "2026-12-08 15:38:31"
 }
