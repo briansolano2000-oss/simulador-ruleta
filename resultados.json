@@ -198,8 +198,8 @@
         "name": "Chiguire"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       }
     },
     "selva_plus": {
@@ -252,10 +252,10 @@
         "name": "Camello"
       },
       "08:15 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       }
     }
   },
-  "last_run_ve": "2026-12-07 19:23:58"
+  "last_run_ve": "2026-12-07 20:24:42"
 }
