@@ -20,12 +20,12 @@
         "name": "Ardilla"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "02:00 PM": {
         "code": null,
@@ -70,12 +70,12 @@
         "name": "Oso"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "02:00 PM": {
         "code": null,
@@ -120,12 +120,12 @@
         "name": "Oso"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "02:00 PM": {
         "code": null,
@@ -170,8 +170,8 @@
         "name": "Huron"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "63",
+        "name": "Cangrejo"
       },
       "01:30 PM": {
         "code": null,
@@ -220,8 +220,8 @@
         "name": "Calamar"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "43",
+        "name": "Mariposa"
       },
       "01:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 11:37:49"
+  "last_run_ve": "2026-12-08 13:13:53"
 }
