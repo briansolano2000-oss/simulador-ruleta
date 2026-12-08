@@ -12,12 +12,12 @@
         "name": "Cochino"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "12:00 PM": {
         "code": null,
@@ -62,12 +62,12 @@
         "name": "Carnero"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "12:00 PM": {
         "code": null,
@@ -112,12 +112,12 @@
         "name": "Carnero"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "72",
+        "name": "Gorila"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "12:00 PM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Turpial"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "39",
+        "name": "Lechuza"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Panda"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 09:51:09"
+  "last_run_ve": "2026-12-08 11:07:40"
 }
