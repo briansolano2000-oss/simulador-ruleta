@@ -28,8 +28,8 @@
         "name": "Raton"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Zorro"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Paloma"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "03:00 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Toro"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "42",
+        "name": "Tucan"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-08 13:32:03"
+  "last_run_ve": "2026-12-08 14:25:15"
 }
