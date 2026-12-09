@@ -28,8 +28,8 @@
         "name": "Alacran"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Venado"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "03:00 PM": {
         "code": null,
@@ -128,12 +128,12 @@
         "name": "Puercoespin"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "58",
+        "name": "Hormiga"
       },
       "04:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Tigre"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Escarabajo"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "24",
+        "name": "Iguana"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-09 13:59:06"
+  "last_run_ve": "2026-12-09 15:02:46"
 }
