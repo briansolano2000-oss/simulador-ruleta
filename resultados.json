@@ -198,8 +198,8 @@
         "name": "Pulpo"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       }
     },
     "selva_plus": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-09 19:30:04"
+  "last_run_ve": "2026-12-09 19:39:14"
 }
