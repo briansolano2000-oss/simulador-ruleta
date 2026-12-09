@@ -12,8 +12,8 @@
         "name": "Ardilla"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "11:00 AM": {
         "code": null,
@@ -58,12 +58,12 @@
         "name": "Cebra"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Chiguire"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-09 09:37:27"
+  "last_run_ve": "2026-12-09 10:10:07"
 }
