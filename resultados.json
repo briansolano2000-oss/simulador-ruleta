@@ -40,8 +40,8 @@
         "name": "Oso"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Lapa"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "06:00 PM": {
         "code": null,
@@ -140,8 +140,8 @@
         "name": "Bufalo"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "06:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Pantera"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "85",
+        "name": "Hamster"
       },
       "05:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Bisonte"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "82",
+        "name": "Cucaracha"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-09 16:25:57"
+  "last_run_ve": "2026-12-09 17:29:35"
 }
