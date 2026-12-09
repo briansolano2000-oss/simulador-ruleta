@@ -182,8 +182,8 @@
         "name": "Rana"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "59",
+        "name": "Pantera"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-09 15:29:32"
+  "last_run_ve": "2026-12-09 15:44:00"
 }
