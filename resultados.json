@@ -16,8 +16,8 @@
         "name": "Venado"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Alacran"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Panda"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "12:00 PM": {
         "code": null,
@@ -162,12 +162,12 @@
         "name": "Pescado"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "73",
+        "name": "Hipopotamo"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Gallo"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 10:31:57"
+  "last_run_ve": "2026-12-10 11:47:01"
 }
