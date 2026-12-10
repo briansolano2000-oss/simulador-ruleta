@@ -182,8 +182,8 @@
         "name": "Panda"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 15:26:45"
+  "last_run_ve": "2026-12-10 15:53:02"
 }
