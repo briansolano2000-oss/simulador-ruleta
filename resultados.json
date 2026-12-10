@@ -12,8 +12,8 @@
         "name": "Camello"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Jirafa"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Cachicamo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 09:49:36"
+  "last_run_ve": "2026-12-10 10:16:48"
 }
