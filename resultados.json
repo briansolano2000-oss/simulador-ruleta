@@ -190,8 +190,8 @@
         "name": "Tucan"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Tortuga"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 17:18:26"
+  "last_run_ve": "2026-12-10 17:40:59"
 }
