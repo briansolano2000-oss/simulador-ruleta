@@ -198,8 +198,8 @@
         "name": "Chiguire"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "90",
+        "name": "Huron"
       }
     },
     "selva_plus": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 19:25:25"
+  "last_run_ve": "2026-12-10 19:41:00"
 }
