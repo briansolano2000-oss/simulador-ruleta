@@ -36,12 +36,12 @@
         "name": "Tigre"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "06:00 PM": {
         "code": null,
@@ -86,12 +86,12 @@
         "name": "Cebra"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "06:00 PM": {
         "code": null,
@@ -136,12 +136,12 @@
         "name": "Cochino"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "63",
+        "name": "Cangrejo"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "06:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Toro"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "42",
+        "name": "Tucan"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Antilope"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 16:02:14"
+  "last_run_ve": "2026-12-10 17:18:26"
 }
