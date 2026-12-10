@@ -28,12 +28,12 @@
         "name": "Alacran"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       },
       "04:00 PM": {
         "code": null,
@@ -78,12 +78,12 @@
         "name": "Chivo"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "04:00 PM": {
         "code": null,
@@ -128,12 +128,12 @@
         "name": "Pato"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "04:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Erizo De Mar"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       },
       "03:30 PM": {
         "code": null,
@@ -228,12 +228,12 @@
         "name": "Lapa"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "47",
+        "name": "Pavo Real"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "78",
+        "name": "Antilope"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 14:03:24"
+  "last_run_ve": "2026-12-10 15:26:45"
 }
