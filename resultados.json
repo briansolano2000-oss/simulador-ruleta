@@ -24,8 +24,8 @@
         "name": "Caiman"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Culebra"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Guacamaya"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "57",
+        "name": "Pato"
       },
       "02:00 PM": {
         "code": null,
@@ -170,12 +170,12 @@
         "name": "Leon"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "58",
+        "name": "Hormiga"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "88",
+        "name": "Erizo De Mar"
       },
       "02:30 PM": {
         "code": null,
@@ -220,12 +220,12 @@
         "name": "Puercoespin"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 12:13:49"
+  "last_run_ve": "2026-12-10 13:37:40"
 }
