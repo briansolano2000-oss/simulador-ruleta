@@ -20,8 +20,8 @@
         "name": "Ballena"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "01:00 PM": {
         "code": null,
@@ -70,8 +70,8 @@
         "name": "Toro"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "01:00 PM": {
         "code": null,
@@ -120,8 +120,8 @@
         "name": "Raton"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "01:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 12:02:35"
+  "last_run_ve": "2026-12-10 12:13:49"
 }
