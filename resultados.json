@@ -44,12 +44,12 @@
         "name": "Toro"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       }
     },
     "lotto_activo": {
@@ -94,12 +94,12 @@
         "name": "Gallina"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       }
     },
     "guacharo_activo": {
@@ -144,12 +144,12 @@
         "name": "Toro"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       }
     },
     "el_guacharito_millonario": {
@@ -194,8 +194,8 @@
         "name": "Mono"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "07:30 PM": {
         "code": null,
@@ -244,12 +244,12 @@
         "name": "Cebra"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "80",
+        "name": "Murcielago"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "51",
+        "name": "Pelicano"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-10 17:53:01"
+  "last_run_ve": "2026-12-10 19:25:25"
 }
