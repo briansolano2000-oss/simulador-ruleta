@@ -44,12 +44,12 @@
         "name": "Culebra"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       }
     },
     "lotto_activo": {
@@ -94,12 +94,12 @@
         "name": "Raton"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       }
     },
     "guacharo_activo": {
@@ -144,12 +144,12 @@
         "name": "Bisonte"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       }
     },
     "el_guacharito_millonario": {
@@ -194,8 +194,8 @@
         "name": "Lapa"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "82",
+        "name": "Cucaracha"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Camello"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "83",
+        "name": "Buho"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 17:39:48"
+  "last_run_ve": "2026-12-11 19:11:48"
 }
