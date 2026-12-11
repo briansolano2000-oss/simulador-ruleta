@@ -36,12 +36,12 @@
         "name": "Ballena"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "06:00 PM": {
         "code": null,
@@ -86,12 +86,12 @@
         "name": "Carnero"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "06:00 PM": {
         "code": null,
@@ -136,12 +136,12 @@
         "name": "Iguana"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "70",
+        "name": "Bisonte"
       },
       "06:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Cabra"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Rinoceronte"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 15:59:36"
+  "last_run_ve": "2026-12-11 17:11:48"
 }
