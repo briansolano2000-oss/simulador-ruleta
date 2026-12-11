@@ -182,8 +182,8 @@
         "name": "Puercoespin"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 15:23:06"
+  "last_run_ve": "2026-12-11 15:50:03"
 }
