@@ -62,8 +62,8 @@
         "name": "Mono"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Toro"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "11:00 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Hamster"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "50",
+        "name": "Canario"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 10:04:21"
+  "last_run_ve": "2026-12-11 10:20:30"
 }
