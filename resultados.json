@@ -20,12 +20,12 @@
         "name": "Iguana"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "02:00 PM": {
         "code": null,
@@ -70,12 +70,12 @@
         "name": "Gato"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "02:00 PM": {
         "code": null,
@@ -120,12 +120,12 @@
         "name": "Arana"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "02:00 PM": {
         "code": null,
@@ -170,8 +170,8 @@
         "name": "Zorro"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "72",
+        "name": "Gorila"
       },
       "01:30 PM": {
         "code": null,
@@ -220,12 +220,12 @@
         "name": "Venado"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "82",
+        "name": "Cucaracha"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 12:02:41"
+  "last_run_ve": "2026-12-11 13:32:51"
 }
