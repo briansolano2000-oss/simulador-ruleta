@@ -12,8 +12,8 @@
         "name": "Zorro"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 09:38:30"
+  "last_run_ve": "2026-12-11 10:04:21"
 }
