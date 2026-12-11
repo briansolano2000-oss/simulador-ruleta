@@ -28,12 +28,12 @@
         "name": "Culebra"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "04:00 PM": {
         "code": null,
@@ -78,12 +78,12 @@
         "name": "Jirafa"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "04:00 PM": {
         "code": null,
@@ -128,12 +128,12 @@
         "name": "Raton"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "73",
+        "name": "Hipopotamo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "24",
+        "name": "Iguana"
       },
       "04:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Cuervo"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "03:30 PM": {
         "code": null,
@@ -228,12 +228,12 @@
         "name": "Tortuga"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "76",
+        "name": "Rinoceronte"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 13:59:54"
+  "last_run_ve": "2026-12-11 15:23:06"
 }
