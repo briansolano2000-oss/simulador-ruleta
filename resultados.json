@@ -190,8 +190,8 @@
         "name": "Jirafa"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "06:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-11 17:29:27"
+  "last_run_ve": "2026-12-11 17:39:48"
 }
