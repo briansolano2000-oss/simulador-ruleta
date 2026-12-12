@@ -28,8 +28,8 @@
         "name": "Burro"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Tigre"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Cangrejo"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "03:00 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Guacamaya"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "56",
+        "name": "Tiburon"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 13:34:38"
+  "last_run_ve": "2026-12-12 14:29:01"
 }
