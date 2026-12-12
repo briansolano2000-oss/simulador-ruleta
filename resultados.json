@@ -20,12 +20,12 @@
         "name": "Lapa"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "02:00 PM": {
         "code": null,
@@ -70,12 +70,12 @@
         "name": "Ardilla"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       },
       "02:00 PM": {
         "code": null,
@@ -120,12 +120,12 @@
         "name": "Turpial"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "63",
+        "name": "Cangrejo"
       },
       "02:00 PM": {
         "code": null,
@@ -170,8 +170,8 @@
         "name": "Rinoceronte"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "68",
+        "name": "Jaguar"
       },
       "01:30 PM": {
         "code": null,
@@ -220,8 +220,8 @@
         "name": "Garza"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "01:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 11:38:37"
+  "last_run_ve": "2026-12-12 13:11:06"
 }
