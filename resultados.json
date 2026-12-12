@@ -44,8 +44,8 @@
         "name": "Iguana"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Camello"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Gavilan"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "72",
+        "name": "Gorila"
       },
       "07:00 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Calamar"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "57",
+        "name": "Pato"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 17:42:31"
+  "last_run_ve": "2026-12-12 18:21:02"
 }
