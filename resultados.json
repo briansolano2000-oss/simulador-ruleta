@@ -166,8 +166,8 @@
         "name": "Chiguire"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "76",
+        "name": "Rinoceronte"
       },
       "12:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 11:27:58"
+  "last_run_ve": "2026-12-12 11:38:37"
 }
