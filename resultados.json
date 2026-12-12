@@ -12,12 +12,12 @@
         "name": "Perico"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "12:00 PM": {
         "code": null,
@@ -62,12 +62,12 @@
         "name": "Carnero"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "12:00 PM": {
         "code": null,
@@ -112,12 +112,12 @@
         "name": "Leon"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "12",
+        "name": "Caballo"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "12:00 PM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Huron"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Grillo"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 09:55:26"
+  "last_run_ve": "2026-12-12 11:06:10"
 }
