@@ -36,8 +36,8 @@
         "name": "Vaca"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Culebra"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "05:00 PM": {
         "code": null,
@@ -136,8 +136,8 @@
         "name": "Guacamaya"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "53",
+        "name": "Caracol"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Pereza"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Pelicano"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 15:51:46"
+  "last_run_ve": "2026-12-12 17:04:51"
 }
