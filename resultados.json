@@ -48,8 +48,8 @@
         "name": "Zorro"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Cochino"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Gorila"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       }
     },
     "el_guacharito_millonario": {
@@ -194,8 +194,8 @@
         "name": "Panda"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "07:30 PM": {
         "code": null,
@@ -248,8 +248,8 @@
         "name": "Pato"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "81",
+        "name": "Cuervo"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-12 18:21:02"
+  "last_run_ve": "2026-12-12 19:21:11"
 }
