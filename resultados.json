@@ -166,8 +166,8 @@
         "name": "Cucaracha"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Puercoespin"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 11:09:33"
+  "last_run_ve": "2026-12-13 11:32:26"
 }
