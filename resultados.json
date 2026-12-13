@@ -48,8 +48,8 @@
         "name": "Cochino"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Gallo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Oso Hormiguero"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       }
     },
     "el_guacharito_millonario": {
@@ -194,8 +194,8 @@
         "name": "Arana"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "86",
+        "name": "Buey"
       },
       "07:30 PM": {
         "code": null,
@@ -244,12 +244,12 @@
         "name": "Jirafa"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "85",
+        "name": "Hamster"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 18:09:21"
+  "last_run_ve": "2026-12-13 19:22:40"
 }
