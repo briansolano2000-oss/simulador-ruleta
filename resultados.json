@@ -182,8 +182,8 @@
         "name": "Garza"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "04:30 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Carnero"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "59",
+        "name": "Pantera"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 15:12:12"
+  "last_run_ve": "2026-12-13 15:38:09"
 }
