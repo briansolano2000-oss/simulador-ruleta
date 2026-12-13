@@ -40,8 +40,8 @@
         "name": "Mono"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Gallo"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "06:00 PM": {
         "code": null,
@@ -140,8 +140,8 @@
         "name": "Gato"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "53",
+        "name": "Caracol"
       },
       "06:00 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Culebra"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 16:59:06"
+  "last_run_ve": "2026-12-13 17:24:08"
 }
