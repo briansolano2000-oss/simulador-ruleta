@@ -28,8 +28,8 @@
         "name": "Vaca"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Tigre"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Carnero"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "03:00 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Pavo"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 13:34:37"
+  "last_run_ve": "2026-12-13 14:30:33"
 }
