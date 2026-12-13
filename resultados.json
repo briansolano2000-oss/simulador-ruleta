@@ -44,8 +44,8 @@
         "name": "Lapa"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Culebra"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Caracol"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "55",
+        "name": "Oso Hormiguero"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 17:36:11"
+  "last_run_ve": "2026-12-13 18:09:21"
 }
