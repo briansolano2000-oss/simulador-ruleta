@@ -32,8 +32,8 @@
         "name": "Oso"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "04:00 PM": {
         "code": null,
@@ -82,8 +82,8 @@
         "name": "Chivo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "04:00 PM": {
         "code": null,
@@ -132,8 +132,8 @@
         "name": "Oso"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "04:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Erizo De Mar"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "03:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 14:30:33"
+  "last_run_ve": "2026-12-13 15:12:12"
 }
