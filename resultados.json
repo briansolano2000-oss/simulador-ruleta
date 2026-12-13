@@ -12,12 +12,12 @@
         "name": "Delfin"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "24",
+        "name": "Iguana"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "12:00 PM": {
         "code": null,
@@ -62,12 +62,12 @@
         "name": "Caiman"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       },
       "12:00 PM": {
         "code": null,
@@ -112,12 +112,12 @@
         "name": "Oso Hormiguero"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "12:00 PM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Guacamaya"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "82",
+        "name": "Cucaracha"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Puma"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 09:58:20"
+  "last_run_ve": "2026-12-13 11:09:33"
 }
