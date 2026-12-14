@@ -198,8 +198,8 @@
         "name": "Buey"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       }
     },
     "selva_plus": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-13 19:29:37"
+  "last_run_ve": "2026-12-13 20:00:42"
 }
