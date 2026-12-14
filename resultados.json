@@ -24,8 +24,8 @@
         "name": "Vaca"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Elefante"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Conejo"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "47",
+        "name": "Pavo Real"
       },
       "02:00 PM": {
         "code": null,
@@ -170,12 +170,12 @@
         "name": "Avestruz"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "51",
+        "name": "Pelicano"
       },
       "02:30 PM": {
         "code": null,
@@ -220,12 +220,12 @@
         "name": "Tigre"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-14 12:17:14"
+  "last_run_ve": "2026-12-14 13:40:40"
 }
