@@ -36,12 +36,12 @@
         "name": "Pescado"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "06:00 PM": {
         "code": null,
@@ -86,12 +86,12 @@
         "name": "Toro"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "06:00 PM": {
         "code": null,
@@ -136,12 +136,12 @@
         "name": "Delfin"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "39",
+        "name": "Lechuza"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "06:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Oso Hormiguero"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Turpial"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "42",
+        "name": "Tucan"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-14 15:56:04"
+  "last_run_ve": "2026-12-14 17:16:43"
 }
