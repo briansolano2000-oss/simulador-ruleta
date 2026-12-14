@@ -12,8 +12,8 @@
         "name": "Mono"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Aguila"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Gallo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "11:00 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Ardilla"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "86",
+        "name": "Buey"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-14 09:56:09"
+  "last_run_ve": "2026-12-14 10:19:42"
 }
