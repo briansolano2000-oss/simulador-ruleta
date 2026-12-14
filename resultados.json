@@ -198,8 +198,8 @@
         "name": "Pescado"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       }
     },
     "selva_plus": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-14 19:26:23"
+  "last_run_ve": "2026-12-14 19:40:22"
 }
