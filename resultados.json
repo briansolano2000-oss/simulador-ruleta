@@ -20,8 +20,8 @@
         "name": "Culebra"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "01:00 PM": {
         "code": null,
@@ -70,8 +70,8 @@
         "name": "Pavo"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "01:00 PM": {
         "code": null,
@@ -120,8 +120,8 @@
         "name": "Iguana"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "69",
+        "name": "Conejo"
       },
       "01:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-14 11:56:48"
+  "last_run_ve": "2026-12-14 12:09:12"
 }
