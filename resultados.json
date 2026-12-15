@@ -190,8 +190,8 @@
         "name": "Puercoespin"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "83",
+        "name": "Buho"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Venado"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 17:13:30"
+  "last_run_ve": "2026-12-15 17:33:26"
 }
