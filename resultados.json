@@ -12,8 +12,8 @@
         "name": "Chivo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Burro"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Jirafa"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 09:40:56"
+  "last_run_ve": "2026-12-15 10:07:09"
 }
