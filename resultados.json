@@ -28,12 +28,12 @@
         "name": "Mono"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "24",
+        "name": "Iguana"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "04:00 PM": {
         "code": null,
@@ -78,12 +78,12 @@
         "name": "Jirafa"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "04:00 PM": {
         "code": null,
@@ -128,12 +128,12 @@
         "name": "Puercoespin"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "72",
+        "name": "Gorila"
       },
       "04:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Avestruz"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "65",
+        "name": "Arana"
       },
       "03:30 PM": {
         "code": null,
@@ -228,12 +228,12 @@
         "name": "Caracol"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "58",
+        "name": "Hormiga"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "99",
+        "name": "Halcon"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 13:58:02"
+  "last_run_ve": "2026-12-15 15:27:24"
 }
