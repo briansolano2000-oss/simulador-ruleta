@@ -20,8 +20,8 @@
         "name": "Tigre"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "01:00 PM": {
         "code": null,
@@ -70,8 +70,8 @@
         "name": "Raton"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "01:00 PM": {
         "code": null,
@@ -120,8 +120,8 @@
         "name": "Pulpo"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "01:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 11:56:10"
+  "last_run_ve": "2026-12-15 12:09:08"
 }
