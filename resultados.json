@@ -212,8 +212,8 @@
         "name": "Mono"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 10:07:09"
+  "last_run_ve": "2026-12-15 10:26:01"
 }
