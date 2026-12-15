@@ -174,8 +174,8 @@
         "name": "Camaleon"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "67",
+        "name": "Avestruz"
       },
       "02:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 13:30:18"
+  "last_run_ve": "2026-12-15 13:47:56"
 }
