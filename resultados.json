@@ -36,12 +36,12 @@
         "name": "Camello"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "06:00 PM": {
         "code": null,
@@ -86,12 +86,12 @@
         "name": "Gallo"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "24",
+        "name": "Iguana"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "06:00 PM": {
         "code": null,
@@ -136,12 +136,12 @@
         "name": "Gorila"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "68",
+        "name": "Jaguar"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "06:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Elefante"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Halcon"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-15 15:57:59"
+  "last_run_ve": "2026-12-15 17:13:30"
 }
