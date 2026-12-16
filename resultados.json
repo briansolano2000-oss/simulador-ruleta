@@ -170,8 +170,8 @@
         "name": "Turpial"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "68",
+        "name": "Jaguar"
       },
       "01:30 PM": {
         "code": null,
@@ -220,8 +220,8 @@
         "name": "Pinguino"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "49",
+        "name": "Pereza"
       },
       "01:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 12:12:23"
+  "last_run_ve": "2026-12-16 12:42:11"
 }
