@@ -190,8 +190,8 @@
         "name": "Chiguire"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "42",
+        "name": "Tucan"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Puercoespin"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "80",
+        "name": "Murcielago"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 17:15:29"
+  "last_run_ve": "2026-12-16 17:40:33"
 }
