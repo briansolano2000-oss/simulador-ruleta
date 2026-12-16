@@ -82,8 +82,8 @@
         "name": "Pavo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "04:00 PM": {
         "code": null,
@@ -132,8 +132,8 @@
         "name": "Ciempies"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "04:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 14:46:22"
+  "last_run_ve": "2026-12-16 15:04:40"
 }
