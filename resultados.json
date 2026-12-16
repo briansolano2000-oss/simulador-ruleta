@@ -20,8 +20,8 @@
         "name": "Ardilla"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "01:00 PM": {
         "code": null,
@@ -70,8 +70,8 @@
         "name": "Vaca"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "01:00 PM": {
         "code": null,
@@ -120,8 +120,8 @@
         "name": "Gavilan"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "01:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 11:57:47"
+  "last_run_ve": "2026-12-16 12:12:23"
 }
