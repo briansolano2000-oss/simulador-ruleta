@@ -48,8 +48,8 @@
         "name": "Gallo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Vaca"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       }
     },
     "guacharo_activo": {
@@ -198,8 +198,8 @@
         "name": "Puma"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Gallo"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 19:04:02"
+  "last_run_ve": "2026-12-16 19:35:56"
 }
