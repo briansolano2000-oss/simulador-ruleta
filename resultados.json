@@ -158,8 +158,8 @@
         "name": "Carnero"
       },
       "09:30 AM": {
-        "code": null,
-        "name": null
+        "code": "97",
+        "name": "Loro"
       },
       "10:30 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 09:33:11"
+  "last_run_ve": "2026-12-16 09:57:23"
 }
