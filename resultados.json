@@ -166,8 +166,8 @@
         "name": "Ardilla"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Pavo"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "77",
+        "name": "Pinguino"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 11:18:22"
+  "last_run_ve": "2026-12-16 11:42:39"
 }
