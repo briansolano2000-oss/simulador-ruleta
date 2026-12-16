@@ -16,8 +16,8 @@
         "name": "Perico"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Camello"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Puercoespin"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "12:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 10:52:41"
+  "last_run_ve": "2026-12-16 11:07:25"
 }
