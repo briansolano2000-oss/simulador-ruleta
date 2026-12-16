@@ -178,8 +178,8 @@
         "name": "Pavo Real"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "76",
+        "name": "Rinoceronte"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Erizo De Mar"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "67",
+        "name": "Avestruz"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 14:06:46"
+  "last_run_ve": "2026-12-16 14:46:22"
 }
