@@ -36,8 +36,8 @@
         "name": "Vaca"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Grillo"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Mariposa"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 16:04:18"
+  "last_run_ve": "2026-12-16 16:43:34"
 }
