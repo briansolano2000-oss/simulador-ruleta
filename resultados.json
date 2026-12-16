@@ -182,8 +182,8 @@
         "name": "Rinoceronte"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "54",
+        "name": "Grillo"
       },
       "04:30 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Avestruz"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "43",
+        "name": "Mariposa"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 15:16:14"
+  "last_run_ve": "2026-12-16 15:40:59"
 }
