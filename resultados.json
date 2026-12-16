@@ -44,8 +44,8 @@
         "name": "Zebra"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Gato"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Rana"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 17:56:58"
+  "last_run_ve": "2026-12-16 18:12:51"
 }
