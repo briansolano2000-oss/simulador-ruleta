@@ -32,8 +32,8 @@
         "name": "Elefante"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "04:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 15:04:40"
+  "last_run_ve": "2026-12-16 15:16:14"
 }
