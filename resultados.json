@@ -162,8 +162,8 @@
         "name": "Loro"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "11:30 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 10:25:55"
+  "last_run_ve": "2026-12-16 10:52:41"
 }
