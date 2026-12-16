@@ -194,8 +194,8 @@
         "name": "Tucan"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "46",
+        "name": "Puma"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Murcielago"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 18:12:51"
+  "last_run_ve": "2026-12-16 18:37:55"
 }
