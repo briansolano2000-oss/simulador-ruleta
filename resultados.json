@@ -12,8 +12,8 @@
         "name": "Culebra"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Leon"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Lapa"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "11:00 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Guacamaya"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-16 09:57:23"
+  "last_run_ve": "2026-12-16 10:25:55"
 }
