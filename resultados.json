@@ -48,8 +48,8 @@
         "name": "Elefante"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Cebra"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Conejo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       }
     },
     "el_guacharito_millonario": {
@@ -198,8 +198,8 @@
         "name": "Huron"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Alacran"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "78",
+        "name": "Antilope"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 19:02:01"
+  "last_run_ve": "2026-12-17 19:34:30"
 }
