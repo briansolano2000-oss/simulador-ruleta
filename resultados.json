@@ -24,8 +24,8 @@
         "name": "Raton"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Tigre"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Hipopotamo"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 13:00:21"
+  "last_run_ve": "2026-12-17 13:14:18"
 }
