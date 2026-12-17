@@ -44,8 +44,8 @@
         "name": "Delfin"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "07:00 PM": {
         "code": null,
@@ -194,8 +194,8 @@
         "name": "Rana"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "90",
+        "name": "Huron"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Hamster"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 18:07:48"
+  "last_run_ve": "2026-12-17 18:37:25"
 }
