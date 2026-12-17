@@ -182,8 +182,8 @@
         "name": "Tucan"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "82",
+        "name": "Cucaracha"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 15:21:04"
+  "last_run_ve": "2026-12-17 15:42:00"
 }
