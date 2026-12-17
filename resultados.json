@@ -28,8 +28,8 @@
         "name": "Ardilla"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Elefante"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Toro"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "55",
+        "name": "Oso Hormiguero"
       },
       "03:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 13:53:22"
+  "last_run_ve": "2026-12-17 14:06:51"
 }
