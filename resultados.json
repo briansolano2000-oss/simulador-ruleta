@@ -86,8 +86,8 @@
         "name": "Rana"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "12",
+        "name": "Caballo"
       },
       "05:00 PM": {
         "code": null,
@@ -136,8 +136,8 @@
         "name": "Garza"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "46",
+        "name": "Puma"
       },
       "05:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 15:54:02"
+  "last_run_ve": "2026-12-17 16:05:07"
 }
