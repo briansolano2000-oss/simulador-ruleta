@@ -190,8 +190,8 @@
         "name": "Panda"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Delfin"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "85",
+        "name": "Hamster"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 17:13:35"
+  "last_run_ve": "2026-12-17 17:40:07"
 }
