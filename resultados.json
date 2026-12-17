@@ -174,8 +174,8 @@
         "name": "Gaviota"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "02:30 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Huron"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "41",
+        "name": "Canguro"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 13:14:18"
+  "last_run_ve": "2026-12-17 13:37:16"
 }
