@@ -178,8 +178,8 @@
         "name": "Perico"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "42",
+        "name": "Tucan"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Canguro"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 14:06:51"
+  "last_run_ve": "2026-12-17 14:45:05"
 }
