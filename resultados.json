@@ -16,8 +16,8 @@
         "name": "Vaca"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "09",
+        "name": "Aguila"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Gallina"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "12:00 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Bufalo"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 11:03:22"
+  "last_run_ve": "2026-12-17 11:18:44"
 }
