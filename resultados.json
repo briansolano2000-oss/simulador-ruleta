@@ -12,8 +12,8 @@
         "name": "Culebra"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Ballena"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Zorro"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "68",
+        "name": "Jaguar"
       },
       "11:00 AM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Morrocoy"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Turpial"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 09:57:52"
+  "last_run_ve": "2026-12-17 10:50:08"
 }
