@@ -94,8 +94,8 @@
         "name": "Zamuro"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Gorila"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "69",
+        "name": "Conejo"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 17:54:41"
+  "last_run_ve": "2026-12-17 18:07:48"
 }
