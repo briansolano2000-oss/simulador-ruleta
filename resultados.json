@@ -40,8 +40,8 @@
         "name": "Cochino"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Caballo"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "06:00 PM": {
         "code": null,
@@ -140,8 +140,8 @@
         "name": "Puma"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "72",
+        "name": "Gorila"
       },
       "06:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-17 16:57:27"
+  "last_run_ve": "2026-12-17 17:13:35"
 }
