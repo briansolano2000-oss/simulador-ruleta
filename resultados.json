@@ -170,8 +170,8 @@
         "name": "Jaguar"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "79",
+        "name": "Calamar"
       },
       "01:30 PM": {
         "code": null,
@@ -220,8 +220,8 @@
         "name": "Zorro"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "97",
+        "name": "Loro"
       },
       "01:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 12:12:20"
+  "last_run_ve": "2026-12-18 12:39:34"
 }
