@@ -24,8 +24,8 @@
         "name": "Ardilla"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Paloma"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Lapa"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 12:55:13"
+  "last_run_ve": "2026-12-18 13:10:50"
 }
