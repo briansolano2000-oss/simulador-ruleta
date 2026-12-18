@@ -162,8 +162,8 @@
         "name": "Canguro"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "11:30 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 10:22:10"
+  "last_run_ve": "2026-12-18 10:48:53"
 }
