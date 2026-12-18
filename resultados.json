@@ -194,8 +194,8 @@
         "name": "Gallo"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Elefante"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 18:06:25"
+  "last_run_ve": "2026-12-18 18:36:13"
 }
