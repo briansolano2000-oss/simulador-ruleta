@@ -186,8 +186,8 @@
         "name": "Pulpo"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "83",
+        "name": "Buho"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Ciempies"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 16:11:05"
+  "last_run_ve": "2026-12-18 16:55:25"
 }
