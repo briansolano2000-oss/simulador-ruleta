@@ -174,8 +174,8 @@
         "name": "Calamar"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "02:30 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Loro"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 13:10:50"
+  "last_run_ve": "2026-12-18 13:37:58"
 }
