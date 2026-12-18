@@ -48,8 +48,8 @@
         "name": "Gallo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Rana"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       }
     },
     "guacharo_activo": {
@@ -248,8 +248,8 @@
         "name": "Avispa"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "90",
+        "name": "Huron"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-18 19:03:36"
+  "last_run_ve": "2026-12-18 19:30:59"
 }
