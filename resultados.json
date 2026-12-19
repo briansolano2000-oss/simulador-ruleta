@@ -36,8 +36,8 @@
         "name": "Zebra"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Gallina"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "05:00 PM": {
         "code": null,
@@ -136,8 +136,8 @@
         "name": "Lobo"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Guacamaya"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "97",
+        "name": "Loro"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Grillo"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "77",
+        "name": "Pinguino"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 16:00:13"
+  "last_run_ve": "2026-12-19 16:36:44"
 }
