@@ -182,8 +182,8 @@
         "name": "Toro"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "04:30 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Cangrejo"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "54",
+        "name": "Grillo"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 15:14:36"
+  "last_run_ve": "2026-12-19 15:36:37"
 }
