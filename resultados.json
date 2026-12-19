@@ -16,8 +16,8 @@
         "name": "Perro"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Jirafa"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Chiguire"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "58",
+        "name": "Hormiga"
       },
       "12:00 PM": {
         "code": null,
@@ -166,8 +166,8 @@
         "name": "Calamar"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "95",
+        "name": "Escarabajo"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Antilope"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 11:01:35"
+  "last_run_ve": "2026-12-19 11:35:50"
 }
