@@ -40,8 +40,8 @@
         "name": "Perico"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Raton"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "06:00 PM": {
         "code": null,
@@ -140,8 +140,8 @@
         "name": "Avispa"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "06:00 PM": {
         "code": null,
@@ -190,8 +190,8 @@
         "name": "Loro"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Pinguino"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 17:00:40"
+  "last_run_ve": "2026-12-19 17:31:29"
 }
