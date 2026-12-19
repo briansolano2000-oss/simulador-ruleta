@@ -8,8 +8,8 @@
         "name": "Leon"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Vaca"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Canario"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "10:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 08:46:10"
+  "last_run_ve": "2026-12-19 09:08:26"
 }
