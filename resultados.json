@@ -24,8 +24,8 @@
         "name": "Leon"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Ballena"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "02:00 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Jaguar"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 13:05:42"
+  "last_run_ve": "2026-12-19 13:30:49"
 }
