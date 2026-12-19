@@ -12,8 +12,8 @@
         "name": "Carnero"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       },
       "11:00 AM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Tigre"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "79",
+        "name": "Calamar"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Delfin"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "78",
+        "name": "Antilope"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-19 10:04:47"
+  "last_run_ve": "2026-12-19 10:35:34"
 }
