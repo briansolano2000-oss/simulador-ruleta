@@ -178,8 +178,8 @@
         "name": "Garza"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Puercoespin"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 14:13:25"
+  "last_run_ve": "2026-12-20 14:47:40"
 }
