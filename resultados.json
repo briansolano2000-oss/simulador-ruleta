@@ -182,8 +182,8 @@
         "name": "Carnero"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 15:18:50"
+  "last_run_ve": "2026-12-20 15:40:08"
 }
