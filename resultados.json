@@ -128,8 +128,8 @@
         "name": "Rana"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "03:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 13:52:02"
+  "last_run_ve": "2026-12-20 14:03:04"
 }
