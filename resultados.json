@@ -190,8 +190,8 @@
         "name": "Elefante"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "06:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 17:22:19"
+  "last_run_ve": "2026-12-20 17:48:53"
 }
