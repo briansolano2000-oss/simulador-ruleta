@@ -24,8 +24,8 @@
         "name": "Alacran"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Aguila"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Gavilan"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "02:00 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Arana"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "48",
+        "name": "Puercoespin"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 12:57:18"
+  "last_run_ve": "2026-12-20 13:19:50"
 }
