@@ -44,8 +44,8 @@
         "name": "Delfin"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Gallo"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 18:01:21"
+  "last_run_ve": "2026-12-20 18:17:28"
 }
