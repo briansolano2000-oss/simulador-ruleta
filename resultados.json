@@ -194,8 +194,8 @@
         "name": "Oso"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "54",
+        "name": "Grillo"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Cuervo"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "99",
+        "name": "Halcon"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 18:17:28"
+  "last_run_ve": "2026-12-20 18:46:21"
 }
