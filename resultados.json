@@ -144,8 +144,8 @@
         "name": "Gato"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 17:48:53"
+  "last_run_ve": "2026-12-20 18:01:21"
 }
