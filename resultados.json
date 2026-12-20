@@ -166,8 +166,8 @@
         "name": "Buho"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "76",
+        "name": "Rinoceronte"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Garza"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 11:14:36"
+  "last_run_ve": "2026-12-20 11:39:09"
 }
