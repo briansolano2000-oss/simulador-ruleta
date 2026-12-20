@@ -48,8 +48,8 @@
         "name": "Camello"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Elefante"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Cachicamo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 19:00:08"
+  "last_run_ve": "2026-12-20 19:15:15"
 }
