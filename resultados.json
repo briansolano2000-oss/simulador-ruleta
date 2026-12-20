@@ -36,8 +36,8 @@
         "name": "Jirafa"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Oso"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Avispa"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Zamuro"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 16:03:14"
+  "last_run_ve": "2026-12-20 16:56:10"
 }
