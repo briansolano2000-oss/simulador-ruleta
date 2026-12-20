@@ -232,8 +232,8 @@
         "name": "Gallina"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 15:06:11"
+  "last_run_ve": "2026-12-20 15:18:50"
 }
