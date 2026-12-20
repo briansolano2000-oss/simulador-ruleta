@@ -198,8 +198,8 @@
         "name": "Grillo"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "90",
+        "name": "Huron"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Halcon"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "76",
+        "name": "Rinoceronte"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-20 19:15:15"
+  "last_run_ve": "2026-12-20 19:41:51"
 }
