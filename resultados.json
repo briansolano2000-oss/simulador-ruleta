@@ -186,8 +186,8 @@
         "name": "Caballo"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Bufalo"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "65",
+        "name": "Arana"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 16:12:24"
+  "last_run_ve": "2026-12-21 16:42:47"
 }
