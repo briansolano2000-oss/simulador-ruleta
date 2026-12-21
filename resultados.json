@@ -174,8 +174,8 @@
         "name": "Gaviota"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "39",
+        "name": "Lechuza"
       },
       "02:30 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Perro"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 13:17:04"
+  "last_run_ve": "2026-12-21 13:43:16"
 }
