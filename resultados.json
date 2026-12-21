@@ -44,8 +44,8 @@
         "name": "Oso"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Chivo"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Ardilla"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 17:56:56"
+  "last_run_ve": "2026-12-21 18:15:15"
 }
