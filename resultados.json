@@ -16,8 +16,8 @@
         "name": "Elefante"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Oso"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Zamuro"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "12:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 10:55:21"
+  "last_run_ve": "2026-12-21 11:09:55"
 }
