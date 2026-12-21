@@ -12,8 +12,8 @@
         "name": "Tigre"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Vaca"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Rana"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "11:00 AM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Hamster"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Iguana"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "97",
+        "name": "Loro"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 10:01:56"
+  "last_run_ve": "2026-12-21 10:55:21"
 }
