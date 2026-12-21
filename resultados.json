@@ -232,8 +232,8 @@
         "name": "Hormiga"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 15:11:20"
+  "last_run_ve": "2026-12-21 15:23:55"
 }
