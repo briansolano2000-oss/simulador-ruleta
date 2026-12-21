@@ -166,8 +166,8 @@
         "name": "Paloma"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "12:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 11:21:10"
+  "last_run_ve": "2026-12-21 11:50:55"
 }
