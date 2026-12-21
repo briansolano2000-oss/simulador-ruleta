@@ -48,8 +48,8 @@
         "name": "Ciempies"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Perico"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Jirafa"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "73",
+        "name": "Hipopotamo"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 18:56:11"
+  "last_run_ve": "2026-12-21 19:11:28"
 }
