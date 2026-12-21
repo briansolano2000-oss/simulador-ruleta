@@ -190,8 +190,8 @@
         "name": "Cachicamo"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Arana"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 17:15:38"
+  "last_run_ve": "2026-12-21 17:42:20"
 }
