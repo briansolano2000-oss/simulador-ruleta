@@ -216,8 +216,8 @@
         "name": "Loro"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "12",
+        "name": "Caballo"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 11:09:55"
+  "last_run_ve": "2026-12-21 11:21:10"
 }
