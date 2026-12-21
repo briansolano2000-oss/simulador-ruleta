@@ -28,8 +28,8 @@
         "name": "Burro"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Elefante"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Carnero"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "03:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 13:58:08"
+  "last_run_ve": "2026-12-21 14:11:41"
 }
