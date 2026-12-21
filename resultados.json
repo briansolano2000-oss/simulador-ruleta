@@ -198,8 +198,8 @@
         "name": "Puma"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Rana"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-21 19:11:28"
+  "last_run_ve": "2026-12-21 19:37:52"
 }
