@@ -8,8 +8,8 @@
         "name": "Gallina"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Ardilla"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Tucan"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "10:00 AM": {
         "code": null,
@@ -208,8 +208,8 @@
         "name": "Conejo"
       },
       "09:15 AM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "10:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 08:56:29"
+  "last_run_ve": "2026-12-22 09:25:20"
 }
