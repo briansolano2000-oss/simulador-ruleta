@@ -36,8 +36,8 @@
         "name": "Leon"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Lapa"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "05:00 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Paloma"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "59",
+        "name": "Pantera"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 16:03:52"
+  "last_run_ve": "2026-12-22 16:17:28"
 }
