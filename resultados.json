@@ -12,8 +12,8 @@
         "name": "Gato"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Elefante"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Guacamaya"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "11:00 AM": {
         "code": null,
@@ -162,8 +162,8 @@
         "name": "Erizo De Mar"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "41",
+        "name": "Canguro"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Caiman"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "49",
+        "name": "Pereza"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 10:02:09"
+  "last_run_ve": "2026-12-22 10:54:45"
 }
