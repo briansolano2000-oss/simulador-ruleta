@@ -182,8 +182,8 @@
         "name": "Caballito De Mar"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "97",
+        "name": "Loro"
       },
       "04:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 15:28:07"
+  "last_run_ve": "2026-12-22 15:51:57"
 }
