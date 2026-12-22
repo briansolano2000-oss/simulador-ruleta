@@ -194,8 +194,8 @@
         "name": "Garza"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "58",
+        "name": "Hormiga"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Lobo"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "50",
+        "name": "Canario"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 18:12:06"
+  "last_run_ve": "2026-12-22 18:41:16"
 }
