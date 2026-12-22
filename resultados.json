@@ -198,8 +198,8 @@
         "name": "Hormiga"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Canario"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "60",
+        "name": "Camaleon"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 19:07:52"
+  "last_run_ve": "2026-12-22 19:38:13"
 }
