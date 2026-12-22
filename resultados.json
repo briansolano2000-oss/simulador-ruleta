@@ -166,8 +166,8 @@
         "name": "Canguro"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "77",
+        "name": "Pinguino"
       },
       "12:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 11:21:11"
+  "last_run_ve": "2026-12-22 11:50:10"
 }
