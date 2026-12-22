@@ -170,8 +170,8 @@
         "name": "Pinguino"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "73",
+        "name": "Hipopotamo"
       },
       "01:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 12:24:09"
+  "last_run_ve": "2026-12-22 12:51:08"
 }
