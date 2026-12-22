@@ -24,8 +24,8 @@
         "name": "Ballena"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Vaca"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Pulpo"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 12:51:08"
+  "last_run_ve": "2026-12-22 13:08:03"
 }
