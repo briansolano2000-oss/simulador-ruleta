@@ -178,8 +178,8 @@
         "name": "Gavilan"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "96",
+        "name": "Caballito De Mar"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Buey"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 14:13:53"
+  "last_run_ve": "2026-12-22 14:52:19"
 }
