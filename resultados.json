@@ -16,8 +16,8 @@
         "name": "Oso"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "12",
+        "name": "Caballo"
       },
       "12:00 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Pereza"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "56",
+        "name": "Tiburon"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-22 11:08:05"
+  "last_run_ve": "2026-12-22 11:21:11"
 }
