@@ -198,8 +198,8 @@
         "name": "Oso"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Gavilan"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "82",
+        "name": "Cucaracha"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 19:14:20"
+  "last_run_ve": "2026-12-23 19:39:46"
 }
