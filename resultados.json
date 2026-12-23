@@ -186,8 +186,8 @@
         "name": "Paujil"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "56",
+        "name": "Tiburon"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Ballena"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "49",
+        "name": "Pereza"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 16:12:05"
+  "last_run_ve": "2026-12-23 16:42:24"
 }
