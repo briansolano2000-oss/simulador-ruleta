@@ -170,8 +170,8 @@
         "name": "Zorro"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "57",
+        "name": "Pato"
       },
       "01:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 12:22:58"
+  "last_run_ve": "2026-12-23 12:50:33"
 }
