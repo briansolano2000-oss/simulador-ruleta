@@ -48,8 +48,8 @@
         "name": "Tigre"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Delfin"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "08",
+        "name": "Raton"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Garza"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "66",
+        "name": "Lobo"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 18:56:58"
+  "last_run_ve": "2026-12-23 19:14:20"
 }
