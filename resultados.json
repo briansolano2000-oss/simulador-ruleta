@@ -24,8 +24,8 @@
         "name": "Zorro"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Gato"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Tigre"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "66",
+        "name": "Lobo"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 12:50:33"
+  "last_run_ve": "2026-12-23 13:07:33"
 }
