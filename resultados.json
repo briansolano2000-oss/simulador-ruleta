@@ -190,8 +190,8 @@
         "name": "Tiburon"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "39",
+        "name": "Lechuza"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Pereza"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "78",
+        "name": "Antilope"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 17:13:47"
+  "last_run_ve": "2026-12-23 17:40:06"
 }
