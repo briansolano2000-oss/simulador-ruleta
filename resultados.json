@@ -178,8 +178,8 @@
         "name": "Arana"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "69",
+        "name": "Conejo"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Canguro"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 14:15:04"
+  "last_run_ve": "2026-12-23 14:52:03"
 }
