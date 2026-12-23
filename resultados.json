@@ -8,8 +8,8 @@
         "name": "Pavo"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Delfin"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Chiguire"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "46",
+        "name": "Puma"
       },
       "10:00 AM": {
         "code": null,
@@ -208,8 +208,8 @@
         "name": "Guacamaya"
       },
       "09:15 AM": {
-        "code": null,
-        "name": null
+        "code": "92",
+        "name": "Cisne"
       },
       "10:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 08:56:55"
+  "last_run_ve": "2026-12-23 09:25:25"
 }
