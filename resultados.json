@@ -16,8 +16,8 @@
         "name": "Delfin"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Gallina"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Gato"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "39",
+        "name": "Lechuza"
       },
       "12:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 10:54:14"
+  "last_run_ve": "2026-12-23 11:10:33"
 }
