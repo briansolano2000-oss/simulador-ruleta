@@ -194,8 +194,8 @@
         "name": "Lechuza"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Antilope"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-23 18:13:02"
+  "last_run_ve": "2026-12-23 18:41:32"
 }
