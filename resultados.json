@@ -194,8 +194,8 @@
         "name": "Guacamaya"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "85",
+        "name": "Hamster"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Bufalo"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 18:10:27"
+  "last_run_ve": "2026-12-24 18:45:21"
 }
