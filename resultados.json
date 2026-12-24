@@ -48,8 +48,8 @@
         "name": "Venado"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Tigre"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Arana"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 18:59:28"
+  "last_run_ve": "2026-12-24 19:15:30"
 }
