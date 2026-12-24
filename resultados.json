@@ -198,8 +198,8 @@
         "name": "Hamster"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "83",
+        "name": "Buho"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Chiguire"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 19:15:30"
+  "last_run_ve": "2026-12-24 19:39:55"
 }
