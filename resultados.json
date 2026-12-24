@@ -186,8 +186,8 @@
         "name": "Pelicano"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Escarabajo"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "12",
+        "name": "Caballo"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 16:11:08"
+  "last_run_ve": "2026-12-24 16:42:40"
 }
