@@ -12,16 +12,16 @@
         "name": "Venado"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "01:00 PM": {
         "code": null,
@@ -62,16 +62,16 @@
         "name": "Iguana"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "01:00 PM": {
         "code": null,
@@ -112,16 +112,16 @@
         "name": "Tigre"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "67",
+        "name": "Avestruz"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "72",
+        "name": "Gorila"
       },
       "01:00 PM": {
         "code": null,
@@ -158,16 +158,16 @@
         "name": "Cachicamo"
       },
       "09:30 AM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "63",
+        "name": "Cangrejo"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "12:30 PM": {
         "code": null,
@@ -212,16 +212,16 @@
         "name": "Rinoceronte"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "55",
+        "name": "Oso Hormiguero"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "84",
+        "name": "Camaron"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "91",
+        "name": "Morrocoy"
       },
       "01:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 12:05:54"
+  "last_run_ve": "2026-12-24 12:20:08"
 }
