@@ -44,8 +44,8 @@
         "name": "Delfin"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "07:00 PM": {
         "code": null,
@@ -94,8 +94,8 @@
         "name": "Ardilla"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "10",
+        "name": "Tigre"
       },
       "07:00 PM": {
         "code": null,
@@ -144,8 +144,8 @@
         "name": "Caiman"
       },
       "06:00 PM": {
-        "code": null,
-        "name": null
+        "code": "65",
+        "name": "Arana"
       },
       "07:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 17:55:57"
+  "last_run_ve": "2026-12-24 18:10:27"
 }
