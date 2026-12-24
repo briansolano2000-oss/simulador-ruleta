@@ -232,8 +232,8 @@
         "name": "Jirafa"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "95",
+        "name": "Escarabajo"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 15:10:04"
+  "last_run_ve": "2026-12-24 15:21:51"
 }
