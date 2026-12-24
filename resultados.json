@@ -178,8 +178,8 @@
         "name": "Canguro"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Cocodrilo"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 14:11:07"
+  "last_run_ve": "2026-12-24 14:48:35"
 }
