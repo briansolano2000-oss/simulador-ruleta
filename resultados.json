@@ -74,8 +74,8 @@
         "name": "Delfin"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Gorila"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "62",
+        "name": "Cachicamo"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 12:49:02"
+  "last_run_ve": "2026-12-24 13:05:06"
 }
