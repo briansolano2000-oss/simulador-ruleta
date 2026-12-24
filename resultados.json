@@ -170,8 +170,8 @@
         "name": "Zamuro"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "55",
+        "name": "Oso Hormiguero"
       },
       "01:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 12:20:08"
+  "last_run_ve": "2026-12-24 12:49:02"
 }
