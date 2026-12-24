@@ -190,8 +190,8 @@
         "name": "Leon"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Caballo"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-24 17:13:01"
+  "last_run_ve": "2026-12-24 17:39:04"
 }
