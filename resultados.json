@@ -32,8 +32,8 @@
         "name": "Iguana"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "00",
+        "name": "Ballena"
       },
       "04:00 PM": {
         "code": null,
@@ -132,8 +132,8 @@
         "name": "Avispa"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "04:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 14:43:12"
+  "last_run_ve": "2026-12-26 15:03:29"
 }
