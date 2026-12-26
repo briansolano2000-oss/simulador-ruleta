@@ -120,8 +120,8 @@
         "name": "Puercoespin"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "01:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 11:52:50"
+  "last_run_ve": "2026-12-26 12:03:36"
 }
