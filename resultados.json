@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "timezone": "UTC-4",
   "roulettes": {
     "granjita": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "09:00 AM": {
         "code": null,
@@ -54,8 +54,8 @@
     },
     "lotto_activo": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "09:00 AM": {
         "code": null,
@@ -104,8 +104,8 @@
     },
     "guacharo_activo": {
       "08:00 AM": {
-        "code": null,
-        "name": null
+        "code": "69",
+        "name": "Conejo"
       },
       "09:00 AM": {
         "code": null,
@@ -154,8 +154,8 @@
     },
     "el_guacharito_millonario": {
       "08:30 AM": {
-        "code": null,
-        "name": null
+        "code": "77",
+        "name": "Pinguino"
       },
       "09:30 AM": {
         "code": null,
@@ -204,8 +204,8 @@
     },
     "selva_plus": {
       "08:15 AM": {
-        "code": null,
-        "name": null
+        "code": "83",
+        "name": "Buho"
       },
       "09:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-25 20:30:31"
+  "last_run_ve": "2026-12-26 08:48:26"
 }
