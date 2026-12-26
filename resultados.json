@@ -162,8 +162,8 @@
         "name": "Alacran"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "43",
+        "name": "Mariposa"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Murcielago"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "92",
+        "name": "Cisne"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 10:08:37"
+  "last_run_ve": "2026-12-26 10:36:21"
 }
