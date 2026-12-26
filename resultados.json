@@ -182,8 +182,8 @@
         "name": "Zorro"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "97",
+        "name": "Loro"
       },
       "04:30 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Pavo"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "98",
+        "name": "Cocodrilo"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 15:14:48"
+  "last_run_ve": "2026-12-26 15:37:56"
 }
