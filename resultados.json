@@ -48,8 +48,8 @@
         "name": "Caballo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       }
     },
     "lotto_activo": {
@@ -148,8 +148,8 @@
         "name": "Rana"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       }
     },
     "el_guacharito_millonario": {
@@ -198,8 +198,8 @@
         "name": "Gato"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Toro"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "22",
+        "name": "Camello"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 19:01:54"
+  "last_run_ve": "2026-12-26 19:33:27"
 }
