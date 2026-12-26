@@ -36,8 +36,8 @@
         "name": "Ballena"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Chivo"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Loro"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "49",
+        "name": "Pereza"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Cocodrilo"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "46",
+        "name": "Puma"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 16:02:04"
+  "last_run_ve": "2026-12-26 16:36:51"
 }
