@@ -174,8 +174,8 @@
         "name": "Chiguire"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "38",
+        "name": "Bufalo"
       },
       "02:30 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Tigre"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 13:06:33"
+  "last_run_ve": "2026-12-26 13:34:13"
 }
