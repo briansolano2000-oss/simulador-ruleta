@@ -40,8 +40,8 @@
         "name": "Venado"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "02",
+        "name": "Toro"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Paloma"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "06:00 PM": {
         "code": null,
@@ -190,8 +190,8 @@
         "name": "Pereza"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Puma"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "85",
+        "name": "Hamster"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-26 17:04:40"
+  "last_run_ve": "2026-12-26 17:35:03"
 }
