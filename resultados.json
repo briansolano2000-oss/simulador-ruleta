@@ -48,8 +48,8 @@
         "name": "Carnero"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Chivo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Mono"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 18:54:16"
+  "last_run_ve": "2026-12-27 19:05:08"
 }
