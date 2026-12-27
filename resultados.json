@@ -70,8 +70,8 @@
         "name": "Venado"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       },
       "01:00 PM": {
         "code": null,
@@ -170,8 +170,8 @@
         "name": "Gallo"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "89",
+        "name": "Anguila"
       },
       "01:30 PM": {
         "code": null,
@@ -220,8 +220,8 @@
         "name": "Perro"
       },
       "12:15 PM": {
-        "code": null,
-        "name": null
+        "code": "95",
+        "name": "Escarabajo"
       },
       "01:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 12:05:12"
+  "last_run_ve": "2026-12-27 12:38:17"
 }
