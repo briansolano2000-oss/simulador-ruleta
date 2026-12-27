@@ -20,8 +20,8 @@
         "name": "Ballena"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "01:00 PM": {
         "code": null,
@@ -120,8 +120,8 @@
         "name": "Cebra"
       },
       "12:00 PM": {
-        "code": null,
-        "name": null
+        "code": "45",
+        "name": "Garza"
       },
       "01:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 11:53:04"
+  "last_run_ve": "2026-12-27 12:05:12"
 }
