@@ -166,8 +166,8 @@
         "name": "Pato"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Canguro"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 11:05:12"
+  "last_run_ve": "2026-12-27 11:36:04"
 }
