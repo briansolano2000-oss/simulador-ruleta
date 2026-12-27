@@ -28,8 +28,8 @@
         "name": "Ardilla"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "12",
+        "name": "Caballo"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Caiman"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Bisonte"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "57",
+        "name": "Pato"
       },
       "03:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Paloma"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Pelicano"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "53",
+        "name": "Caracol"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 14:01:32"
+  "last_run_ve": "2026-12-27 14:43:29"
 }
