@@ -158,8 +158,8 @@
         "name": "Chiguire"
       },
       "09:30 AM": {
-        "code": null,
-        "name": null
+        "code": "65",
+        "name": "Arana"
       },
       "10:30 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 09:25:58"
+  "last_run_ve": "2026-12-27 09:47:22"
 }
