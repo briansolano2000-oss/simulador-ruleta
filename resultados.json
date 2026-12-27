@@ -32,8 +32,8 @@
         "name": "Caballo"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "04:00 PM": {
         "code": null,
@@ -82,8 +82,8 @@
         "name": "Oso"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "09",
+        "name": "Aguila"
       },
       "04:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 15:04:40"
+  "last_run_ve": "2026-12-27 15:15:12"
 }
