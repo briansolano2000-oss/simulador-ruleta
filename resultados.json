@@ -24,8 +24,8 @@
         "name": "Zamuro"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Leon"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Garza"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "70",
+        "name": "Bisonte"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 12:55:25"
+  "last_run_ve": "2026-12-27 13:06:15"
 }
