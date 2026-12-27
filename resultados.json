@@ -8,8 +8,8 @@
         "name": "Gallo"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Delfin"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Bufalo"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "10:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 08:50:24"
+  "last_run_ve": "2026-12-27 09:13:58"
 }
