@@ -36,8 +36,8 @@
         "name": "Venado"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Aguila"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Culebra"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "61",
+        "name": "Panda"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Huron"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "74",
+        "name": "Turpial"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-27 16:03:46"
+  "last_run_ve": "2026-12-27 16:37:13"
 }
