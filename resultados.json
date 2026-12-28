@@ -48,8 +48,8 @@
         "name": "Jirafa"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Leon"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Caiman"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-28 18:58:22"
+  "last_run_ve": "2026-12-28 19:16:49"
 }
