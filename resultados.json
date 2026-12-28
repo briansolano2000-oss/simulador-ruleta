@@ -8,8 +8,8 @@
         "name": "Jirafa"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Ardilla"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Ballena"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "58",
+        "name": "Hormiga"
       },
       "10:00 AM": {
         "code": null,
@@ -158,8 +158,8 @@
         "name": "Turpial"
       },
       "09:30 AM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "10:30 AM": {
         "code": null,
@@ -208,8 +208,8 @@
         "name": "Mariposa"
       },
       "09:15 AM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "10:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-28 08:57:54"
+  "last_run_ve": "2026-12-28 09:30:25"
 }
