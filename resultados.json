@@ -198,8 +198,8 @@
         "name": "Pereza"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "11",
+        "name": "Gato"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Cisne"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "49",
+        "name": "Pereza"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-28 19:16:49"
+  "last_run_ve": "2026-12-28 19:42:03"
 }
