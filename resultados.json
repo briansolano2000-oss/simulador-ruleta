@@ -12,8 +12,8 @@
         "name": "Gato"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Chivo"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Hormiga"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-28 09:42:07"
+  "last_run_ve": "2026-12-28 10:08:03"
 }
