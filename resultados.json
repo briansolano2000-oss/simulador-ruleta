@@ -186,8 +186,8 @@
         "name": "Buho"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "75",
+        "name": "Guahcaro"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Hipopotamo"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "84",
+        "name": "Camaron"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 16:17:23"
+  "last_run_ve": "2026-12-29 16:46:18"
 }
