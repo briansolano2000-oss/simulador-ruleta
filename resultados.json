@@ -178,8 +178,8 @@
         "name": "Guacamaya"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Delfin"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 14:13:45"
+  "last_run_ve": "2026-12-29 14:52:51"
 }
