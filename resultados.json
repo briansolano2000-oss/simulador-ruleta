@@ -40,8 +40,8 @@
         "name": "Pescado"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "06:00 PM": {
         "code": null,
@@ -90,8 +90,8 @@
         "name": "Culebra"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "06:00 PM": {
         "code": null,
@@ -140,8 +140,8 @@
         "name": "Conejo"
       },
       "05:00 PM": {
-        "code": null,
-        "name": null
+        "code": "51",
+        "name": "Pelicano"
       },
       "06:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 17:00:21"
+  "last_run_ve": "2026-12-29 17:16:31"
 }
