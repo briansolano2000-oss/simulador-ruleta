@@ -158,8 +158,8 @@
         "name": "Chiguire"
       },
       "09:30 AM": {
-        "code": null,
-        "name": null
+        "code": "70",
+        "name": "Bisonte"
       },
       "10:30 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 09:25:11"
+  "last_run_ve": "2026-12-29 09:38:09"
 }
