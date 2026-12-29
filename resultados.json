@@ -98,8 +98,8 @@
         "name": "Caballo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "14",
+        "name": "Paloma"
       }
     },
     "guacharo_activo": {
@@ -198,8 +198,8 @@
         "name": "Elefante"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "41",
+        "name": "Canguro"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Elefante"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "57",
+        "name": "Pato"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 19:05:20"
+  "last_run_ve": "2026-12-29 19:38:33"
 }
