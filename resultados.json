@@ -1,261 +1,261 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "timezone": "UTC-4",
   "roulettes": {
     "granjita": {
       "08:00 AM": {
-        "code": "35",
-        "name": "Jirafa"
-      },
-      "09:00 AM": {
-        "code": "11",
-        "name": "Gato"
-      },
-      "10:00 AM": {
-        "code": "30",
-        "name": "Caiman"
-      },
-      "11:00 AM": {
-        "code": "10",
-        "name": "Tigre"
-      },
-      "12:00 PM": {
-        "code": "03",
-        "name": "Ciempies"
-      },
-      "01:00 PM": {
-        "code": "31",
-        "name": "Lapa"
-      },
-      "02:00 PM": {
-        "code": "23",
-        "name": "Zebra"
-      },
-      "03:00 PM": {
-        "code": "07",
-        "name": "Perico"
-      },
-      "04:00 PM": {
-        "code": "15",
-        "name": "Zorro"
-      },
-      "05:00 PM": {
-        "code": "14",
-        "name": "Paloma"
-      },
-      "06:00 PM": {
-        "code": "35",
-        "name": "Jirafa"
-      },
-      "07:00 PM": {
         "code": "33",
         "name": "Pescado"
+      },
+      "09:00 AM": {
+        "code": null,
+        "name": null
+      },
+      "10:00 AM": {
+        "code": null,
+        "name": null
+      },
+      "11:00 AM": {
+        "code": null,
+        "name": null
+      },
+      "12:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "01:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "02:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "03:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "04:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "05:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "06:00 PM": {
+        "code": null,
+        "name": null
+      },
+      "07:00 PM": {
+        "code": null,
+        "name": null
       }
     },
     "lotto_activo": {
       "08:00 AM": {
-        "code": "32",
-        "name": "Ardilla"
+        "code": "0",
+        "name": "Delfin"
       },
       "09:00 AM": {
-        "code": "19",
-        "name": "Chivo"
+        "code": null,
+        "name": null
       },
       "10:00 AM": {
-        "code": "14",
-        "name": "Paloma"
+        "code": null,
+        "name": null
       },
       "11:00 AM": {
-        "code": "21",
-        "name": "Gallo"
+        "code": null,
+        "name": null
       },
       "12:00 PM": {
-        "code": "09",
-        "name": "Aguila"
+        "code": null,
+        "name": null
       },
       "01:00 PM": {
-        "code": "23",
-        "name": "Cebra"
+        "code": null,
+        "name": null
       },
       "02:00 PM": {
-        "code": "07",
-        "name": "Perico"
+        "code": null,
+        "name": null
       },
       "03:00 PM": {
-        "code": "34",
-        "name": "Venado"
+        "code": null,
+        "name": null
       },
       "04:00 PM": {
-        "code": "11",
-        "name": "Gato"
+        "code": null,
+        "name": null
       },
       "05:00 PM": {
-        "code": "36",
-        "name": "Culebra"
+        "code": null,
+        "name": null
       },
       "06:00 PM": {
-        "code": "05",
-        "name": "Leon"
+        "code": null,
+        "name": null
       },
       "07:00 PM": {
-        "code": "31",
-        "name": "Lapa"
+        "code": null,
+        "name": null
       }
     },
     "guacharo_activo": {
       "08:00 AM": {
-        "code": "00",
-        "name": "Ballena"
+        "code": "29",
+        "name": "Elefante"
       },
       "09:00 AM": {
-        "code": "58",
-        "name": "Hormiga"
+        "code": null,
+        "name": null
       },
       "10:00 AM": {
-        "code": "34",
-        "name": "Venado"
+        "code": null,
+        "name": null
       },
       "11:00 AM": {
-        "code": "54",
-        "name": "Grillo"
+        "code": null,
+        "name": null
       },
       "12:00 PM": {
-        "code": "71",
-        "name": "Guacamaya"
+        "code": null,
+        "name": null
       },
       "01:00 PM": {
-        "code": "36",
-        "name": "Culebra"
+        "code": null,
+        "name": null
       },
       "02:00 PM": {
-        "code": "15",
-        "name": "Zorro"
+        "code": null,
+        "name": null
       },
       "03:00 PM": {
-        "code": "46",
-        "name": "Puma"
+        "code": null,
+        "name": null
       },
       "04:00 PM": {
-        "code": "65",
-        "name": "Arana"
+        "code": null,
+        "name": null
       },
       "05:00 PM": {
-        "code": "32",
-        "name": "Ardilla"
+        "code": null,
+        "name": null
       },
       "06:00 PM": {
-        "code": "30",
-        "name": "Caiman"
+        "code": null,
+        "name": null
       },
       "07:00 PM": {
-        "code": "06",
-        "name": "Rana"
+        "code": null,
+        "name": null
       }
     },
     "el_guacharito_millonario": {
       "08:30 AM": {
-        "code": "74",
-        "name": "Turpial"
+        "code": "44",
+        "name": "Chiguire"
       },
       "09:30 AM": {
-        "code": "18",
-        "name": "Burro"
+        "code": null,
+        "name": null
       },
       "10:30 AM": {
-        "code": "16",
-        "name": "Oso"
+        "code": null,
+        "name": null
       },
       "11:30 AM": {
-        "code": "03",
-        "name": "Ciempies"
+        "code": null,
+        "name": null
       },
       "12:30 PM": {
-        "code": "67",
-        "name": "Avestruz"
+        "code": null,
+        "name": null
       },
       "01:30 PM": {
-        "code": "09",
-        "name": "Aguila"
+        "code": null,
+        "name": null
       },
       "02:30 PM": {
-        "code": "30",
-        "name": "Caiman"
+        "code": null,
+        "name": null
       },
       "03:30 PM": {
-        "code": "62",
-        "name": "Cachicamo"
+        "code": null,
+        "name": null
       },
       "04:30 PM": {
-        "code": "84",
-        "name": "Camaron"
+        "code": null,
+        "name": null
       },
       "05:30 PM": {
-        "code": "41",
-        "name": "Canguro"
+        "code": null,
+        "name": null
       },
       "06:30 PM": {
-        "code": "49",
-        "name": "Pereza"
+        "code": null,
+        "name": null
       },
       "07:30 PM": {
-        "code": "11",
-        "name": "Gato"
+        "code": null,
+        "name": null
       }
     },
     "selva_plus": {
       "08:15 AM": {
-        "code": "43",
-        "name": "Mariposa"
+        "code": "53",
+        "name": "Caracol"
       },
       "09:15 AM": {
-        "code": "07",
-        "name": "Perico"
+        "code": null,
+        "name": null
       },
       "10:15 AM": {
-        "code": "05",
-        "name": "Leon"
+        "code": null,
+        "name": null
       },
       "11:15 AM": {
-        "code": "95",
-        "name": "Escarabajo"
+        "code": null,
+        "name": null
       },
       "12:15 PM": {
-        "code": "38",
-        "name": "Bufalo"
+        "code": null,
+        "name": null
       },
       "01:15 PM": {
-        "code": "79",
-        "name": "Calamar"
+        "code": null,
+        "name": null
       },
       "02:15 PM": {
-        "code": "96",
-        "name": "Caballito De Mar"
+        "code": null,
+        "name": null
       },
       "03:15 PM": {
-        "code": "91",
-        "name": "Morrocoy"
+        "code": null,
+        "name": null
       },
       "04:15 PM": {
-        "code": "14",
-        "name": "Paloma"
+        "code": null,
+        "name": null
       },
       "05:15 PM": {
-        "code": "19",
-        "name": "Chivo"
+        "code": null,
+        "name": null
       },
       "06:15 PM": {
-        "code": "92",
-        "name": "Cisne"
+        "code": null,
+        "name": null
       },
       "07:15 PM": {
-        "code": "49",
-        "name": "Pereza"
+        "code": null,
+        "name": null
       },
       "08:15 PM": {
-        "code": "55",
-        "name": "Oso Hormiguero"
+        "code": null,
+        "name": null
       }
     }
   },
-  "last_run_ve": "2026-12-28 20:57:44"
+  "last_run_ve": "2026-12-29 08:55:40"
 }
