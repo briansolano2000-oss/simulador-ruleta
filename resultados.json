@@ -8,8 +8,8 @@
         "name": "Pescado"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Delfin"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Elefante"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "56",
+        "name": "Tiburon"
       },
       "10:00 AM": {
         "code": null,
@@ -208,8 +208,8 @@
         "name": "Caracol"
       },
       "09:15 AM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "10:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 08:55:40"
+  "last_run_ve": "2026-12-29 09:25:11"
 }
