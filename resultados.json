@@ -190,8 +190,8 @@
         "name": "Guahcaro"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "81",
+        "name": "Cuervo"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Camaron"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "88",
+        "name": "Erizo De Mar"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 17:16:31"
+  "last_run_ve": "2026-12-29 17:42:03"
 }
