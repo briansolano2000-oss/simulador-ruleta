@@ -48,8 +48,8 @@
         "name": "Gallina"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "05",
+        "name": "Leon"
       }
     },
     "lotto_activo": {
@@ -148,8 +148,8 @@
         "name": "Caballo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "46",
+        "name": "Puma"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-29 18:54:08"
+  "last_run_ve": "2026-12-29 19:05:20"
 }
