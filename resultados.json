@@ -74,8 +74,8 @@
         "name": "Toro"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Tiburon"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "60",
+        "name": "Camaleon"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 12:48:56"
+  "last_run_ve": "2026-12-30 13:04:46"
 }
