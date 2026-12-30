@@ -190,8 +190,8 @@
         "name": "Cangrejo"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "89",
+        "name": "Anguila"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Zorro"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "90",
+        "name": "Huron"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 17:15:27"
+  "last_run_ve": "2026-12-30 17:42:04"
 }
