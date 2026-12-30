@@ -36,8 +36,8 @@
         "name": "Aguila"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Gallo"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       },
       "05:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 16:03:51"
+  "last_run_ve": "2026-12-30 16:17:16"
 }
