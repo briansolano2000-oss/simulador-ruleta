@@ -186,8 +186,8 @@
         "name": "Tucan"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "63",
+        "name": "Cangrejo"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Bufalo"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 16:17:16"
+  "last_run_ve": "2026-12-30 16:44:56"
 }
