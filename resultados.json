@@ -198,8 +198,8 @@
         "name": "Avestruz"
       },
       "07:30 PM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       }
     },
     "selva_plus": {
@@ -248,8 +248,8 @@
         "name": "Mono"
       },
       "07:15 PM": {
-        "code": null,
-        "name": null
+        "code": "54",
+        "name": "Grillo"
       },
       "08:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 19:10:12"
+  "last_run_ve": "2026-12-30 19:38:30"
 }
