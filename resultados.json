@@ -8,8 +8,8 @@
         "name": "Zamuro"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Leon"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Oso"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "10:00 AM": {
         "code": null,
@@ -208,8 +208,8 @@
         "name": "Zamuro"
       },
       "09:15 AM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "10:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 08:55:10"
+  "last_run_ve": "2026-12-30 09:21:17"
 }
