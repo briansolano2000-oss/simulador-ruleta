@@ -24,8 +24,8 @@
         "name": "Jirafa"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "02:00 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Guahcaro"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "50",
+        "name": "Canario"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 13:04:46"
+  "last_run_ve": "2026-12-30 13:18:55"
 }
