@@ -194,8 +194,8 @@
         "name": "Anguila"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "67",
+        "name": "Avestruz"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Huron"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "13",
+        "name": "Mono"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 18:14:54"
+  "last_run_ve": "2026-12-30 18:42:22"
 }
