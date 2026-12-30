@@ -12,8 +12,8 @@
         "name": "Rana"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Rana"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "28",
+        "name": "Zamuro"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Culebra"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "20",
+        "name": "Cochino"
       },
       "11:00 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Chiguire"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "39",
+        "name": "Lechuza"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 09:59:29"
+  "last_run_ve": "2026-12-30 10:27:27"
 }
