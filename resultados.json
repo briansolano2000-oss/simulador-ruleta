@@ -28,8 +28,8 @@
         "name": "Chivo"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "18",
+        "name": "Burro"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Pescado"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Camaleon"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "03:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 13:58:37"
+  "last_run_ve": "2026-12-30 14:12:06"
 }
