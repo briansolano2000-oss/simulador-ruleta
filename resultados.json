@@ -216,8 +216,8 @@
         "name": "Lechuza"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "87",
+        "name": "Cabra"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-30 11:07:53"
+  "last_run_ve": "2026-12-30 11:21:03"
 }
