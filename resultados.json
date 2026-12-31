@@ -12,8 +12,8 @@
         "name": "Zorro"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "04",
+        "name": "Alacran"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Oso"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Elefante"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "31",
+        "name": "Lapa"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 09:59:22"
+  "last_run_ve": "2026-12-31 10:18:38"
 }
