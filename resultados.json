@@ -194,8 +194,8 @@
         "name": "Chivo"
       },
       "06:30 PM": {
-        "code": null,
-        "name": null
+        "code": "93",
+        "name": "Gaviota"
       },
       "07:30 PM": {
         "code": null,
@@ -244,8 +244,8 @@
         "name": "Guacamaya"
       },
       "06:15 PM": {
-        "code": null,
-        "name": null
+        "code": "37",
+        "name": "Tortuga"
       },
       "07:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 18:10:37"
+  "last_run_ve": "2026-12-31 18:39:43"
 }
