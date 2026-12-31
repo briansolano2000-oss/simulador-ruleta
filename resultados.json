@@ -186,8 +186,8 @@
         "name": "Grillo"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "84",
+        "name": "Camaron"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Aguila"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "40",
+        "name": "Avispa"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 16:12:09"
+  "last_run_ve": "2026-12-31 16:41:16"
 }
