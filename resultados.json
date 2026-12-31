@@ -166,8 +166,8 @@
         "name": "Tigre"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "92",
+        "name": "Cisne"
       },
       "12:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 11:21:28"
+  "last_run_ve": "2026-12-31 11:49:26"
 }
