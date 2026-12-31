@@ -224,8 +224,8 @@
         "name": "Escarabajo"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "70",
+        "name": "Bisonte"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 13:06:59"
+  "last_run_ve": "2026-12-31 13:19:58"
 }
