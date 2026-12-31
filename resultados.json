@@ -24,8 +24,8 @@
         "name": "Oso"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "02:00 PM": {
         "code": null,
@@ -74,8 +74,8 @@
         "name": "Leon"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "02:00 PM": {
         "code": null,
@@ -124,8 +124,8 @@
         "name": "Pato"
       },
       "01:00 PM": {
-        "code": null,
-        "name": null
+        "code": "44",
+        "name": "Chiguire"
       },
       "02:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 12:49:26"
+  "last_run_ve": "2026-12-31 13:06:59"
 }
