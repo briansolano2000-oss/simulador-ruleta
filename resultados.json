@@ -190,8 +190,8 @@
         "name": "Camaron"
       },
       "05:30 PM": {
-        "code": null,
-        "name": null
+        "code": "19",
+        "name": "Chivo"
       },
       "06:30 PM": {
         "code": null,
@@ -240,8 +240,8 @@
         "name": "Avispa"
       },
       "05:15 PM": {
-        "code": null,
-        "name": null
+        "code": "71",
+        "name": "Guacamaya"
       },
       "06:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 17:12:53"
+  "last_run_ve": "2026-12-31 17:38:29"
 }
