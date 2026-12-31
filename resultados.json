@@ -8,8 +8,8 @@
         "name": "Burro"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "15",
+        "name": "Zorro"
       },
       "10:00 AM": {
         "code": null,
@@ -58,8 +58,8 @@
         "name": "Chivo"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "10:00 AM": {
         "code": null,
@@ -108,8 +108,8 @@
         "name": "Pereza"
       },
       "09:00 AM": {
-        "code": null,
-        "name": null
+        "code": "29",
+        "name": "Elefante"
       },
       "10:00 AM": {
         "code": null,
@@ -208,8 +208,8 @@
         "name": "Venado"
       },
       "09:15 AM": {
-        "code": null,
-        "name": null
+        "code": "56",
+        "name": "Tiburon"
       },
       "10:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 08:54:22"
+  "last_run_ve": "2026-12-31 09:19:53"
 }
