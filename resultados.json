@@ -48,8 +48,8 @@
         "name": "Caballo"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "32",
+        "name": "Ardilla"
       }
     },
     "lotto_activo": {
@@ -98,8 +98,8 @@
         "name": "Burro"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "03",
+        "name": "Ciempies"
       }
     },
     "guacharo_activo": {
@@ -148,8 +148,8 @@
         "name": "Culebra"
       },
       "07:00 PM": {
-        "code": null,
-        "name": null
+        "code": "53",
+        "name": "Caracol"
       }
     },
     "el_guacharito_millonario": {
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 18:55:22"
+  "last_run_ve": "2026-12-31 19:09:28"
 }
