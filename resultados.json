@@ -170,8 +170,8 @@
         "name": "Cisne"
       },
       "12:30 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "01:30 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 12:20:56"
+  "last_run_ve": "2026-12-31 12:49:26"
 }
