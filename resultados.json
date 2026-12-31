@@ -28,8 +28,8 @@
         "name": "Culebra"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "01",
+        "name": "Carnero"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Elefante"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "03:00 PM": {
         "code": null,
@@ -128,8 +128,8 @@
         "name": "Chiguire"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "36",
+        "name": "Culebra"
       },
       "03:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2026-12-31 13:58:45"
+  "last_run_ve": "2026-12-31 14:13:41"
 }
