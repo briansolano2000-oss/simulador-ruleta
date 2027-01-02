@@ -12,8 +12,8 @@
         "name": "Iguana"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "33",
+        "name": "Pescado"
       },
       "11:00 AM": {
         "code": null,
@@ -62,8 +62,8 @@
         "name": "Cebra"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "34",
+        "name": "Venado"
       },
       "11:00 AM": {
         "code": null,
@@ -112,8 +112,8 @@
         "name": "Lapa"
       },
       "10:00 AM": {
-        "code": null,
-        "name": null
+        "code": "52",
+        "name": "Pulpo"
       },
       "11:00 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 09:58:51"
+  "last_run_ve": "2027-01-02 10:12:04"
 }
