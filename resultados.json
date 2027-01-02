@@ -174,8 +174,8 @@
         "name": "Caballito De Mar"
       },
       "01:30 PM": {
-        "code": null,
-        "name": null
+        "code": "73",
+        "name": "Hipopotamo"
       },
       "02:30 PM": {
         "code": null,
@@ -224,8 +224,8 @@
         "name": "Cochino"
       },
       "01:15 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "02:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 13:07:43"
+  "last_run_ve": "2027-01-02 13:34:31"
 }
