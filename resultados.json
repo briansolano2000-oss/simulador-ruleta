@@ -166,8 +166,8 @@
         "name": "Oso"
       },
       "11:30 AM": {
-        "code": null,
-        "name": null
+        "code": "07",
+        "name": "Perico"
       },
       "12:30 PM": {
         "code": null,
@@ -216,8 +216,8 @@
         "name": "Cuervo"
       },
       "11:15 AM": {
-        "code": null,
-        "name": null
+        "code": "27",
+        "name": "Perro"
       },
       "12:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 11:05:59"
+  "last_run_ve": "2027-01-02 11:36:04"
 }
