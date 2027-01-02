@@ -158,8 +158,8 @@
         "name": "Pantera"
       },
       "09:30 AM": {
-        "code": null,
-        "name": null
+        "code": "92",
+        "name": "Cisne"
       },
       "10:30 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 09:24:17"
+  "last_run_ve": "2027-01-02 09:46:45"
 }
