@@ -82,8 +82,8 @@
         "name": "Vaca"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "21",
+        "name": "Gallo"
       },
       "04:00 PM": {
         "code": null,
@@ -132,8 +132,8 @@
         "name": "Pato"
       },
       "03:00 PM": {
-        "code": null,
-        "name": null
+        "code": "64",
+        "name": "Gavilan"
       },
       "04:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 14:43:46"
+  "last_run_ve": "2027-01-02 15:05:42"
 }
