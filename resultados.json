@@ -36,8 +36,8 @@
         "name": "Gato"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "0",
+        "name": "Delfin"
       },
       "05:00 PM": {
         "code": null,
@@ -86,8 +86,8 @@
         "name": "Gallo"
       },
       "04:00 PM": {
-        "code": null,
-        "name": null
+        "code": "06",
+        "name": "Rana"
       },
       "05:00 PM": {
         "code": null,
@@ -186,8 +186,8 @@
         "name": "Camaron"
       },
       "04:30 PM": {
-        "code": null,
-        "name": null
+        "code": "50",
+        "name": "Canario"
       },
       "05:30 PM": {
         "code": null,
@@ -236,8 +236,8 @@
         "name": "Cebra"
       },
       "04:15 PM": {
-        "code": null,
-        "name": null
+        "code": "70",
+        "name": "Bisonte"
       },
       "05:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 16:03:19"
+  "last_run_ve": "2027-01-02 16:36:07"
 }
