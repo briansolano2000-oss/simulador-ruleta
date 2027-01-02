@@ -28,8 +28,8 @@
         "name": "Camello"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "17",
+        "name": "Pavo"
       },
       "03:00 PM": {
         "code": null,
@@ -78,8 +78,8 @@
         "name": "Ardilla"
       },
       "02:00 PM": {
-        "code": null,
-        "name": null
+        "code": "26",
+        "name": "Vaca"
       },
       "03:00 PM": {
         "code": null,
@@ -178,8 +178,8 @@
         "name": "Hipopotamo"
       },
       "02:30 PM": {
-        "code": null,
-        "name": null
+        "code": "35",
+        "name": "Jirafa"
       },
       "03:30 PM": {
         "code": null,
@@ -228,8 +228,8 @@
         "name": "Gallo"
       },
       "02:15 PM": {
-        "code": null,
-        "name": null
+        "code": "65",
+        "name": "Arana"
       },
       "03:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 14:00:27"
+  "last_run_ve": "2027-01-02 14:43:46"
 }
