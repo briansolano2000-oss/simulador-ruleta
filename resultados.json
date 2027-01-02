@@ -162,8 +162,8 @@
         "name": "Cisne"
       },
       "10:30 AM": {
-        "code": null,
-        "name": null
+        "code": "16",
+        "name": "Oso"
       },
       "11:30 AM": {
         "code": null,
@@ -212,8 +212,8 @@
         "name": "Cucaracha"
       },
       "10:15 AM": {
-        "code": null,
-        "name": null
+        "code": "81",
+        "name": "Cuervo"
       },
       "11:15 AM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 10:12:04"
+  "last_run_ve": "2027-01-02 10:37:01"
 }
