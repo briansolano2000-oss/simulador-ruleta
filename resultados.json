@@ -182,8 +182,8 @@
         "name": "Jirafa"
       },
       "03:30 PM": {
-        "code": null,
-        "name": null
+        "code": "84",
+        "name": "Camaron"
       },
       "04:30 PM": {
         "code": null,
@@ -232,8 +232,8 @@
         "name": "Arana"
       },
       "03:15 PM": {
-        "code": null,
-        "name": null
+        "code": "23",
+        "name": "Cebra"
       },
       "04:15 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 15:16:11"
+  "last_run_ve": "2027-01-02 15:39:03"
 }
