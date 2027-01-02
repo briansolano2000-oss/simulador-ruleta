@@ -16,8 +16,8 @@
         "name": "Pescado"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "30",
+        "name": "Caiman"
       },
       "12:00 PM": {
         "code": null,
@@ -66,8 +66,8 @@
         "name": "Venado"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "25",
+        "name": "Gallina"
       },
       "12:00 PM": {
         "code": null,
@@ -116,8 +116,8 @@
         "name": "Pulpo"
       },
       "11:00 AM": {
-        "code": null,
-        "name": null
+        "code": "66",
+        "name": "Lobo"
       },
       "12:00 PM": {
         "code": null,
@@ -257,5 +257,5 @@
       }
     }
   },
-  "last_run_ve": "2027-01-02 10:53:36"
+  "last_run_ve": "2027-01-02 11:05:59"
 }
